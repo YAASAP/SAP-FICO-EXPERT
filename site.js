@@ -126,7 +126,7 @@
   back.replaceWith(bar);
 
   if (isCat) {
-    // saisie du code + recherche dans les 97 fiches
+    // saisie du code + recherche dans les 100 fiches
     var tarifs = document.getElementById('tarifs'), ul = document.querySelector('ul.list');
     if (tarifs) {
       var box = document.createElement('div'); box.className = 'fs-code';

@@ -229,7 +229,7 @@ def publier(dossier, chemin_cles):
     for nom in ["catalogue.html", "index.html", "site.js"]:
         p = SITE_DIR / nom
         s = p.read_bytes().decode("utf-8")
-        p.write_bytes(re.sub(rf"\b{avant} fiches", f"{apres} fiches", s).encode("utf-8"))
+        p.write_bytes(re.sub(rf"\b{avant} (fiches|transactions et paramétrages)", rf"{apres} \1", s).encode("utf-8"))
     sitemap()
     print(f"{len(fiches)} fiche(s) ajoutée(s) : {avant} -> {apres}. Codes enregistrés dans {chemin_cles.name}.")
     if apres >= MENU_STRIPE_MAX - 20:
