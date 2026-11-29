@@ -19,6 +19,18 @@ Un seul mécanisme, sans serveur : un code d'accès chiffré, enregistré sur l'
 - `catalogue.html` : liste des fiches, lue par `site.js`.
 - `_archive/acces-email/` : ancien parcours par e-mail (`access.js`, `config.js`, `abonnement.html`, `lire.html`), jamais branché car il dépendait d'un service d'accès non versionné. Conservé pour mémoire, non publié.
 
+## Fabriquer des fiches
+
+`_atelier/fabrique.py` contrôle les brouillons, chiffre les fiches au format du site, met à jour le catalogue, les compteurs et le plan du site.
+
+```
+pip install cryptography
+python _atelier/fabrique.py controler ../brouillons-fico
+python _atelier/fabrique.py publier   ../brouillons-fico --cles ../cles-privees.json
+```
+
+Les brouillons (texte payant en clair) et `cles-privees.json` restent hors de ce dépôt. Une fiche n'est publiée que si elle porte `"relu": true`.
+
 ## Règles
 
 - Ne jamais committer de clé secrète (Stripe, API, jetons) dans ce dépôt public.

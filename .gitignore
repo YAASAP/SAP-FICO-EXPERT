@@ -1,0 +1,4 @@
+# Jamais dans ce dépôt public : codes d'accès et brouillons (texte payant en clair)
+cles-privees*.json
+brouillons/
+__pycache__/
