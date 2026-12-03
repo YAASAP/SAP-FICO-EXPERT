@@ -2,7 +2,10 @@
 """Applique le thème « app iPhone » de l'accueil aux fiches, aux tips et au catalogue.
 Ne touche ni au contenu, ni au bloc chiffré, ni aux scripts. Relançable sans risque."""
 import re, sys, glob, pathlib
-SITE = pathlib.Path(sys.argv[1]); CSS = pathlib.Path(__file__).with_name('theme-app.css').read_text(encoding='utf-8').strip()
+import hashlib
+SITE = pathlib.Path(sys.argv[1])
+CSSFILE = SITE/'theme-app.css'          # source unique : modifier ce fichier, puis relancer ce script (met à jour le ?v=)
+VER = hashlib.md5(CSSFILE.read_bytes()).hexdigest()[:8]
 idx = (SITE/'index.html').read_text(encoding='utf-8')
 sprite_all = re.search(r'<svg[^>]*>.*?</svg>', idx[idx.find('<body'):], re.S).group(0)
 open_tag = re.match(r'<svg[^>]*>', sprite_all).group(0)
@@ -42,9 +45,13 @@ def process(path, up):
     isfiche = bool(eb and (eb.group(1).startswith('Fiche SAP FICO') or eb.group(1).startswith('Tip SAP FICO'))) or path.name == 'catalogue.html' or (up and path.name == 'index.html')
     if not isfiche: return None
     m = 'tip' if up else module(eb.group(1) if eb else '')
-    styles = re.findall(r'<style[^>]*>.*?</style>', h, re.S)
+    pre = '../' if up else ''
+    h = re.sub(r'<link rel="preconnect"[^>]*data-th>\n?', '', h)
+    link = (f'<meta name="theme-color" content="#07101d">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-th>\n'
+            f'<link rel="stylesheet" href="{pre}theme-app.css?v={VER}" data-th>')
+    styles = re.findall(r'<link rel="stylesheet" href="[^"]*theme-app\.css[^"]*" data-th>|<style[^>]*>.*?</style>', h, re.S)
     assert len(styles) == 1, (path, len(styles))
-    h = h.replace(styles[0], '<meta name="theme-color" content="#07101d">\n<style data-th>\n' + CSS + '\n</style>')
+    h = h.replace(styles[0], link)
     body = re.search(r'<body[^>]*>', h).group(0)
     prices = 'class="prices"' in h
     if prices and 'id="tarifs"' not in h:
