@@ -119,6 +119,9 @@ def bloc_chiffre(page):
     return json.loads(re.search(r'<script type="application/json" id="d">(.*?)</script>', page, re.S).group(1))
 
 
+ACCENT = {"SAP FI": "fi", "SAP CO": "co", "Immobilisations": "aa", "SAP MM-FI": "mm"}
+
+
 def contenu_prive(d):
     e = html.escape
     def boite(titre, corps, cls=""):
@@ -162,6 +165,7 @@ def page(modele, d, e_bloc, w_bloc, date):
                  '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("<", "\\u003c") + "</script>", p)
     p = une_fois(r"<header>.*?</header>",
                  f'<header><div class="eyebrow">Fiche SAP FICO · {e(d["module"])}</div><h1><span class="code">{e(d["code"])}</span>{e(d["titre"])}</h1><p class="lede">{intro}</p></header>', p)
+    p = une_fois(r'<body data-m="[a-z]+">', f'<body data-m="{ACCENT.get(d["module"], "fi")}">', p)  # couleur du module (thème app iPhone)
     p = une_fois(r'<p class="where">.*?</p>', f'<p class="where">{e(d["ou"])}</p>', p)
     resume = (f"La fiche complète contient {len(d['spro'])} chemins SPRO, le mécanisme expliqué, les interactions avec l'usage key user, "
               f"{len(d['etapes'])} étapes détaillées, {len(d['a_savoir'])} points à savoir, {len(d['pieges'])} pièges, un cas pratique, "
