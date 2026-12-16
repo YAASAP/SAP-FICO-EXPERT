@@ -1,42 +1,29 @@
 import Foundation
 import CryptoKit
-import CommonCrypto
 
 /// Déchiffre les fiches Premium après un achat intégré valide.
-/// Même format que le site : fiches (code Base32 de 26 caractères, AES-GCM)
-/// et Atlas (e-mail + code, PBKDF2 puis AES-GCM). Les codes viennent de PremiumSecrets.
+/// Les fiches chiffrées (AES-GCM) sont embarquées dans l'app (premium_content.json) :
+/// aucun serveur, lecture hors ligne. Les clés viennent de PremiumSecrets.
 actor PremiumVault {
     static let shared = PremiumVault()
-    private var cache: [String: [String: Any]] = [:]
 
-    func content(for id: String) async -> String? {
-        guard PremiumSecrets.isConfigured, let payload = await fetchPayload(for: id) else { return nil }
-        switch payload["type"] as? String {
-        case "public": return payload["html"] as? String
-        case "fiche": return openFiche(payload)
-        case "atlas": return openAtlas(payload)
-        default: return nil
-        }
-    }
-
-    // MARK: Réseau
-
-    private func fetchPayload(for id: String) async -> [String: Any]? {
-        if let cached = cache[id] { return cached }
-        guard let encoded = (id.split(separator: "/").last.map(String.init) ?? id).addingPercentEncoding(withAllowedCharacters: .urlPathAllowed),
-              let url = URL(string: AppConfig.startURL.absoluteString + "/content/\(encoded).json"),
-              let result = try? await URLSession.shared.data(from: url),
-              (result.1 as? HTTPURLResponse)?.statusCode == 200,
-              let object = try? JSONSerialization.jsonObject(with: result.0) as? [String: Any]
-        else { return nil }
-        cache[id] = object
+    private let payloads: [String: [String: String]] = {
+        guard let url = Bundle.main.url(forResource: "premium_content", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let object = try? JSONSerialization.jsonObject(with: data) as? [String: [String: String]]
+        else { return [:] }
         return object
+    }()
+
+    func content(for id: String) -> String? {
+        guard PremiumSecrets.isConfigured, let payload = payloads[id] else { return nil }
+        return openFiche(payload)
     }
 
     // MARK: Fiches
 
-    private func openFiche(_ payload: [String: Any]) -> String? {
-        guard let e = payload["e"] as? String else { return nil }
+    private func openFiche(_ payload: [String: String]) -> String? {
+        guard let e = payload["e"] else { return nil }
         let code = Array(Self.normalize(PremiumSecrets.ficheCodes))
         guard code.count >= 26, code.count % 26 == 0 else { return nil }
         for start in stride(from: 0, to: code.count, by: 26) {
@@ -44,7 +31,7 @@ actor PremiumVault {
             if let data = Self.decrypt(key: key, combined: e), let text = String(data: data, encoding: .utf8) {
                 return text
             }
-            if let w = payload["w"] as? String,
+            if let w = payload["w"],
                let ficheKey = Self.decrypt(key: key, combined: w),
                let data = Self.decrypt(key: ficheKey, combined: e),
                let text = String(data: data, encoding: .utf8) {
@@ -52,48 +39,6 @@ actor PremiumVault {
             }
         }
         return nil
-    }
-
-    // MARK: Atlas
-
-    private func openAtlas(_ payload: [String: Any]) -> String? {
-        guard let gs = payload["GS"] as? String,
-              let pi = payload["PI"] as? String,
-              let pl = payload["PL"] as? String,
-              let wrappers = payload["WR"] as? [[String: Any]],
-              let iv = Data(base64Encoded: pi),
-              let sealed = Data(base64Encoded: pl)
-        else { return nil }
-        for entry in PremiumSecrets.atlasEntries {
-            let email = entry.email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-            let code = entry.code.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
-            guard !email.isEmpty else { continue }
-            let digest = SHA256.hash(data: Data((gs + email).utf8))
-            let hex = digest.map { String(format: "%02x", $0) }.joined()
-            let id = String(hex.prefix(12))
-            guard let wrapper = wrappers.first(where: { ($0["id"] as? String) == id }),
-                  let s = wrapper["s"] as? String, let salt = Data(base64Encoded: s),
-                  let i = wrapper["i"] as? String, let wrapIV = Data(base64Encoded: i),
-                  let w = wrapper["w"] as? String, let wrapped = Data(base64Encoded: w),
-                  let wrappingKey = Self.pbkdf2("\(email):\(code)", salt: salt),
-                  let rawKey = Self.open(key: wrappingKey, iv: wrapIV, sealed: wrapped),
-                  let data = Self.open(key: rawKey, iv: iv, sealed: sealed),
-                  let text = String(data: data, encoding: .utf8)
-            else { continue }
-            return Self.atlasDocument(text, styles: payload["styles"] as? String ?? "")
-        }
-        return nil
-    }
-
-    /// Le contenu chiffré d'un Atlas n'est qu'une partie de la page d'origine : son script remplit
-    /// aussi le bloc `#stats` de l'en-tête et sa mise en forme vit dans `styles`. Le site, en mode
-    /// natif, l'affiche sans styles et sans en-tête : le script plante et l'Atlas reste vide.
-    /// On ajoute donc le bloc manquant puis les styles. Le `<style>` vient APRÈS le premier élément :
-    /// placé en tête, l'analyseur HTML le range dans <head>, que le site ne garde pas.
-    static func atlasDocument(_ text: String, styles: String) -> String {
-        let css = styles.replacingOccurrences(of: "</style", with: "", options: .caseInsensitive)
-        let stats = text.contains("id=\"stats\"") ? "" : "<div class=\"stats\" id=\"stats\"></div>"
-        return "<div class=\"fico-atlas\">\(stats)</div><style>\(css)</style>\(text)"
     }
 
     // MARK: Outils
@@ -139,21 +84,5 @@ actor PremiumVault {
               let plain = try? AES.GCM.open(box, using: SymmetricKey(data: key))
         else { return nil }
         return plain
-    }
-
-    static func pbkdf2(_ password: String, salt: Data) -> Data? {
-        var derived = Data(count: 32)
-        let status = derived.withUnsafeMutableBytes { out -> Int32 in
-            salt.withUnsafeBytes { saltBytes -> Int32 in
-                CCKeyDerivationPBKDF(
-                    CCPBKDFAlgorithm(kCCPBKDF2),
-                    password, password.utf8.count,
-                    saltBytes.bindMemory(to: UInt8.self).baseAddress, salt.count,
-                    CCPseudoRandomAlgorithm(kCCPRFHmacAlgSHA256),
-                    200_000,
-                    out.bindMemory(to: UInt8.self).baseAddress, 32)
-            }
-        }
-        return status == Int32(kCCSuccess) ? derived : nil
     }
 }
