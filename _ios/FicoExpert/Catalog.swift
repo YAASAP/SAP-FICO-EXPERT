@@ -293,7 +293,7 @@ struct FicheDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
-                ShareLink(item: "\(entry.heading)\n\(entry.summary)\nhttps://yaasap.github.io/SAP-FICO-EXPERT/") {
+                ShareLink(item: "\(entry.heading)\n\(entry.summary)") {
                     Image(systemName: "square.and.arrow.up")
                 }
                 .accessibilityLabel("Partager")

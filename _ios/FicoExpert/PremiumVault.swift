@@ -1,9 +1,8 @@
 import Foundation
-import WebKit
 import CryptoKit
 import CommonCrypto
 
-/// Déchiffre les fiches Premium pour le site, après un achat intégré valide.
+/// Déchiffre les fiches Premium après un achat intégré valide.
 /// Même format que le site : fiches (code Base32 de 26 caractères, AES-GCM)
 /// et Atlas (e-mail + code, PBKDF2 puis AES-GCM). Les codes viennent de PremiumSecrets.
 actor PremiumVault {
@@ -156,18 +155,5 @@ actor PremiumVault {
             }
         }
         return status == Int32(kCCSuccess) ? derived : nil
-    }
-}
-
-/// Réponse aux appels JavaScript `FICO_NATIVE.getPremiumContent(id)` : refuse sans achat valide.
-final class PremiumHandler: NSObject, WKScriptMessageHandlerWithReply {
-    var isPremium = false
-
-    @MainActor
-    func userContentController(_ userContentController: WKUserContentController,
-                               didReceive message: WKScriptMessage) async -> (Any?, String?) {
-        guard isPremium, let id = message.body as? String else { return (nil, "Premium requis") }
-        if let html = await PremiumVault.shared.content(for: id) { return (html, nil) }
-        return (nil, "Contenu indisponible")
     }
 }
