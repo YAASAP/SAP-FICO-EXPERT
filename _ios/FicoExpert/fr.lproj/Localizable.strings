@@ -35,7 +35,7 @@
 "Restauration impossible : %@" = "Restauration impossible : %@";
 "Premium actif" = "Premium actif";
 "Merci ! Toutes les fiches premium sont débloquées sur cet appareil." = "Merci ! Toutes les fiches premium sont débloquées sur cet appareil.";
-"Débloque toutes les fiches premium, atlas et modes opératoires." = "Débloque toutes les fiches premium, atlas et modes opératoires.";
+"Débloque toutes les fiches premium." = "Débloque toutes les fiches premium.";
 "Débloquer · %@" = "Débloquer · %@";
 "Débloquer" = "Débloquer";
 "Restaurer mes achats" = "Restaurer mes achats";
@@ -68,7 +68,7 @@
 "Erreurs courantes et solutions" = "Erreurs courantes et solutions";
 "Mes favoris" = "Mes favoris";
 "Mes fiches marquées" = "Mes fiches marquées";
-"Récents, notes, favoris du site" = "Récents, notes, favoris du site";
+"Favoris et notes" = "Favoris et notes";
 "Atlas & formations" = "Atlas & formations";
 "Agent IA modes op" = "Agent IA modes op";
 "Le mode opératoire SAP FICO sur demande" = "Le mode opératoire SAP FICO sur demande";
