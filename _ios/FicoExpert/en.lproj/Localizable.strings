@@ -35,7 +35,7 @@
 "Restauration impossible : %@" = "Restore failed: %@";
 "Premium actif" = "Premium active";
 "Merci ! Toutes les fiches premium sont débloquées sur cet appareil." = "Thank you! All premium notes are unlocked on this device.";
-"Débloque toutes les fiches premium, atlas et modes opératoires." = "Unlock all premium notes, atlases and step-by-step guides.";
+"Débloque toutes les fiches premium." = "Unlock all premium notes.";
 "Débloquer · %@" = "Unlock · %@";
 "Débloquer" = "Unlock";
 "Restaurer mes achats" = "Restore purchases";
@@ -68,7 +68,7 @@
 "Erreurs courantes et solutions" = "Common errors and solutions";
 "Mes favoris" = "My favorites";
 "Mes fiches marquées" = "My bookmarked notes";
-"Récents, notes, favoris du site" = "Recent, notes, site favorites";
+"Favoris et notes" = "Favorites and notes";
 "Atlas & formations" = "Atlases & training";
 "Agent IA modes op" = "AI how-to agent";
 "Le mode opératoire SAP FICO sur demande" = "SAP FICO step-by-step procedures on demand";
