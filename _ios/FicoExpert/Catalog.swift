@@ -101,6 +101,14 @@ final class CatalogStore: ObservableObject {
         return try? String(contentsOf: url, encoding: .utf8)
     }
 
+    /// Fiches Premium illustrées, embarquées dans l'app au build (déchiffrées par le workflow).
+    /// Affichées seulement après un achat valide : aucun contenu téléchargé ni code à saisir.
+    func illustratedHTML(_ id: String) -> String? {
+        let name = "illus_" + id.replacingOccurrences(of: "/", with: "__")
+        guard let url = Bundle.main.url(forResource: name, withExtension: "html") else { return nil }
+        return try? String(contentsOf: url, encoding: .utf8)
+    }
+
     func cachedHTML(_ id: String) -> String? {
         try? String(contentsOf: cacheURL(id), encoding: .utf8)
     }
@@ -267,15 +275,12 @@ struct FicheDetailView: View {
             } else {
                 VStack(spacing: 12) {
                     Spacer()
-                    Image(systemName: storeManager.isPremium ? "wifi.slash" : "lock")
+                    Image(systemName: storeManager.isPremium ? "exclamationmark.triangle" : "lock")
                         .font(.largeTitle).foregroundColor(.secondary)
                     if storeManager.isPremium {
-                        Text(failed ? L("Fiche indisponible pour le moment. Vérifie ta connexion : une fois ouverte, elle reste lisible hors ligne.")
-                                    : L("Chargement…"))
+                        Text(L("Fiche indisponible dans cette version de l'app."))
                             .font(.subheadline).foregroundColor(.secondary)
                             .multilineTextAlignment(.center)
-                        Button("Réessayer") { Task { await load() } }
-                            .buttonStyle(.bordered)
                     } else {
                         Text(entry.teaser.isEmpty ? L("La fiche complète est incluse avec Premium.") : entry.teaser)
                             .font(.subheadline).foregroundColor(.secondary)
@@ -333,24 +338,21 @@ struct FicheDetailView: View {
     }
 
     @MainActor private func load() async {
+        failed = false
         if let free = catalog.bundledHTML(entry.id) {
             html = free
             return
         }
-        if let cached = catalog.cachedHTML(entry.id) {
-            html = cached
+        guard storeManager.isPremium else {
+            html = nil
             return
         }
-        guard storeManager.isPremium else { return }
-        loading = true
-        failed = false
-        if let content = await PremiumVault.shared.content(for: entry.id) {
-            html = content
-            catalog.saveHTML(content, for: entry.id)
+        if let full = catalog.illustratedHTML(entry.id) {
+            html = full
         } else {
+            html = nil
             failed = true
         }
-        loading = false
     }
 }
 

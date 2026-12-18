@@ -5,10 +5,7 @@ struct HomeView: View {
     @ObservedObject var catalog: CatalogStore
     @ObservedObject var store: StoreManager
     var openCatalog: (_ filter: String, _ query: String) -> Void
-    var openLibrary: () -> Void
-    var openSite: () -> Void
     var openPremium: () -> Void
-    var openAgent: () -> Void = {}
 
     @State private var query = ""
 
@@ -45,16 +42,7 @@ struct HomeView: View {
                 openCatalog(L("Tips & pièges"), "") },
             Tile(id: "fav", title: L("Mes favoris"), subtitle: L("Mes fiches marquées"),
                  symbol: "star.fill", color: Color(red: 0.92, green: 0.35, blue: 0.55), count: catalog.favoriteIDs.count) {
-                openCatalog(L("Favoris"), "") },
-            Tile(id: "lib", title: L("Ma bibliothèque"), subtitle: L("Récents, notes, favoris du site"),
-                 symbol: "books.vertical.fill", color: Color(red: 0.35, green: 0.62, blue: 0.80), count: nil) {
-                openLibrary() },
-            Tile(id: "agent", title: L("Agent IA modes op"), subtitle: L("Le mode opératoire SAP FICO sur demande"),
-                 symbol: "sparkles", color: Color(red: 0.72, green: 0.53, blue: 0.04), count: nil) {
-                openAgent() },
-            Tile(id: "site", title: L("Atlas & formations"), subtitle: L("Le site complet FICO EXPERT"),
-                 symbol: "globe.europe.africa.fill", color: Color(red: 0.45, green: 0.50, blue: 0.62), count: nil) {
-                openSite() }
+                openCatalog(L("Favoris"), "") }
         ]
     }
 

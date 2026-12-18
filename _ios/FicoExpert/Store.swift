@@ -116,7 +116,7 @@ struct PaywallView: View {
                 } else {
                     Text(store.product?.displayName ?? "FICO EXPERT Premium")
                         .font(.system(.title2, design: .serif).weight(.bold))
-                    Text(store.product?.description ?? L("Débloque toutes les fiches premium, atlas et modes opératoires."))
+                    Text(store.product?.description ?? L("Débloque toutes les fiches illustrées : écrans annotés et zones à cliquer."))
                         .multilineTextAlignment(.center)
                         .foregroundColor(.secondary)
 

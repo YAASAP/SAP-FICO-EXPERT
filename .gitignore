@@ -2,3 +2,6 @@
 cles-privees*.json
 brouillons/
 __pycache__/
+
+# Fiches Premium en clair : déchiffrées au build seulement, jamais commitées
+_ios/FicoExpert/Illus/

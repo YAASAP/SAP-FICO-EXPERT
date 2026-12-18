@@ -125,90 +125,36 @@ jobs:
               print("ATTENTION : aucun code Premium fourni, l'achat n'ouvrira aucune fiche.")
           PY
 
-      - name: Vérifier que les codes ouvrent le contenu Premium en ligne
-        # Bloque le build si un Tip ou un Atlas ne s'ouvrirait pas après l'achat (refus Apple 2.1).
+      - name: Déchiffrer les fiches illustrées Premium (embarquées dans l'app)
+        # Les fiches Premium sont chiffrées dans le dépôt public (illus.bin) ; la clé est le secret FICO_ILLUS_KEY.
+        env:
+          FICO_ILLUS_KEY: ${{ secrets.FICO_ILLUS_KEY }}
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/pip" install --quiet cryptography certifi
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet cryptography
           "$RUNNER_TEMP/venv/bin/python" - <<'PY'
-          import base64, glob, hashlib, json, os, re, ssl, sys, urllib.request
-          import certifi
-          CTX = ssl.create_default_context(cafile=certifi.where())
+          import base64, io, os, sys, tarfile, json
           from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-          from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
-          from cryptography.hazmat.primitives import hashes
-
-          secrets = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "premium.json")))
-          start = re.search(r'startURL = URL\(string: "([^"]+)"', open("FicoExpert/FicoExpertApp.swift").read()).group(1)
-          A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"
-
-          def b32(c):
-              bits = value = 0; out = bytearray()
-              for ch in c:
-                  value = (value << 5) | A.index(ch); bits += 5
-                  if bits >= 8:
-                      out.append((value >> (bits - 8)) & 255); bits -= 8; value &= (1 << bits) - 1
-              return bytes(out)
-
-          def gcm(key, iv, sealed):
-              try: return AESGCM(key).decrypt(iv, sealed, None)
-              except Exception: return None
-
-          def dec(key, b64):
-              raw = base64.b64decode(b64)
-              return gcm(key, raw[:12], raw[12:]) if len(raw) > 28 else None
-
-          keys = [b32(secrets["codes"][i:i + 26]) for i in range(0, len(secrets["codes"]), 26)]
-
-          def open_fiche(p):
-              for k in keys:
-                  if dec(k, p["e"]): return True
-                  fk = dec(k, p["w"]) if p.get("w") else None
-                  if fk and dec(fk, p["e"]): return True
-              return False
-
-          def open_atlas(p):
-              email_known = False
-              for email, code in secrets["atlas"]:
-                  email = email.strip().lower(); code = code.strip().upper()
-                  wid = hashlib.sha256((p["GS"] + email).encode()).hexdigest()[:12]
-                  w = next((x for x in p["WR"] if x.get("id") == wid), None)
-                  if not w: continue
-                  email_known = True
-                  kdf = PBKDF2HMAC(hashes.SHA256(), 32, base64.b64decode(w["s"]), 200_000)
-                  raw_key = gcm(kdf.derive(f"{email}:{code}".encode()), base64.b64decode(w["i"]), base64.b64decode(w["w"]))
-                  if raw_key and gcm(raw_key, base64.b64decode(p["PI"]), base64.b64decode(p["PL"])): return True, ""
-              return False, ("code faux pour cet e-mail" if email_known else "aucun e-mail du secret ne correspond")
-
-          def fetch(i):
-              req = urllib.request.Request(f"{start}/content/{i}.json", headers={"User-Agent": "Mozilla/5.0 FicoExpertBuild"})
-              return json.load(urllib.request.urlopen(req, timeout=30, context=CTX))
-
-          groups = {
-              "Tips": sorted(os.path.basename(f)[:-5] for f in glob.glob("../tips-pieges/*.html") if not f.endswith("index.html")),
-              "Atlas": sorted(os.path.basename(f)[:-5] for f in glob.glob("../atlas_*.html")),
-          }
-          # Les résultats sortent aussi en annotations (::notice:: / ::error::), lisibles sans connexion à GitHub.
-          print(f"::notice::Secrets lus : {len(keys)} codes fiches/tips, {len(secrets['atlas'])} entrées Atlas")
-          failed = []
-          for name, ids in groups.items():
-              ok = 0; bad = []
-              for i in ids:
-                  try:
-                      p = fetch(i)
-                  except Exception as e:
-                      bad.append(f"{i} (non téléchargé : {type(e).__name__})"); failed.append(i); continue
-                  if p.get("type") == "atlas":
-                      good, why = open_atlas(p)
-                  else:
-                      good, why = open_fiche(p), "aucun code ne l'ouvre"
-                  ok += good
-                  if not good: failed.append(i); bad.append(f"{i} ({why})")
-              print(f"::notice::{name} ouverts : {ok}/{len(ids)}")
-              if bad: print(f"::error::{name} non ouverts : " + " ; ".join(bad))
-          if failed:
-              print("ÉCHEC : mettre à jour FICO_TIPS_CODES / FICO_ATLAS_ENTRIES, puis relancer.")
-              sys.exit(1)
+          k = (os.environ.get("FICO_ILLUS_KEY") or "").strip()
+          if not k:
+              print("::error::Secret FICO_ILLUS_KEY absent : l'achat n'ouvrirait aucune fiche. Build arrêté."); sys.exit(1)
+          raw = open("illus.bin", "rb").read()
+          try:
+              data = AESGCM(base64.b64decode(k)).decrypt(raw[:12], raw[12:], b"FICO-ILLUS-v1")
+          except Exception:
+              print("::error::FICO_ILLUS_KEY ne déchiffre pas illus.bin. Build arrêté."); sys.exit(1)
+          os.makedirs("FicoExpert/Illus", exist_ok=True)
+          with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as t:
+              for m in t.getmembers():
+                  if not (m.isfile() and m.name.startswith("illus_") and m.name.endswith(".html") and "/" not in m.name):
+                      print(f"::error::Entrée inattendue {m.name}"); sys.exit(1)
+              t.extractall("FicoExpert/Illus")
+          ids = [e["id"] for e in json.load(open("FicoExpert/catalogue.json"))]
+          manque = [i for i in ids if not os.path.exists(f"FicoExpert/Illus/illus_{i.replace('/', '__')}.html")
+                    and not os.path.exists(f"FicoExpert/fiche_{i}.html")]
+          if manque:
+              print(f"::error::Fiches sans contenu : {manque}"); sys.exit(1)
+          print(f"::notice::{len(os.listdir('FicoExpert/Illus'))} fiches illustrées embarquées, toutes les entrées du catalogue couvertes")
           PY
 
       - name: Installer XcodeGen et générer le projet
