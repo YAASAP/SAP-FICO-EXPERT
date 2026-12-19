@@ -1,0 +1,4 @@
+node_modules/
+src/knowledge.json
+src/apple_root.js
+.wrangler/

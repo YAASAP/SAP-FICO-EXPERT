@@ -1,0 +1,66 @@
+name: Assistant IA (Cloudflare Worker)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["_ai/**", "_ios/illus.bin", "_ios/FicoExpert/catalogue.json"]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: _ai/worker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Vérifier les secrets
+        env:
+          CF: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          AK: ${{ secrets.ANTHROPIC_API_KEY }}
+          IK: ${{ secrets.FICO_ILLUS_KEY }}
+        run: |
+          [ -n "$CF" ] || { echo "::error::Secret CLOUDFLARE_API_TOKEN absent"; exit 1; }
+          [ -n "$AK" ] || { echo "::error::Secret ANTHROPIC_API_KEY absent"; exit 1; }
+          [ -n "$IK" ] || { echo "::error::Secret FICO_ILLUS_KEY absent"; exit 1; }
+
+      - name: Base de connaissances (fiches déchiffrées, jamais commitées)
+        env:
+          FICO_ILLUS_KEY: ${{ secrets.FICO_ILLUS_KEY }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/v" && "$RUNNER_TEMP/v/bin/pip" install --quiet cryptography
+          "$RUNNER_TEMP/v/bin/python" - <<'PY'
+          import base64, io, os, tarfile
+          from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+          raw = open("../../_ios/illus.bin", "rb").read()
+          data = AESGCM(base64.b64decode(os.environ["FICO_ILLUS_KEY"].strip())).decrypt(raw[:12], raw[12:], b"FICO-ILLUS-v1")
+          os.makedirs(os.environ["RUNNER_TEMP"] + "/illus", exist_ok=True)
+          tarfile.open(fileobj=io.BytesIO(data), mode="r:gz").extractall(os.environ["RUNNER_TEMP"] + "/illus")
+          PY
+          python3 build_knowledge.py "$RUNNER_TEMP/illus" ../../_ios/FicoExpert/catalogue.json ../../_ios/FicoExpert/fiche_swdd-scenario.html
+
+      - name: Certificat racine Apple (Apple Root CA - G3, empreinte vérifiée)
+        run: |
+          curl -fsSL -o root.cer https://www.apple.com/certificateauthority/AppleRootCA-G3.cer
+          FP=$(openssl x509 -inform der -in root.cer -noout -fingerprint -sha256 | cut -d= -f2)
+          echo "Empreinte : $FP"
+          [ "$FP" = "63:34:3A:BF:B8:9A:6A:03:EB:B5:7E:9B:3F:5F:A7:BE:7C:4F:5C:75:6F:30:17:B3:A8:C4:88:C3:65:3E:91:79" ] || { echo "::error::Empreinte inattendue du certificat Apple"; exit 1; }
+          PEM=$(openssl x509 -inform der -in root.cer | awk '{printf "%s\\n", $0}')
+          echo "export const APPLE_ROOT_G3_PEM = \"$PEM\";" > src/apple_root.js
+
+      - name: Déployer le Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          npm ci --silent
+          npx wrangler deploy 2>&1 | tee deploy.log
+          printf '%s' "$ANTHROPIC_API_KEY" | npx wrangler secret put ANTHROPIC_API_KEY
+          URL=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1)
+          echo "::notice::Assistant en ligne : $URL"
+          sleep 5; curl -fsS "$URL/health" && echo

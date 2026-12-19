@@ -1,0 +1,11 @@
+name = "fico-expert-ai"
+main = "src/index.js"
+compatibility_date = "2026-06-01"
+workers_dev = true
+
+[[kv_namespaces]]
+binding = "QUOTA"
+id = "644361fce42149e5ae329032809312cb"
+
+[observability]
+enabled = true

@@ -1,0 +1,8 @@
+{
+  "name": "fico-expert-ai",
+  "private": true,
+  "type": "module",
+  "scripts": { "deploy": "wrangler deploy" },
+  "dependencies": { "@peculiar/x509": "^1.12.3" },
+  "devDependencies": { "wrangler": "^4.0.0" }
+}
