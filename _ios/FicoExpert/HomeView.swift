@@ -36,6 +36,9 @@ struct HomeView: View {
             Tile(id: "mm", title: L("Logistique MM-FI"), subtitle: L("Achats, stocks, GR/IR"),
                  symbol: "shippingbox.fill", color: Color(red: 0.62, green: 0.40, blue: 0.90), count: count("SAP MM-FI")) {
                 openCatalog("SAP MM-FI", "") },
+            Tile(id: "deriv", title: L("Dérivations"), subtitle: L("Validations, substitutions, CP, CO-PA"),
+                 symbol: "arrow.triangle.branch", color: Color(red: 0.15, green: 0.70, blue: 0.80), count: count(L("Dérivations"))) {
+                openCatalog(L("Dérivations"), "") },
             Tile(id: "tips", title: L("Tips & pièges"), subtitle: L("Erreurs courantes et solutions"),
                  symbol: "lightbulb.fill", color: Color(red: 0.93, green: 0.72, blue: 0.15),
                  count: catalog.entries.filter { $0.isTip }.count) {

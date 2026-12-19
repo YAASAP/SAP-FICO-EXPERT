@@ -1024,5 +1024,95 @@
   "summary": "Join company-code and general vendor data to list names, posting blocks and payment terms per company code.",
   "where": "SE16H, tables LFB1 and LFA1",
   "teaser": "Illustrated sheet (in French): 2 annotated screens, 7 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "cloture-annuelle-ordre",
+  "module": "SAP FI",
+  "code": "AJRW · AFAB · AJAB · FAGLGVTR",
+  "title": "Year-end closing: the order of steps",
+  "summary": "The year-end sequence that avoids blocks: open the new year, depreciation, valuation, carry-forwards, asset year-end close.",
+  "where": "OB52, AJRW, AFAB, FAGL_FCV, FAGLGVTR, F.07, AJAB",
+  "teaser": "Illustrated sheet (in French): 1 annotated screen, 5 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "cloture-afab",
+  "module": "Fixed assets",
+  "code": "AFAB",
+  "title": "Posting depreciation",
+  "summary": "Run AFAB as planned, repeat or restart, read the log and fix errors that block the next period.",
+  "where": "Transaction AFAB, log AFBP",
+  "teaser": "Illustrated sheet (in French): 2 annotated screens, 8 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "cloture-ajab",
+  "module": "Fixed assets",
+  "code": "AJRW · AJAB",
+  "title": "Opening and closing the asset fiscal year",
+  "summary": "AJRW opens the next fiscal year in FI-AA, AJAB closes the current one once depreciation is posted.",
+  "where": "Transactions AJRW, AJAB, OAAQ",
+  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "cloture-faglgvtr",
+  "module": "SAP FI",
+  "code": "FAGLGVTR · F.07 · OB53",
+  "title": "Balance carry-forward: G/L, customers, vendors",
+  "summary": "Retained earnings account, G/L carry-forward per ledger, subledger carry-forward and opening balance checks.",
+  "where": "OB53, FAGLGVTR, F.07",
+  "teaser": "Illustrated sheet (in French): 3 annotated screens, 9 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "cloture-co",
+  "module": "SAP CO",
+  "code": "OKP1 · KSU5 · KSV5 · KO88",
+  "title": "CO period-end closing",
+  "summary": "Order of CO period-end runs (assessments, distributions, settlements) then period lock.",
+  "where": "KSU5, KSV5, KSII, KO88, CO88, OKP1",
+  "teaser": "Illustrated sheet (in French): 2 annotated screens, 4 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "deriv-vue-ensemble",
+  "module": "Derivations",
+  "code": "GGB0 · GGB1 · 8KER · KEDR",
+  "title": "Which derivation tool for which need?",
+  "summary": "Validation, substitution, partner profit center or CO-PA characteristic: the map of tools and their activation.",
+  "where": "GGB0/OB28, GGB1/OBBH, 3KEH, 8KER/8KES, KEDR",
+  "teaser": "Illustrated sheet (in French): 1 annotated screen, 4 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "deriv-ggb0",
+  "module": "Derivations",
+  "code": "GGB0 · OB28",
+  "title": "Document validation",
+  "summary": "Block or warn on a posting: callup point, prerequisite, check, message, then activation per company code.",
+  "where": "Transactions GGB0 and OB28",
+  "teaser": "Illustrated sheet (in French): 3 annotated screens, 13 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "deriv-ggb1",
+  "module": "Derivations",
+  "code": "GGB1 · OBBH",
+  "title": "Document substitution",
+  "summary": "Fill a document field automatically: prerequisite, target field, method (constant, field, exit) and activation.",
+  "where": "Transactions GGB1 and OBBH",
+  "teaser": "Illustrated sheet (in French): 3 annotated screens, 10 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "deriv-8ker-8kes",
+  "module": "Derivations",
+  "code": "8KER · 8KES",
+  "title": "Partner profit center: sales and purchasing",
+  "summary": "Derivation rules for the partner profit center for intercompany and segment elimination.",
+  "where": "Transactions 8KER (sales) and 8KES (purchasing)",
+  "teaser": "Illustrated sheet (in French): 2 annotated screens, 7 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "deriv-kedr",
+  "module": "Derivations",
+  "code": "KEDR",
+  "title": "CO-PA characteristic derivation",
+  "summary": "Derivation strategy: table lookups, rules, exits, step order and test.",
+  "where": "Transaction KEDR (operating concern)",
+  "teaser": "Illustrated sheet (in French): 2 annotated screens, 7 numbered click points, pitfalls and checks."
  }
 ]

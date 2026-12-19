@@ -1024,5 +1024,95 @@
   "summary": "Joindre données société et données générales fournisseurs pour lister noms, blocages et conditions de paiement par société.",
   "where": "SE16H, tables LFB1 et LFA1",
   "teaser": "Fiche illustrée : 2 écrans annotés, 7 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "cloture-annuelle-ordre",
+  "module": "SAP FI",
+  "code": "AJRW · AFAB · AJAB · FAGLGVTR",
+  "title": "Clôture annuelle : l'ordre des opérations",
+  "summary": "La séquence de fin d'exercice qui évite les blocages : ouverture N+1, amortissements, évaluation, reports, clôture AA.",
+  "where": "OB52, AJRW, AFAB, FAGL_FCV, FAGLGVTR, F.07, AJAB",
+  "teaser": "Fiche illustrée : 1 écran annoté, 5 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "cloture-afab",
+  "module": "Immobilisations",
+  "code": "AFAB",
+  "title": "Comptabiliser les amortissements",
+  "summary": "Lancer AFAB en planifiée, répétition ou reprise, lire le journal et corriger les erreurs qui bloquent la période suivante.",
+  "where": "Transaction AFAB, journal AFBP",
+  "teaser": "Fiche illustrée : 2 écrans annotés, 8 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "cloture-ajab",
+  "module": "Immobilisations",
+  "code": "AJRW · AJAB",
+  "title": "Ouverture et clôture de l'exercice AA",
+  "summary": "AJRW ouvre l'exercice suivant dans FI-AA, AJAB ferme l'exercice courant une fois les amortissements comptabilisés.",
+  "where": "Transactions AJRW, AJAB, OAAQ",
+  "teaser": "Fiche illustrée : 2 écrans annotés, 6 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "cloture-faglgvtr",
+  "module": "SAP FI",
+  "code": "FAGLGVTR · F.07 · OB53",
+  "title": "Report des soldes : G/L, clients, fournisseurs",
+  "summary": "Compte de report du résultat, report G/L par ledger, report des sous-ledgers et contrôles des soldes d'ouverture.",
+  "where": "OB53, FAGLGVTR, F.07",
+  "teaser": "Fiche illustrée : 3 écrans annotés, 9 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "cloture-co",
+  "module": "SAP CO",
+  "code": "OKP1 · KSU5 · KSV5 · KO88",
+  "title": "Clôture CO : la période de contrôle de gestion",
+  "summary": "Ordre des traitements CO de fin de mois (imputations, répartitions, décomptes) puis verrouillage de la période.",
+  "where": "KSU5, KSV5, KSII, KO88, CO88, OKP1",
+  "teaser": "Fiche illustrée : 2 écrans annotés, 4 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "deriv-vue-ensemble",
+  "module": "Dérivations",
+  "code": "GGB0 · GGB1 · 8KER · KEDR",
+  "title": "Quel outil de dérivation pour quel besoin ?",
+  "summary": "Validation, substitution, centre de profit partenaire ou caractéristique CO-PA : la carte des outils et leur activation.",
+  "where": "GGB0/OB28, GGB1/OBBH, 3KEH, 8KER/8KES, KEDR",
+  "teaser": "Fiche illustrée : 1 écran annoté, 4 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "deriv-ggb0",
+  "module": "Dérivations",
+  "code": "GGB0 · OB28",
+  "title": "Validation de pièce",
+  "summary": "Bloquer ou avertir sur une écriture : point d'appel, prérequis, contrôle, message, puis activation par société.",
+  "where": "Transactions GGB0 et OB28",
+  "teaser": "Fiche illustrée : 3 écrans annotés, 13 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "deriv-ggb1",
+  "module": "Dérivations",
+  "code": "GGB1 · OBBH",
+  "title": "Substitution de pièce",
+  "summary": "Remplir automatiquement une zone de la pièce : prérequis, zone cible, méthode (constante, zone, exit) et activation.",
+  "where": "Transactions GGB1 et OBBH",
+  "teaser": "Fiche illustrée : 3 écrans annotés, 10 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "deriv-8ker-8kes",
+  "module": "Dérivations",
+  "code": "8KER · 8KES",
+  "title": "Centre de profit partenaire : ventes et achats",
+  "summary": "Règles de dérivation du centre de profit partenaire pour l'interco et l'élimination par segment.",
+  "where": "Transactions 8KER (ventes) et 8KES (achats)",
+  "teaser": "Fiche illustrée : 2 écrans annotés, 7 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "deriv-kedr",
+  "module": "Dérivations",
+  "code": "KEDR",
+  "title": "Dérivation des caractéristiques CO-PA",
+  "summary": "Stratégie de dérivation : lectures de table, règles, exits, ordre des étapes et test.",
+  "where": "Transaction KEDR (zone de résultat)",
+  "teaser": "Fiche illustrée : 2 écrans annotés, 7 zones à cliquer numérotées, pièges et contrôles."
  }
 ]
