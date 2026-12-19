@@ -997,5 +997,32 @@
   "summary": "",
   "where": "",
   "teaser": "Fiche illustrée : 2 écrans annotés, 3 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "se16h-jointure",
+  "module": "SAP FI",
+  "code": "SE16H",
+  "title": "Jointure de tables : la méthode",
+  "summary": "Croiser deux tables directement dans SE16H : table de gauche, définition de jointure, type inner ou left outer, conditions de clé, colonnes et totaux.",
+  "where": "Transaction SE16H, bouton « Définition de jointure »",
+  "teaser": "Fiche illustrée : 4 écrans annotés, 12 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "se16h-bkpf-bseg",
+  "module": "SAP FI",
+  "code": "SE16H",
+  "title": "Exemple : pièces et postes (BKPF ↔ BSEG / ACDOCA)",
+  "summary": "Lister les pièces d'un type avec leurs comptes et montants en joignant en-têtes et postes sur société, numéro et exercice.",
+  "where": "SE16H, tables BKPF et BSEG (ou ACDOCA en S/4HANA)",
+  "teaser": "Fiche illustrée : 2 écrans annotés, 6 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "se16h-lfa1-lfb1",
+  "module": "SAP FI",
+  "code": "SE16H",
+  "title": "Exemple : fournisseurs par société avec blocages",
+  "summary": "Joindre données société et données générales fournisseurs pour lister noms, blocages et conditions de paiement par société.",
+  "where": "SE16H, tables LFB1 et LFA1",
+  "teaser": "Fiche illustrée : 2 écrans annotés, 7 zones à cliquer numérotées, pièges et contrôles."
  }
 ]

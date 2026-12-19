@@ -997,5 +997,32 @@
   "summary": "",
   "where": "",
   "teaser": "Illustrated sheet (in French): 2 annotated screens, 3 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "se16h-jointure",
+  "module": "SAP FI",
+  "code": "SE16H",
+  "title": "Table join: the method",
+  "summary": "Join two tables directly in SE16H: left table, join definition, inner or left outer type, key conditions, columns and totals.",
+  "where": "Transaction SE16H, “Join definition” button",
+  "teaser": "Illustrated sheet (in French): 4 annotated screens, 12 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "se16h-bkpf-bseg",
+  "module": "SAP FI",
+  "code": "SE16H",
+  "title": "Example: documents and line items (BKPF ↔ BSEG / ACDOCA)",
+  "summary": "List documents of a given type with their accounts and amounts by joining headers and items on company code, number and fiscal year.",
+  "where": "SE16H, tables BKPF and BSEG (or ACDOCA in S/4HANA)",
+  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "se16h-lfa1-lfb1",
+  "module": "SAP FI",
+  "code": "SE16H",
+  "title": "Example: vendors per company code with blocks",
+  "summary": "Join company-code and general vendor data to list names, posting blocks and payment terms per company code.",
+  "where": "SE16H, tables LFB1 and LFA1",
+  "teaser": "Illustrated sheet (in French): 2 annotated screens, 7 numbered click points, pitfalls and checks."
  }
 ]
