@@ -112,7 +112,7 @@ struct HomeView: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(store.isPremium ? L("Premium actif") : L("Débloquer toutes les fiches"))
                                     .font(.headline).foregroundColor(.white)
-                                Text(store.isPremium ? L("Toutes les fiches, hors ligne") : L("Lecture complète, achat unique"))
+                                Text(store.isPremium ? L("Toutes les fiches, hors ligne") : L("Abonnement mensuel, sans engagement"))
                                     .font(.caption).foregroundColor(.white.opacity(0.65))
                             }
                             Spacer()

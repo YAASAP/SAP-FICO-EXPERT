@@ -78,3 +78,17 @@
 "Fiche indisponible dans cette version de l'app." = "This sheet is not available in this version of the app.";
 "Dérivations" = "Derivations";
 "Validations, substitutions, CP, CO-PA" = "Validations, substitutions, PC, CO-PA";
+"Abonnement introuvable pour le moment." = "Subscription not available right now.";
+"jour" = "day";
+"semaine" = "week";
+"mois" = "month";
+"an" = "year";
+"Merci ! Votre achat à vie débloque toutes les fiches premium." = "Thank you! Your lifetime purchase unlocks every premium sheet.";
+"Merci ! Toutes les fiches premium sont débloquées tant que l'abonnement est actif." = "Thank you! Every premium sheet is unlocked while your subscription is active.";
+"Gérer mon abonnement" = "Manage my subscription";
+"Toutes les fiches illustrées : écrans annotés, zones à cliquer, pièges et contrôles. Nouvelles fiches incluses." = "Every illustrated sheet: annotated screens, click points, pitfalls and checks. New sheets included.";
+"S'abonner" = "Subscribe";
+"Abonnement mensuel renouvelé automatiquement. Le paiement est débité sur votre compte Apple à la confirmation. L'abonnement se renouvelle sauf résiliation au moins 24 h avant la fin de la période en cours. Gérez ou résiliez-le dans Réglages > [votre nom] > Abonnements." = "Monthly auto-renewing subscription. Payment is charged to your Apple Account at confirmation. It renews unless cancelled at least 24 hours before the end of the current period. Manage or cancel it in Settings > [your name] > Subscriptions.";
+"Conditions d'utilisation" = "Terms of Use";
+"Confidentialité" = "Privacy";
+"Abonnement mensuel, sans engagement" = "Monthly subscription, cancel anytime";
