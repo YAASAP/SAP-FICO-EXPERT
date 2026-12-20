@@ -1114,5 +1114,185 @@
   "summary": "Stratégie de dérivation : lectures de table, règles, exits, ordre des étapes et test.",
   "where": "Transaction KEDR (zone de résultat)",
   "teaser": "Fiche illustrée : 2 écrans annotés, 7 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "dep-f5-201-periode",
+  "module": "Dépannage",
+  "code": "F5 201 · OB52",
+  "title": "Période comptable non ouverte (F5 201)",
+  "summary": "La pièce est refusée car la période n'est pas ouverte pour ce type de compte.",
+  "where": "OB52, OBBP, OB29, MMPV, MMRV",
+  "teaser": "Fiche illustrée : 2 écrans annotés, 8 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "dep-m7-053-periode-mm",
+  "module": "Dépannage",
+  "code": "M7 053 · MMPV",
+  "title": "Période MM fermée (M7 053)",
+  "summary": "Entrée de marchandises ou facture refusée : la période MM n'est pas la bonne.",
+  "where": "MMPV, MMRV, OB52, MIGO, MIRO",
+  "teaser": "Fiche illustrée : 2 écrans annotés, 6 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "dep-f5-808-zone-obligatoire",
+  "module": "Dépannage",
+  "code": "F5 808 · OBC4",
+  "title": "Zone obligatoire pour le compte (F5 808)",
+  "summary": "Une zone est exigée par le groupe de statut de zone du compte ou par la clé de comptabilisation.",
+  "where": "FS00, OBC4, OB41, OBC5, OB14",
+  "teaser": "Fiche illustrée : 3 écrans annotés, 10 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "dep-ki-235-objet-co",
+  "module": "Dépannage",
+  "code": "KI 235 · OKB9",
+  "title": "Imputation CO obligatoire (KI 235)",
+  "summary": "Le compte est une nature comptable : la ligne doit porter un objet CO (centre de coûts, ordre, OTP…).",
+  "where": "OKB9, FS00, KA03, KSB1, OBC4",
+  "teaser": "Fiche illustrée : 3 écrans annotés, 10 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "dep-centre-couts-bloque",
+  "module": "Dépannage",
+  "code": "KS02",
+  "title": "Centre de coûts bloqué pour les comptabilisations",
+  "summary": "Le centre existe mais refuse les coûts réels : indicateur de blocage actif.",
+  "where": "KS02, KS03, KSH2, KSB1",
+  "teaser": "Fiche illustrée : 2 écrans annotés, 6 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "dep-f5-702-solde-devise",
+  "module": "Dépannage",
+  "code": "F5 702",
+  "title": "Solde en devise de transaction (F5 702)",
+  "summary": "La pièce générée (facture SD, MIRO, interface) n'est pas équilibrée : souvent un arrondi ou une ligne de TVA.",
+  "where": "VFX3, VF02, MIRO, FTXP, OB90",
+  "teaser": "Fiche illustrée : 2 écrans annotés, 6 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "dep-f5-727-postes-max",
+  "module": "Dépannage",
+  "code": "F5 727 · OBCY",
+  "title": "Nombre maximal de postes atteint (F5 727)",
+  "summary": "Une pièce FI ne peut pas dépasser 999 postes : SAP refuse les gros documents (facture, inventaire, interface).",
+  "where": "OBCY, VFX3, FB03",
+  "teaser": "Fiche illustrée : 2 écrans annotés, 6 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "dep-glt2-201-zone-equilibrage",
+  "module": "Dépannage",
+  "code": "GLT2 201",
+  "title": "Zone d'équilibrage non renseignée (GLT2 201)",
+  "summary": "Document splitting : une ligne n'a pas de centre de profit (ou de segment) alors que la zone est obligatoire.",
+  "where": "FB50, GSP_RD, FAGL_SPLIT, 3KEH, GGB1",
+  "teaser": "Fiche illustrée : 3 écrans annotés, 6 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "dep-f5-263-ecart-lettrage",
+  "module": "Dépannage",
+  "code": "F5 263 · OBA3",
+  "title": "Écart trop important pour le lettrage (F5 263)",
+  "summary": "Le paiement ne couvre pas la facture et l'écart dépasse les tolérances.",
+  "where": "F-28, F-32, OBA3, OBA4, OBXL",
+  "teaser": "Fiche illustrée : 2 écrans annotés, 6 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "dep-sg-105-taux-change",
+  "module": "Dépannage",
+  "code": "SG 105 · OB08",
+  "title": "Taux de change absent (SG 105)",
+  "summary": "Aucun cours n'est trouvé pour la paire de devises, le type de cours et la date.",
+  "where": "OB08, OBBS, OB07, TCURR",
+  "teaser": "Fiche illustrée : 2 écrans annotés, 6 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "dep-compte-bloque",
+  "module": "Dépannage",
+  "code": "FS00 · BP",
+  "title": "Compte bloqué pour la comptabilisation",
+  "summary": "Le compte G/L, le client ou le fournisseur porte un blocage de comptabilisation.",
+  "where": "BP, FK05, FD05, FS00, XK05",
+  "teaser": "Fiche illustrée : 3 écrans annotés, 9 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "dep-compte-absent-societe",
+  "module": "Dépannage",
+  "code": "FS00 · FSS0",
+  "title": "Compte non créé dans la société",
+  "summary": "Le compte existe dans le plan de comptes mais pas au niveau de la société.",
+  "where": "FS00, FSS0, FS15, BP",
+  "teaser": "Fiche illustrée : 2 écrans annotés, 5 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "dep-tranche-numeros",
+  "module": "Dépannage",
+  "code": "FBN1 · OBA7",
+  "title": "Tranche de numéros absente pour l'exercice",
+  "summary": "Le type de pièce pointe vers une tranche qui n'existe pas pour le nouvel exercice.",
+  "where": "FBN1, OBA7, OBH2",
+  "teaser": "Fiche illustrée : 2 écrans annotés, 6 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "dep-code-tva",
+  "module": "Dépannage",
+  "code": "FTXP · FS00",
+  "title": "Code TVA refusé ou absent sur un compte",
+  "summary": "La catégorie fiscale du compte n'accepte pas le code saisi, ou exige un code.",
+  "where": "FS00, FTXP, OB40, S_ALR_87012357",
+  "teaser": "Fiche illustrée : 2 écrans annotés, 6 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "dep-tolerance-utilisateur",
+  "module": "Dépannage",
+  "code": "OBA4 · OB57",
+  "title": "Montant au-delà de la tolérance de l'utilisateur",
+  "summary": "L'utilisateur n'est pas autorisé à comptabiliser une pièce ou un poste aussi élevé.",
+  "where": "OBA4, OB57, OBA3",
+  "teaser": "Fiche illustrée : 3 écrans annotés, 7 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "dep-fb08-piece-lettree",
+  "module": "Dépannage",
+  "code": "FB08 · FBRA",
+  "title": "Annulation impossible : pièce lettrée",
+  "summary": "FB08 refuse d'annuler une pièce dont un poste est déjà lettré (paiement, compensation).",
+  "where": "FB08, FBRA, FB03, MR8M, VF11",
+  "teaser": "Fiche illustrée : 2 écrans annotés, 5 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "dep-miro-blocage-r",
+  "module": "Dépannage",
+  "code": "MRBR · OMR6",
+  "title": "Facture bloquée au paiement (R) après MIRO",
+  "summary": "La facture est comptabilisée mais bloquée car un écart dépasse les tolérances de vérification.",
+  "where": "MRBR, OMR6, MIRO, FB03, F110",
+  "teaser": "Fiche illustrée : 2 écrans annotés, 4 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "dep-message-validation",
+  "module": "Dépannage",
+  "code": "GGB0 · OB28 · SE91",
+  "title": "Message bloquant maison : retrouver la validation",
+  "summary": "Un message de classe Z bloque la saisie : il vient presque toujours d'une validation GGB0.",
+  "where": "GGB0, OB28, SE91, GGB1, OBBH",
+  "teaser": "Fiche illustrée : 3 écrans annotés, 9 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "dep-objet-co-validite",
+  "module": "Dépannage",
+  "code": "KS03 · KE53",
+  "title": "Objet CO non valide à la date",
+  "summary": "Le centre de coûts ou de profit existe, mais pas à la date comptable de la pièce.",
+  "where": "KS03, KS02, KE53, KE52",
+  "teaser": "Fiche illustrée : 2 écrans annotés, 4 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "dep-nature-secondaire-fi",
+  "module": "Dépannage",
+  "code": "FS00 · KA06",
+  "title": "Comptabilisation FI sur une nature comptable secondaire",
+  "summary": "Une nature secondaire ne reçoit que des flux CO internes : la saisie FI est refusée.",
+  "where": "FS00, KA03, KA06, KB11N, KSU5",
+  "teaser": "Fiche illustrée : 2 écrans annotés, 4 zones à cliquer numérotées, pièges et contrôles."
  }
 ]

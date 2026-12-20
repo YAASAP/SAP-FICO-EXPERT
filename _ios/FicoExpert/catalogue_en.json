@@ -1114,5 +1114,185 @@
   "summary": "Derivation strategy: table lookups, rules, exits, step order and test.",
   "where": "Transaction KEDR (operating concern)",
   "teaser": "Illustrated sheet (in French): 2 annotated screens, 7 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "dep-f5-201-periode",
+  "module": "Troubleshooting",
+  "code": "F5 201 · OB52",
+  "title": "Posting period not open (F5 201)",
+  "summary": "The document is rejected because the period is not open for this account type.",
+  "where": "OB52, OBBP, OB29, MMPV, MMRV",
+  "teaser": "Illustrated sheet (in French): 2 annotated screens, 8 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "dep-m7-053-periode-mm",
+  "module": "Troubleshooting",
+  "code": "M7 053 · MMPV",
+  "title": "MM period closed (M7 053)",
+  "summary": "Goods receipt or invoice rejected: the MM period is not the right one.",
+  "where": "MMPV, MMRV, OB52, MIGO, MIRO",
+  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "dep-f5-808-zone-obligatoire",
+  "module": "Troubleshooting",
+  "code": "F5 808 · OBC4",
+  "title": "Required field for the account (F5 808)",
+  "summary": "A field is required by the account's field status group or by the posting key.",
+  "where": "FS00, OBC4, OB41, OBC5, OB14",
+  "teaser": "Illustrated sheet (in French): 3 annotated screens, 10 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "dep-ki-235-objet-co",
+  "module": "Troubleshooting",
+  "code": "KI 235 · OKB9",
+  "title": "CO account assignment required (KI 235)",
+  "summary": "The account is a cost element: the line needs a CO object (cost center, order, WBS…).",
+  "where": "OKB9, FS00, KA03, KSB1, OBC4",
+  "teaser": "Illustrated sheet (in French): 3 annotated screens, 10 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "dep-centre-couts-bloque",
+  "module": "Troubleshooting",
+  "code": "KS02",
+  "title": "Cost center locked for postings",
+  "summary": "The cost center exists but rejects actual costs: a lock indicator is set.",
+  "where": "KS02, KS03, KSH2, KSB1",
+  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "dep-f5-702-solde-devise",
+  "module": "Troubleshooting",
+  "code": "F5 702",
+  "title": "Balance in transaction currency (F5 702)",
+  "summary": "The generated document (SD invoice, MIRO, interface) does not balance: usually rounding or a tax line.",
+  "where": "VFX3, VF02, MIRO, FTXP, OB90",
+  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "dep-f5-727-postes-max",
+  "module": "Troubleshooting",
+  "code": "F5 727 · OBCY",
+  "title": "Maximum number of items reached (F5 727)",
+  "summary": "An FI document cannot exceed 999 line items: SAP rejects large documents.",
+  "where": "OBCY, VFX3, FB03",
+  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "dep-glt2-201-zone-equilibrage",
+  "module": "Troubleshooting",
+  "code": "GLT2 201",
+  "title": "Balancing field not filled (GLT2 201)",
+  "summary": "Document splitting: a line has no profit center (or segment) although the field is required.",
+  "where": "FB50, GSP_RD, FAGL_SPLIT, 3KEH, GGB1",
+  "teaser": "Illustrated sheet (in French): 3 annotated screens, 6 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "dep-f5-263-ecart-lettrage",
+  "module": "Troubleshooting",
+  "code": "F5 263 · OBA3",
+  "title": "Difference too large for clearing (F5 263)",
+  "summary": "The payment does not cover the invoice and the difference exceeds tolerances.",
+  "where": "F-28, F-32, OBA3, OBA4, OBXL",
+  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "dep-sg-105-taux-change",
+  "module": "Troubleshooting",
+  "code": "SG 105 · OB08",
+  "title": "Missing exchange rate (SG 105)",
+  "summary": "No rate is found for the currency pair, rate type and date.",
+  "where": "OB08, OBBS, OB07, TCURR",
+  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "dep-compte-bloque",
+  "module": "Troubleshooting",
+  "code": "FS00 · BP",
+  "title": "Account blocked for posting",
+  "summary": "The G/L account, customer or vendor has a posting block.",
+  "where": "BP, FK05, FD05, FS00, XK05",
+  "teaser": "Illustrated sheet (in French): 3 annotated screens, 9 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "dep-compte-absent-societe",
+  "module": "Troubleshooting",
+  "code": "FS00 · FSS0",
+  "title": "Account not created in the company code",
+  "summary": "The account exists in the chart of accounts but not at company code level.",
+  "where": "FS00, FSS0, FS15, BP",
+  "teaser": "Illustrated sheet (in French): 2 annotated screens, 5 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "dep-tranche-numeros",
+  "module": "Troubleshooting",
+  "code": "FBN1 · OBA7",
+  "title": "Number range missing for the fiscal year",
+  "summary": "The document type points to a number range that does not exist for the new year.",
+  "where": "FBN1, OBA7, OBH2",
+  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "dep-code-tva",
+  "module": "Troubleshooting",
+  "code": "FTXP · FS00",
+  "title": "Tax code rejected or missing on an account",
+  "summary": "The account's tax category does not accept the code entered, or requires one.",
+  "where": "FS00, FTXP, OB40, S_ALR_87012357",
+  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "dep-tolerance-utilisateur",
+  "module": "Troubleshooting",
+  "code": "OBA4 · OB57",
+  "title": "Amount above the user's tolerance",
+  "summary": "The user is not allowed to post such a large document or item.",
+  "where": "OBA4, OB57, OBA3",
+  "teaser": "Illustrated sheet (in French): 3 annotated screens, 7 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "dep-fb08-piece-lettree",
+  "module": "Troubleshooting",
+  "code": "FB08 · FBRA",
+  "title": "Reversal impossible: document cleared",
+  "summary": "FB08 refuses to reverse a document with a cleared item (payment, clearing).",
+  "where": "FB08, FBRA, FB03, MR8M, VF11",
+  "teaser": "Illustrated sheet (in French): 2 annotated screens, 5 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "dep-miro-blocage-r",
+  "module": "Troubleshooting",
+  "code": "MRBR · OMR6",
+  "title": "Invoice blocked for payment (R) after MIRO",
+  "summary": "The invoice is posted but blocked because a variance exceeds invoice verification tolerances.",
+  "where": "MRBR, OMR6, MIRO, FB03, F110",
+  "teaser": "Illustrated sheet (in French): 2 annotated screens, 4 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "dep-message-validation",
+  "module": "Troubleshooting",
+  "code": "GGB0 · OB28 · SE91",
+  "title": "Custom blocking message: find the validation",
+  "summary": "A Z-class message blocks entry: it almost always comes from a GGB0 validation.",
+  "where": "GGB0, OB28, SE91, GGB1, OBBH",
+  "teaser": "Illustrated sheet (in French): 3 annotated screens, 9 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "dep-objet-co-validite",
+  "module": "Troubleshooting",
+  "code": "KS03 · KE53",
+  "title": "CO object not valid on the date",
+  "summary": "The cost or profit center exists, but not on the document's posting date.",
+  "where": "KS03, KS02, KE53, KE52",
+  "teaser": "Illustrated sheet (in French): 2 annotated screens, 4 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "dep-nature-secondaire-fi",
+  "module": "Troubleshooting",
+  "code": "FS00 · KA06",
+  "title": "FI posting to a secondary cost element",
+  "summary": "A secondary cost element only receives internal CO flows: FI entry is rejected.",
+  "where": "FS00, KA03, KA06, KB11N, KSU5",
+  "teaser": "Illustrated sheet (in French): 2 annotated screens, 4 numbered click points, pitfalls and checks."
  }
 ]
