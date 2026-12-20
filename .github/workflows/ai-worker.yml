@@ -59,6 +59,15 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           npm ci --silent
+          # Espace KV des quotas dans le compte du jeton (créé au premier déploiement)
+          KV=$(npx wrangler kv namespace list 2>/dev/null | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const a=JSON.parse(s.slice(s.indexOf("[")));const n=a.find(x=>x.title==="fico-expert-ai-quota"||x.title==="fico-expert-ai-QUOTA");process.stdout.write(n?n.id:"")})')
+          if [ -z "$KV" ]; then
+            npx wrangler kv namespace create fico-expert-ai-quota | tee kv.log
+            KV=$(grep -oE '[0-9a-f]{32}' kv.log | head -1)
+          fi
+          [ -n "$KV" ] || { echo "::error::Espace KV introuvable"; exit 1; }
+          sed -i "s/^id = .*/id = \"$KV\"/" wrangler.toml
+          echo "KV : $KV"
           set -o pipefail
           npx wrangler deploy 2>&1 | tee deploy.log
           printf '%s' "$ANTHROPIC_API_KEY" | npx wrangler secret put ANTHROPIC_API_KEY
