@@ -155,6 +155,20 @@ jobs:
           if manque:
               print(f"::error::Fiches sans contenu : {manque}"); sys.exit(1)
           print(f"::notice::{len(os.listdir('FicoExpert/Illus'))} fiches illustrées embarquées, toutes les entrées du catalogue couvertes")
+          if os.path.exists("illus_en.bin"):
+              raw = open("illus_en.bin", "rb").read()
+              data = AESGCM(base64.b64decode(k)).decrypt(raw[:12], raw[12:], b"FICO-ILLUS-v1")
+              with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as t:
+                  for m in t.getmembers():
+                      if not (m.isfile() and m.name.startswith("illusen_") and m.name.endswith(".html") and "/" not in m.name):
+                          print(f"::error::Entrée inattendue {m.name}"); sys.exit(1)
+                  t.extractall("FicoExpert/Illus")
+              sans_en = [i for i in ids if not os.path.exists(f"FicoExpert/Illus/illusen_{i.replace('/', '__')}.html")
+                         and not os.path.exists(f"FicoExpert/fiche_{i}_en.html")]
+              if sans_en:
+                  print(f"::warning::Fiches sans version anglaise (affichées en français) : {sans_en}")
+              else:
+                  print("::notice::Version anglaise présente pour toutes les fiches")
           PY
 
       - name: Choisir Xcode 27 (SDK iOS 27, exigé par Apple dès avril 2027)

@@ -6,7 +6,7 @@
   "title": "Reconciliation account",
   "summary": "A reconciliation account links a subledger (customers, vendors, fixed assets) to the general ledger. It is set in the account's control data at company-code level.",
   "where": "Transaction FS00, company code view, Type/Control tab (tables SKA1 and SKB1)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 7 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 7 numbered click points, pitfalls and checks."
  },
  {
   "id": "fb50",
@@ -15,7 +15,7 @@
   "title": "G/L account document entry",
   "summary": "FB50 posts a document to the general ledger: accrual, provision, reclassification. One single screen for all lines, with a mandatory zero balance.",
   "where": "Transaction FB50, G/L account document entry (tables BKPF and BSEG, ACDOCA in S/4HANA)",
-  "teaser": "Illustrated sheet (in French): 1 annotated screen, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 1 annotated screen, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "fb60",
@@ -24,7 +24,7 @@
   "title": "Vendor invoice",
   "summary": "FB60 posts a vendor invoice outside the logistics flow: overheads, fees, subscriptions. The vendor line and expense lines are entered on the same screen.",
   "where": "Transaction FB60, vendor invoice entry (tables BKPF, BSEG and BSIK; LFA1 and LFB1 for the vendor)",
-  "teaser": "Illustrated sheet (in French): 1 annotated screen, 7 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 1 annotated screen, 7 numbered click points, pitfalls and checks."
  },
  {
   "id": "fb70",
@@ -33,7 +33,7 @@
   "title": "Customer invoice",
   "summary": "FB70 posts a customer invoice directly in accounting, without going through sales billing. Ideal for re-invoicing or revenue outside the sales flow.",
   "where": "Transaction FB70, customer invoice entry (tables BKPF, BSEG and BSID; KNA1 and KNB1 for the customer)",
-  "teaser": "Illustrated sheet (in French): 1 annotated screen, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 1 annotated screen, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "f-53",
@@ -42,7 +42,7 @@
   "title": "Manual outgoing payment",
   "summary": "F-53 posts a manual vendor payment and clears the selected invoices. Use it for settlements outside the automatic payment run.",
   "where": "Transaction F-53, posting an outgoing payment (tables BKPF, BSEG, BSAK and BSIK)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 8 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 8 numbered click points, pitfalls and checks."
  },
  {
   "id": "f-28",
@@ -51,7 +51,7 @@
   "title": "Incoming payment",
   "summary": "F-28 posts a customer receipt and clears it against open invoices. The key decision is partial payment versus residual item.",
   "where": "Transaction F-28, posting an incoming payment (tables BKPF, BSEG, BSAD and BSID)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 8 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 8 numbered click points, pitfalls and checks."
  },
  {
   "id": "fbl1n",
@@ -60,7 +60,7 @@
   "title": "Vendor line items",
   "summary": "FBL1N displays a vendor's line items: open, cleared or all. It is the reference screen to track vendor payables and prepare a reconciliation.",
   "where": "Transaction FBL1N, vendor line items (table BSIK for open items and BSAK for cleared items)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 7 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 7 numbered click points, pitfalls and checks."
  },
  {
   "id": "fbl5n",
@@ -69,7 +69,7 @@
   "title": "Customer line items",
   "summary": "FBL5N is the customer equivalent of FBL1N: open invoices, receipts and clearings. Essential before any dunning or unpaid-invoice analysis.",
   "where": "Transaction FBL5N, customer line items (table BSID for open items and BSAD for cleared items)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 5 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 5 numbered click points, pitfalls and checks."
  },
  {
   "id": "fagll03",
@@ -78,7 +78,7 @@
   "title": "G/L account line items",
   "summary": "FAGLL03 displays the lines of a general ledger account, with ledger selection. It is the control screen for expense, revenue and balance sheet accounts.",
   "where": "Transaction FAGLL03, G/L account line items (table FAGLFLEXA in ECC, ACDOCA in S/4HANA)",
-  "teaser": "Illustrated sheet (in French): 1 annotated screen, 4 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 1 annotated screen, 4 numbered click points, pitfalls and checks."
  },
  {
   "id": "fbra",
@@ -87,7 +87,7 @@
   "title": "Reset cleared items",
   "summary": "FBRA reverses the clearing of a payment or account clearing. It puts the items back to open, without reversing the payment document itself.",
   "where": "Transaction FBRA, reset clearing (tables BKPF, BSEG)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "fb08",
@@ -96,7 +96,7 @@
   "title": "Reverse document",
   "summary": "FB08 reverses an accounting document by generating a reversal document. The original stays in the system, linked to its reversal.",
   "where": "Transaction FB08, individual document reversal (tables BKPF and BSEG)",
-  "teaser": "Illustrated sheet (in French): 1 annotated screen, 5 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 1 annotated screen, 5 numbered click points, pitfalls and checks."
  },
  {
   "id": "f-01",
@@ -105,7 +105,7 @@
   "title": "Financial statements",
   "summary": "F.01 outputs the balance sheet and income statement from a financial statement version. It is the most used summary view to check a closing.",
   "where": "Transaction F.01, financial statements (financial statement versions, account balances)",
-  "teaser": "Illustrated sheet (in French): 1 annotated screen, 4 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 1 annotated screen, 4 numbered click points, pitfalls and checks."
  },
  {
   "id": "faglgvtr",
@@ -114,7 +114,7 @@
   "title": "Balance carryforward",
   "summary": "FAGLGVTR carries balances forward to the new fiscal year: balance sheet to balance sheet accounts, profit/loss to the retained earnings account.",
   "where": "Transaction FAGLGVTR, balance carryforward in general ledger accounting (new General Ledger)",
-  "teaser": "Illustrated sheet (in French): 1 annotated screen, 4 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 1 annotated screen, 4 numbered click points, pitfalls and checks."
  },
  {
   "id": "fagl-fcv",
@@ -123,7 +123,7 @@
   "title": "Foreign currency valuation",
   "summary": "FAGL_FCV revalues foreign-currency items at the closing date and posts unrealized exchange differences, with automatic reversal in the next period.",
   "where": "Transaction FAGL_FCV, foreign currency valuation (new General Ledger)",
-  "teaser": "Illustrated sheet (in French): 1 annotated screen, 5 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 1 annotated screen, 5 numbered click points, pitfalls and checks."
  },
  {
   "id": "f110",
@@ -132,7 +132,7 @@
   "title": "Payment proposal",
   "summary": "F110 runs the automatic payment program: parameters, proposal, edit, execution and printout. It settles hundreds of invoices at once.",
   "where": "Transaction F110, automatic payment run (configuration in FBZP)",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 13 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 13 numbered click points, pitfalls and checks."
  },
  {
   "id": "fb03",
@@ -141,7 +141,7 @@
   "title": "Display document",
   "summary": "FB03 displays an accounting document with its lines, currency and header data. It is the read transaction you use most often to check an entry.",
   "where": "Transaction FB03, document display (tables BKPF and BSEG)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 5 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 5 numbered click points, pitfalls and checks."
  },
  {
   "id": "fbv0",
@@ -150,7 +150,7 @@
   "title": "Parked document",
   "summary": "FBV0 lets you resume, complete, validate and post a parked document. A parked document has no effect on balances until it is posted.",
   "where": "Transaction FBV0, post or delete parked documents (entry transactions with \"park\")",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 5 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 5 numbered click points, pitfalls and checks."
  },
  {
   "id": "fbd1",
@@ -159,7 +159,7 @@
   "title": "Recurring document",
   "summary": "FBD1 creates a model document that is posted automatically at regular intervals: rent, subscription, insurance. It is executed by the recurring entry program.",
   "where": "Transaction FBD1, recurring entry (executed with F.14)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "fb65",
@@ -168,7 +168,7 @@
   "title": "Vendor credit memo",
   "summary": "FB65 posts a credit memo received from a vendor. It creates a credit on the vendor item that must be cleared against the invoice or deducted from the next payment.",
   "where": "Transaction FB65, vendor credit memo (tables BKPF, BSEG and BSIK)",
-  "teaser": "Illustrated sheet (in French): 1 annotated screen, 4 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 1 annotated screen, 4 numbered click points, pitfalls and checks."
  },
  {
   "id": "fd32",
@@ -177,7 +177,7 @@
   "title": "Customer credit limit",
   "summary": "FD32 changes a customer's credit management data: credit control area, limit, risk category. It blocks or warns on orders exceeding the exposure.",
   "where": "Transaction FD32, change credit management (customer, credit control area)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 7 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 7 numbered click points, pitfalls and checks."
  },
  {
   "id": "fk01-xk01",
@@ -186,7 +186,7 @@
   "title": "Vendor creation",
   "summary": "FK01 creates a vendor on the accounting side, XK01 creates it centrally (accounting and purchasing). In S/4HANA, creation goes through the business partner.",
   "where": "Transactions FK01 and XK01, vendor creation (tables LFA1, LFB1, LFBK and LFM1)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 7 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 7 numbered click points, pitfalls and checks."
  },
  {
   "id": "fd01",
@@ -195,7 +195,7 @@
   "title": "Customer creation",
   "summary": "FD01 creates a customer on the accounting side. It carries the reconciliation account and payment terms; sales data is completed afterwards through sales transactions.",
   "where": "Transaction FD01, customer creation (tables KNA1, KNB1 and KNVV)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "migo",
@@ -204,7 +204,7 @@
   "title": "Goods receipt 101",
   "summary": "MIGO records the goods receipt for a purchase order with movement type 101. It creates the stock document and the accounting document at the same time, with the GR/IR account as offset.",
   "where": "Transaction MIGO, goods receipt for purchase order (material document, then accounting document; table EKBE for PO history)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 8 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 8 numbered click points, pitfalls and checks."
  },
  {
   "id": "miro",
@@ -213,7 +213,7 @@
   "title": "Logistics invoice",
   "summary": "MIRO records a vendor invoice against a purchase order or goods receipt. It clears the GR/IR account and records price differences.",
   "where": "Transaction MIRO, incoming invoice entry (tables RBKP and RSEG, PO history EKBE)",
-  "teaser": "Illustrated sheet (in French): 1 annotated screen, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 1 annotated screen, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "mr11",
@@ -222,7 +222,7 @@
   "title": "GR/IR account clearing",
   "summary": "MR11 clears the GR/IR balances that remain open: goods received not invoiced, or invoices received without receipt. Used at closing after analysis.",
   "where": "Transaction MR11, GR/IR account maintenance (list and reversal with MR11SHOW)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "f-03",
@@ -231,7 +231,7 @@
   "title": "Clear G/L account",
   "summary": "F-03 clears the open items of an open-item-managed G/L account. It is used to clean up suspense or clearing accounts.",
   "where": "Transaction F-03, G/L account clearing (open items)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "abzon",
@@ -240,7 +240,7 @@
   "title": "Asset acquisition",
   "summary": "ABZON posts a fixed asset acquisition with automatic offsetting entry. Used when the asset is created without a matching vendor invoice.",
   "where": "Transaction ABZON, acquisition with automatic offsetting entry (asset created beforehand)",
-  "teaser": "Illustrated sheet (in French): 1 annotated screen, 5 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 1 annotated screen, 5 numbered click points, pitfalls and checks."
  },
  {
   "id": "abavn",
@@ -249,7 +249,7 @@
   "title": "Asset scrapping",
   "summary": "ABAVN posts the retirement of an asset without sale proceeds: breakage, destruction, theft. The net book value is recognized as a loss.",
   "where": "Transaction ABAVN, scrapping without revenue (asset retirement)",
-  "teaser": "Illustrated sheet (in French): 1 annotated screen, 5 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 1 annotated screen, 5 numbered click points, pitfalls and checks."
  },
  {
   "id": "aw01n",
@@ -258,7 +258,7 @@
   "title": "Asset explorer",
   "summary": "AW01N displays an asset's values by depreciation area and fiscal year. It is the control screen for acquisition value, depreciation and net book value.",
   "where": "Transaction AW01N, asset explorer (values by depreciation area)",
-  "teaser": "Illustrated sheet (in French): 1 annotated screen, 4 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 1 annotated screen, 4 numbered click points, pitfalls and checks."
  },
  {
   "id": "ksb1",
@@ -267,7 +267,7 @@
   "title": "Cost center line items",
   "summary": "KSB1 displays the lines posted to a cost center: actual costs by cost element. It is the basic screen to justify a budget variance.",
   "where": "Transaction KSB1, cost center actual line items (table COEP)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "obd4",
@@ -276,7 +276,7 @@
   "title": "G/L account groups",
   "summary": "The G/L account group sets an account's number range and the layout of its screen fields. It is defined per chart of accounts with OBD4.",
   "where": "Transaction OBD4, SPRO path: Financial Accounting > General Ledger Accounting > G/L Accounts > Master Data > Preparations > Define Account Group (view V_T077S, table T077S); exact SPRO path to confirm in your IMG (release-dependent)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "ob52",
@@ -285,7 +285,7 @@
   "title": "Open posting periods",
   "summary": "OB52 opens and closes posting periods by account type, from a posting period variant shared across company codes. It is the first reflex when a posting is rejected.",
   "where": "Transaction OB52 (table T001B, view V_T001BB), variant defined with OBBO and assigned to the company code with OBBP; exact SPRO path to confirm in your IMG (release-dependent)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "oba4",
@@ -294,7 +294,7 @@
   "title": "Employee tolerances",
   "summary": "OBA4 defines employee tolerance groups: maximum posting amounts and accepted differences. It does not handle company customer and vendor tolerances (OBA3).",
   "where": "Transaction OBA4, view V_T043T (SM30), IMG activity FIGLCL_T_OBA4; exact SPRO path to confirm in your IMG (release-dependent)",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 9 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 9 numbered click points, pitfalls and checks."
  },
  {
   "id": "oba7",
@@ -303,7 +303,7 @@
   "title": "Document types",
   "summary": "The document type distinguishes transactions and drives filing. It carries the number range, allowed account types and reversal type.",
   "where": "Transaction OBA7, SPRO path: Financial Accounting > General Ledger Accounting > Business Transactions > G/L Account Posting > Carry out and Check Document Settings > Define Document Types (view V_T003, table T003); exact SPRO path to confirm in your IMG (release-dependent)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 7 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 7 numbered click points, pitfalls and checks."
  },
  {
   "id": "obc4",
@@ -312,7 +312,7 @@
   "title": "Field status variant",
   "summary": "The field status variant groups field status groups that make G/L entry fields optional, required or hidden. It is defined with OBC4 and assigned to the company code with OBC5.",
   "where": "Transaction OBC4, cluster view V_T004V (SM34), IMG activity SIMG_CFMENUORFBOBC4; exact SPRO path to confirm in your IMG (release-dependent)",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 8 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 8 numbered click points, pitfalls and checks."
  },
  {
   "id": "fbn1",
@@ -321,7 +321,7 @@
   "title": "Document number ranges",
   "summary": "FBN1 maintains accounting document number intervals, by company code and fiscal year. Each document type points to a range key, with internal or external numbering.",
   "where": "Transaction FBN1 (accounting document number ranges, by company code and fiscal year); exact SPRO path to confirm in your IMG (release-dependent)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 7 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 7 numbered click points, pitfalls and checks."
  },
  {
   "id": "devises-societe",
@@ -330,7 +330,7 @@
   "title": "Company code currencies",
   "summary": "In S/4HANA, a company code's currencies are configured per ledger with currency types in FINSC_LEDGER. You choose the parallel currencies stored in ACDOCA.",
   "where": "Transaction FINSC_LEDGER, SPRO path: Financial Accounting > Financial Accounting Global Settings > Ledgers > Ledger > Define Settings for Ledgers and Currency Types, \"Currency Types\" folder",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "ftxp",
@@ -339,7 +339,7 @@
   "title": "Tax codes",
   "summary": "FTXP creates and maintains 2-character tax codes, per country calculation procedure, with their tax type and rate. Tax accounts are configured separately, in OB40.",
   "where": "Transaction FTXP, exact SPRO path to confirm in your IMG (release-dependent) (tables T007A, T007S, KONP)",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 8 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 8 numbered click points, pitfalls and checks."
  },
  {
   "id": "ob08",
@@ -348,7 +348,7 @@
   "title": "Exchange rates",
   "summary": "OB08 is used to enter exchange rates by rate type and validity date. Direct or indirect quotation and the inverse rate are set up beforehand.",
   "where": "Transaction OB08, SPRO path > SAP NetWeaver > General Settings > Currencies > Enter Exchange Rates (tables TCURR, TCURN, TCURV)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "oba1",
@@ -357,7 +357,7 @@
   "title": "Exchange rate differences",
   "summary": "OBA1 determines the exchange rate difference accounts (KDB, KDF) and revaluation accounts. All accounts must be filled in, otherwise foreign currency valuation fails.",
   "where": "Transaction OBA1, SPRO path Financial Accounting > General Ledger Accounting / Accounts Receivable and Accounts Payable > Business Transactions > Closing > Valuating > Foreign Currency Valuation > Prepare Automatic Postings for Foreign Currency Valuation",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 8 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 8 numbered click points, pitfalls and checks."
  },
  {
   "id": "finsc-ledger",
@@ -366,7 +366,7 @@
   "title": "Ledgers",
   "summary": "FINSC_LEDGER defines the ledgers and their currency types. The leading ledger 0L is unique and mandatory; non-leading ledgers are optional.",
   "where": "Transaction FINSC_LEDGER, SPRO path Financial Accounting > Financial Accounting Global Settings > Ledgers > Ledger > Define Settings for Ledgers and Currency Types (table FINSC_LD_CMP)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "obya",
@@ -375,7 +375,7 @@
   "title": "Intercompany postings",
   "summary": "OBYA configures the clearing accounts between company codes of the same group for intercompany postings. It is used with OBY6.",
   "where": "Transaction OBYA, exact SPRO path to confirm in your IMG (release-dependent)",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 8 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 8 numbered click points, pitfalls and checks."
  },
  {
   "id": "obb8",
@@ -384,7 +384,7 @@
   "title": "Payment terms",
   "summary": "OBB8 defines payment terms: baseline date, discount tiers, fixed day and additional months. They are then assigned to customer and vendor records.",
   "where": "Transaction OBB8, exact SPRO path to confirm in your IMG (release-dependent) (table T052)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "oba3",
@@ -393,7 +393,7 @@
   "title": "Customer and vendor tolerances",
   "summary": "OBA3 defines, per company code, the settlement differences SAP clears automatically when clearing a customer or vendor: amount, percentage and discount adjustment.",
   "where": "Transaction OBA3, customer/vendor tolerance groups; exact SPRO path to confirm in your IMG (release-dependent)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 5 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 5 numbered click points, pitfalls and checks."
  },
  {
   "id": "fbmp",
@@ -402,7 +402,7 @@
   "title": "Dunning procedure",
   "summary": "FBMP maintains the dunning procedure: levels, days in arrears, grace periods, charges, minimum amounts and forms. Dunning runs are then executed with F150.",
   "where": "Transaction FBMP, dunning procedure maintenance; exact SPRO path to confirm in your IMG (release-dependent). Dunning areas, keys and block reasons: OB61, OB17, OB18 (Dunning node of the IMG)",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 8 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 8 numbered click points, pitfalls and checks."
  },
  {
   "id": "ob46",
@@ -411,7 +411,7 @@
   "title": "Interest calculation",
   "summary": "OB46 defines the interest calculation indicator: P for interest on open items, S for interest on balances. It is completed by rates, terms and accounts.",
   "where": "Transaction OB46, interest calculation types; exact SPRO path to confirm in your IMG (release-dependent)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 5 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 5 numbered click points, pitfalls and checks."
  },
  {
   "id": "fbzp",
@@ -420,7 +420,7 @@
   "title": "Payment program configuration",
   "summary": "FBZP is the central configuration screen of payment program F110. You go through it from top to bottom: company codes, paying company codes, payment methods, then bank determination.",
   "where": "Transaction FBZP, SPRO path: Financial Accounting > Accounts Receivable and Accounts Payable > Business Transactions > Outgoing Payments > Automatic Outgoing Payments > Payment Method/Bank Selection for Payment Program",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 11 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 11 numbered click points, pitfalls and checks."
  },
  {
   "id": "obxl",
@@ -429,7 +429,7 @@
   "title": "Settlement differences",
   "summary": "OBXL assigns the G/L account that receives customer and vendor settlement differences. It is used with OBA3 (tolerances) and OBBE (difference reasons).",
   "where": "Transaction OBXL, G/L accounts for customer/vendor settlement differences; exact SPRO path to confirm in your IMG (release-dependent)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 5 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 5 numbered click points, pitfalls and checks."
  },
  {
   "id": "ob74",
@@ -438,7 +438,7 @@
   "title": "Automatic clearing",
   "summary": "OB74 prepares automatic clearing: it defines the grouping criteria for the open items of an account. Program F.13 then applies them to clear.",
   "where": "Transaction OB74, prepare automatic clearing; exact SPRO path to confirm in your IMG (release-dependent)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 5 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 5 numbered click points, pitfalls and checks."
  },
  {
   "id": "ec08",
@@ -447,7 +447,7 @@
   "title": "Depreciation chart",
   "summary": "The chart of depreciation groups a country's depreciation areas. You create it by copying the SAP reference chart with EC08, then assign it to the company code with OAOB.",
   "where": "Transaction EC08, activity \"Copy Reference Chart of Depreciation / Depreciation Areas\", under SPRO > Financial Accounting > Asset Accounting > Organizational Structures; company code assignment with OAOB; exact SPRO path to confirm in your IMG (release-dependent)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "oaoa",
@@ -456,7 +456,7 @@
   "title": "Asset classes",
   "summary": "The asset class defines the structure of the asset master record: screen layout, number range, account determination and depreciation defaults. You define it with OAOA.",
   "where": "Transaction OAOA, SPRO path Financial Accounting > Asset Accounting > Organizational Structures > Asset Classes > \"Define Asset Classes\" (table ANKA); exact SPRO path to confirm in your IMG (release-dependent)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "afama",
@@ -465,7 +465,7 @@
   "title": "Depreciation keys",
   "summary": "The depreciation key defines how SAP calculates depreciation: base method, declining balance, multilevel, period control and rounding. It can combine several phases.",
   "where": "Transaction AFAMA, SPRO path Financial Accounting > Asset Accounting > Depreciation > Valuation Methods > \"Depreciation Key\"; period control via AFAMP; exact SPRO path to confirm in your IMG (release-dependent)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "ao90",
@@ -474,7 +474,7 @@
   "title": "Asset accounting G/L accounts",
   "summary": "AO90 assigns G/L accounts to FI-AA transactions: acquisition, depreciation, disposal. The assignment depends on the account determination key, area and transaction type.",
   "where": "Transaction AO90, SPRO path Financial Accounting > Asset Accounting > Integration with General Ledger Accounting > \"Assign G/L Accounts\"; exact SPRO path to confirm in your IMG (release-dependent)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "oayr",
@@ -483,7 +483,7 @@
   "title": "Posting intervals",
   "summary": "OAYR sets the intervals and rules for posting depreciation to the general ledger. OAYZ activates areas per class, AO71 defines the document type.",
   "where": "Transactions OAYR \"Specify Intervals and Posting Rules\", OAYZ \"Determine Depreciation Areas in Asset Class\" and AO71 (document type for depreciation posting); exact SPRO path to confirm in your IMG (release-dependent)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 5 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 5 numbered click points, pitfalls and checks."
  },
  {
   "id": "types-mouvement-aa",
@@ -492,7 +492,7 @@
   "title": "Asset transaction types",
   "summary": "Transaction types classify FI-AA operations: acquisitions, retirements, transfers. You create new ones by copying a standard type, using customer-reserved keys.",
   "where": "SPRO path Financial Accounting > Asset Accounting > Transactions (Acquisitions, Retirements, Transfers), table TABW; for transfers: \"Define Transaction Types for Transfers\"; exact SPRO path to confirm in your IMG (release-dependent)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "okkp",
@@ -501,7 +501,7 @@
   "title": "Controlling area",
   "summary": "The controlling area is the organizational unit of controlling. OKKP sets its currency, chart of accounts, fiscal year variant, company code assignment mode and standard hierarchy.",
   "where": "Transaction OKKP \"Maintain Controlling Area\" (table TKA01); exact SPRO path to confirm in your IMG (release-dependent)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 7 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 7 numbered click points, pitfalls and checks."
  },
  {
   "id": "okeon",
@@ -510,7 +510,7 @@
   "title": "Standard cost center hierarchy",
   "summary": "The standard hierarchy is the tree that groups all cost centers of a controlling area. OKEON lets you build and check it before creating the cost centers.",
   "where": "Transaction OKEON (standard hierarchy maintenance), hierarchy referenced in OKKP (field KHINR of table TKA01); exact SPRO path to confirm in your IMG (release-dependent)",
-  "teaser": "Illustrated sheet (in French): 1 annotated screen, 4 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 1 annotated screen, 4 numbered click points, pitfalls and checks."
  },
  {
   "id": "ka01",
@@ -519,7 +519,7 @@
   "title": "Cost elements",
   "summary": "In S/4HANA, a cost element is a general ledger account. Its role in CO is set in the control data of FS00: account type and category.",
   "where": "Transaction FS00 (or app \"Manage G/L Account Master Data\"), \"Control Data\" tab; in ECC, KA01 created the primary element and KA06 the secondary element; actual and plan line items in ACDOCA and ACDOCP; exact SPRO path to confirm in your IMG (release-dependent)",
-  "teaser": "Illustrated sheet (in French): 1 annotated screen, 3 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 1 annotated screen, 3 numbered click points, pitfalls and checks."
  },
  {
   "id": "ksv5",
@@ -528,7 +528,7 @@
   "title": "Distribution cycles",
   "summary": "KSV5 runs actual cost distribution cycles between cost centers. The cycle is defined in KSV1; its assessment counterpart goes through KSU1 and KSU5.",
   "where": "Transaction KSV5 (run actual distribution cycles, on-premise application); cycles defined in KSV1; assessment: KSU1 and KSU5; exact SPRO path to confirm in your IMG (release-dependent)",
-  "teaser": "Illustrated sheet (in French): 1 annotated screen, 4 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 1 annotated screen, 4 numbered click points, pitfalls and checks."
  },
  {
   "id": "kot2-opa",
@@ -537,7 +537,7 @@
   "title": "Internal order types",
   "summary": "The order type sets the behavior of an internal order: settlement profile, number range, planning profile. KOT2_OPA is the maintenance transaction for these types.",
   "where": "Transaction KOT2_OPA, IMG activity \"Define Order Types\" (additional code S_ALR_87005053); exact SPRO path to confirm in your IMG (release-dependent)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 7 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 7 numbered click points, pitfalls and checks."
  },
  {
   "id": "okb9",
@@ -546,7 +546,7 @@
   "title": "Automatic CO account assignment",
   "summary": "OKB9 provides a default CO account assignment for primary cost accounts when a system-generated posting has no CO object: stock movements, invoices, SD billing.",
   "where": "Transaction OKB9 (tables TKA3A per account, TKA3P per profit center, TKA3C per valuation area); exact SPRO path to confirm in your IMG (release-dependent)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-fi-structure",
@@ -555,7 +555,7 @@
   "title": "FI enterprise structure and variants",
   "summary": "Client, company code, chart of accounts and three variants (fiscal year, open periods, field status) form the foundation of any SAP accounting. You define them once, then assign them to the company code.",
   "where": "SPRO root: Enterprise Structure > Definition / Assignment > Financial Accounting, then Financial Accounting Global Settings (fiscal year, periods, field statuses). Main transactions: OX02, OX15, OX16, OB13, OB62, OB29, OB37, OBBO, OBBP, OBC4, OBC5.",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 10 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 10 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-fi-pieces",
@@ -564,7 +564,7 @@
   "title": "Accounting documents: types, numbers, keys",
   "summary": "FI document control relies on the document type, its number range, the posting key and the field status. These four parameters determine what the user can enter and how the document is numbered.",
   "where": "SPRO root: Financial Accounting > Financial Accounting Global Settings > Document (or Documents depending on release). Main transactions: OBA7 (document types), FBN1 (number ranges), OB41 (posting keys), OBC4 (field statuses), OB32 (change rules).",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 9 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 9 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-fi-tolerances-devises",
@@ -573,7 +573,7 @@
   "title": "Tolerances, periods, currencies, rates",
   "summary": "Tolerances limit amounts and clearing differences, OB52 opens or closes periods, and currency types, rate types and exchange rates drive conversions. You set them together because they condition data entry.",
   "where": "SPRO root: Financial Accounting Global Settings > Document > Tolerance Groups, Ledgers > Fiscal Year and Posting Periods, and currency configuration (Currencies). Main transactions: OBA4, OB57, OBA3, OBA0, OB52, OB07, OB08, OBBS.",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 8 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 8 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-gl-comptes",
@@ -582,7 +582,7 @@
   "title": "G/L accounts and chart of accounts",
   "summary": "The chart of accounts (client level) holds the G/L accounts; the company code segment specifies their accounting use. OBD4 account groups drive numbering and field statuses; the S/4HANA account type replaces cost elements.",
   "where": "SPRO > Financial Accounting > General Ledger Accounting (G/L account preparations) and Enterprise Structure > Definition / Assignment > Financial Accounting. Transactions: OB13, OB62, OBD4, FS00, FSP0, FSS0.",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 8 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 8 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-gl-ledgers-splitting",
@@ -591,7 +591,7 @@
   "title": "Ledgers, document splitting and segments",
   "summary": "The leading ledger 0L and non-leading ledgers carry parallel accounting through accounting principles. Document splitting and segments provide complete financial statements by segment, profit center or other characteristic.",
   "where": "SPRO > Financial Accounting > Financial Accounting Global Settings > Ledgers, and Financial Accounting > General Ledger Accounting > Business Transactions > Document Splitting. Central transaction: FINSC_LEDGER.",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 8 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 8 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-gl-cloture",
@@ -600,7 +600,7 @@
   "title": "Periodic accounting closing",
   "summary": "Closing chains foreign currency valuation, accruals, reclassifications, GR/IR, open item lists, balance carryforward and period closing. Each step has its own configuration and an order to follow for reliable financial statements.",
   "where": "SPRO > Financial Accounting > General Ledger Accounting > Periodic Processing (Valuate, Regroup) and Financial Accounting Global Settings > Document > Posting Periods. Transactions: FAGL_FCV, FAGLGVTR, OB52, F.13, F.19.",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 8 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 8 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-ap-donnees-base",
@@ -609,7 +609,7 @@
   "title": "Vendors: master data",
   "summary": "Vendor account groups (OBD3), their number ranges (XKN1, OBAS), payment terms and the reconciliation account structure each record. In S/4HANA, creation goes through the Business Partner and CVI.",
   "where": "SPRO root: Financial Accounting > Accounts Receivable and Accounts Payable > Vendor Accounts > Master Data > Preparation for Creating Vendor Master Data (OBD3, XKN1, OBAS). In S/4HANA also: Cross-Application Components > SAP Business Partner and Master Data Synchronization (CVI).",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 9 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 9 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-ap-operations",
@@ -618,7 +618,7 @@
   "title": "Vendor operations: down payments, differences, blocks",
   "summary": "Down payments and special items, difference tolerances (OBA3), difference reasons, payment blocks (OB27), withholding tax, parking, bills of exchange and clearing. This configuration defines how vendor items live until settlement.",
   "where": "SPRO root: Financial Accounting > Accounts Receivable and Accounts Payable > Business Transactions (Down Payment Made, Open Item Clearing, Outgoing Payments) and Financial Accounting Global Settings > Withholding Tax / Document. Transactions: OBYR, OBA3, OBBE, OB27, OB74.",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 8 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 8 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-ap-paiement-f110",
@@ -627,7 +627,7 @@
   "title": "Automatic payment F110: full FBZP",
   "summary": "FBZP defines how F110 selects items, payment method, bank and file format. Five areas to configure from top to bottom (company codes, paying company codes, methods, banks), then DMEE or SEPA formats and the payment log.",
   "where": "SPRO root: Financial Accounting > Accounts Receivable and Accounts Payable > Business Transactions > Outgoing Payments > Automatic Outgoing Payments > Payment Method/Bank Selection for Payment Program (FBZP) and ... > Payment Media. Execution: F110.",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 9 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 9 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-ar-donnees-base",
@@ -636,7 +636,7 @@
   "title": "Customers: master data and BP",
   "summary": "A customer relies on its account group, number range and reconciliation account. In S/4HANA, creation goes through the Business Partner and the CVI integration, which must stay aligned with the FI configuration.",
   "where": "SPRO root: Financial Accounting > Accounts Receivable and Accounts Payable > Customer Accounts > Master Data (OBD2, XDN1, OBAR). In S/4HANA also: Cross-Application Components > SAP Business Partner and Master Data Synchronization, with transaction BP.",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 9 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 9 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-ar-relances-interets",
@@ -645,7 +645,7 @@
   "title": "Dunning, interest and collections",
   "summary": "Dunning relies on the FBMP procedure, interest calculation on OB46 types and their rates, collections on payment advices, lockbox and value adjustments. Each building block has prerequisites in the customer record.",
   "where": "SPRO root: Financial Accounting > Accounts Receivable and Accounts Payable > Business Transactions > Dunning and Interest Calculation. Runs: F150 (dunning), customer interest calculation from the Accounts Receivable menu, F107 (value adjustment).",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 7 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 7 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-ar-credit-sepa",
@@ -654,7 +654,7 @@
   "title": "Customer credit, SEPA mandates, disputes",
   "summary": "In S/4HANA, classic credit control gives way to SAP Credit Management, administered in the BP. Direct debit requires a valid SEPA mandate and disputes are handled as cases in Dispute Management.",
   "where": "SPRO root: Financial Supply Chain Management > Credit Management (credit segments, risk classes) and Sales and Distribution > Basic Functions > Credit Management/Risk Management (OVA8). Mandates: SEPA_MNDT; disputes: UDM_DISPUTE.",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 7 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 7 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-banque-banques-maison",
@@ -663,7 +663,7 @@
   "title": "House banks and bank accounts",
   "summary": "The house bank links your company code to a real bank and its accounts, and each bank account points to a G/L account. It is the foundation of payment, bank statements and treasury, to set up before any flow.",
   "where": "SPRO > Financial Accounting > Bank Accounting > Bank Accounts > Define House Banks (FI12 in ECC). In S/4HANA: FI12_HBANK and Fiori apps \"Manage Banks\", \"Manage House Banks\", \"Manage Bank Accounts\", plus Bank Account Management configuration under Financial Supply Chain Management.",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 8 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 8 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-banque-releve",
@@ -672,7 +672,7 @@
   "title": "Electronic and manual bank statement",
   "summary": "The bank statement (MT940, CAMT.053 or manual entry) updates the bank account, clears open items and posts the rest. Behavior comes from account symbols, posting rules and transaction types.",
   "where": "SPRO > Financial Accounting > Bank Accounting > Business Transactions > Payment Transactions > Electronic Bank Statement > Make Global Settings for Electronic Bank Statement (OT83); manual statement under Manual Bank Statement. Import: FF_5, FF67; post-processing: FEBAN, Fiori \"Reprocess Bank Statement Items\".",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 8 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 8 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-banque-caisse-cash",
@@ -681,7 +681,7 @@
   "title": "Cash journal, checks and Cash Management",
   "summary": "The cash journal manages cash, check management and bills of exchange complement payment, and Cash and Liquidity Management forecasts liquidity. You configure dedicated accounts, batches, items and planning levels.",
   "where": "SPRO > Financial Accounting > Bank Accounting > Business Transactions > Cash Journal (FBCJC0, FBCJC1, FBCJC2); checks (FCHI, FCH1); SPRO > Financial Supply Chain Management > Cash and Liquidity Management (S/4HANA); memo records FF63.",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 8 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 8 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-taxe-tva",
@@ -690,7 +690,7 @@
   "title": "Sales and purchase tax",
   "summary": "Sales and purchase tax relies on a country calculation procedure, two-character tax codes and tax accounts per process key. This note covers calculation, determination and reverse charge.",
   "where": "SPRO > Financial Accounting > Financial Accounting Global Settings > Tax on Sales/Purchases (Basic Settings, Calculation, Posting). Main transactions: OBYZ, OBBG, FTXP, OB40.",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 5 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 5 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-taxe-retenue",
@@ -699,7 +699,7 @@
   "title": "Extended withholding tax",
   "summary": "Extended withholding tax (EWT) calculates and posts withholding on invoices or payments, by type, code and third-party data. It is activated per company code before any other configuration.",
   "where": "SPRO > Financial Accounting > Financial Accounting Global Settings > Withholding Tax > Extended Withholding Tax. Third-party data: FK01/FK02 (Withholding Tax tab) and FD01/FD02.",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-taxe-declarations-efacture",
@@ -708,7 +708,7 @@
   "title": "Statutory returns and e-invoicing in France",
   "summary": "French returns (CA3/CA12, DES, FEC) and electronic invoicing rely on configured VAT, eDocuments and DRC. The reform timetable should be confirmed on official websites.",
   "where": "Standard FI reports (RFUMSV00, RFASLM), Advanced Compliance Reporting / Document and Reporting Compliance (Fiori apps) and eDocument Cockpit (EDOC_COCKPIT).",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-aa-structure",
@@ -717,7 +717,7 @@
   "title": "FI-AA structure: charts and classes",
   "summary": "FI-AA structure is built in order: copied chart of depreciation, areas, company code assignment, classes, number ranges and screens. Any structure error is hard to fix once assets have been created.",
   "where": "SPRO > Financial Accounting > Asset Accounting > Organizational Structures (ECC: Financial Accounting (New) > Asset Accounting). Key transactions: EC08, OADB, OAOB, OAOA, AS08, AO21, OAYZ.",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 8 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 8 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-aa-valorisation",
@@ -726,7 +726,7 @@
   "title": "FI-AA valuation and depreciation",
   "summary": "Valuation combines depreciation key, methods, period control and rounding, then accounting integration through AO90. In new FI-AA, each area is tied to an accounting principle and therefore to a ledger.",
   "where": "SPRO > Financial Accounting > Asset Accounting > Depreciation > Valuation Methods, then Integration with General Ledger Accounting. Key transactions: AFAMA, AFAMP, OAYR, AO71, AO90, OAYK, AFAB.",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 7 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 7 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-aa-mouvements-cloture",
@@ -735,7 +735,7 @@
   "title": "FI-AA transactions, AuC and closing",
   "summary": "Transaction types, acquisitions, retirements, transfers, assets under construction and settlement, then year-end closing. S/4HANA changes the data model with ACDOCA, multi-company closing and Fiori apps.",
   "where": "SPRO > Financial Accounting > Asset Accounting > Transactions (transaction types, acquisitions, retirements, transfers) and Year-End Closing. Key transactions: AFAB, AJAB, FAA_CLOSE_FISC_YEARS, FAA_CMP, AIAB, AIBU, FAGLGVTR.",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 8 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 8 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-co-fondations",
@@ -744,7 +744,7 @@
   "title": "Controlling foundations",
   "summary": "The controlling area, its versions, number ranges and standard hierarchy form the foundation of all CO. Cost center categories, activity types, statistical key figures and planning build on it.",
   "where": "SPRO > Controlling > General Controlling > Organization (OKKP, OKEQ, KANK) then Controlling > Cost Center Accounting > Master Data (OKEON, cost center categories). Master data in the application menu: KS01, KL01, KK01.",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 10 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 10 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-co-imputations",
@@ -753,7 +753,7 @@
   "title": "CO allocations, assessments and closing",
   "summary": "Distribution and assessment cycles, S/4HANA universal allocation, activity allocation, OKB9 default account assignment and CO period closing. You see what runs in Fiori and what stays in SAP GUI.",
   "where": "Application menu Accounting > Controlling > Cost Center Accounting > Period-End Closing (KSU1, KSU5, KSV5, KSII, KGI2); IMG Controlling > General Controlling > Automatic Account Assignment for OKB9. S/4HANA: apps Manage Allocations and Run Allocations.",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 7 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 7 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-co-ordres-internes",
@@ -762,7 +762,7 @@
   "title": "Internal orders and settlement",
   "summary": "Order types KOT2_OPA, number ranges, settlement profiles and allocation structures, planning, budget and availability control, then KO88 settlement. A consistent chain avoids orders that cannot be settled.",
   "where": "SPRO > Controlling > Internal Orders > Order Master Data (KOT2_OPA, KONK) and Actual Postings > Settlement (OK06, OK07, OKOA). Application menu: KO01, KO22, KO88, KOB1.",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 7 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 7 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-co-couts-produit",
@@ -771,7 +771,7 @@
   "title": "Product costing (CO-PC)",
   "summary": "Standard costing relies on a chain of parameters: costing variant, valuation variant, costing sheet, overhead keys and component structure. This note explains the role of each and the order to create them.",
   "where": "SPRO root: Controlling > Product Cost Controlling > Product Cost Planning. Key transactions: OKKN, OKK4, OKY8, KZA1, OKZ2, OKTZ, CK11N, CK40N, CK24.",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 9 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 9 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-co-material-ledger",
@@ -780,7 +780,7 @@
   "title": "Material Ledger and actual costing in S/4HANA",
   "summary": "In S/4HANA, the Material Ledger is mandatory: each valuation area gets an ML type. Only actual costing, which computes the periodic unit price at closing, remains optional and is decided before go-live.",
   "where": "SPRO root: Controlling > Product Cost Controlling > Actual Costing/Material Ledger. Key transactions: CKMLCP (closing), CKM3 (price analysis), FINSC_LEDGER (currencies), MR21/MR22.",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-co-copa-centres-profit",
@@ -789,7 +789,7 @@
   "title": "Profitability, profit centers, settlement",
   "summary": "Profitability (margin analysis, CO-PA) and profit centers rely on the Universal Journal in S/4HANA. Here you configure the operating concern, characteristics, value fields, the profit center hierarchy and settlement.",
   "where": "SPRO roots: Controlling > Profitability Analysis; Financial Accounting > General Ledger Accounting > Master Data > Profit Center; Enterprise Structure. Key transactions: KEKE, KEA0, KEA5, KEA6, KE51, KCH1, OKO6.",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-mmfi-valorisation-obyc",
@@ -798,7 +798,7 @@
   "title": "Stock valuation and OBYC accounts",
   "summary": "Stock valuation links each material movement to a G/L account via valuation level, valuation class and OBYC keys. This note describes the whole determination chain, from material type to posted account.",
   "where": "SPRO > Materials Management > Valuation and Account Assignment > Account Determination > Account Determination Without Wizard. Main transactions: OX14, OMWM, OMWD, OMSK, OMS2, OBYC, OMWB.",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 7 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 7 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-mmfi-miro-grir",
@@ -807,7 +807,7 @@
   "title": "Logistics invoice and GR/IR",
   "summary": "Logistics invoice verification matches purchase order, receipt and invoice, and clears the GR/IR account. This note covers MIRO, OMR6 tolerances, blocks, MR11 clearing and handling of differences and delivery provisions.",
   "where": "SPRO > Materials Management > Logistics Invoice Verification (Incoming Invoice, Invoice Block, Automatic Payment Block) and menu Logistics > Materials Management > Logistics Invoice Verification > GR/IR Account Maintenance. Transactions: MIRO, OMR6, MRBR, MR11, MR11SHOW.",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 7 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 7 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-mmfi-mouvements",
@@ -816,7 +816,7 @@
   "title": "Movement types and FI integration",
   "summary": "A movement type drives the quantity and value strings that trigger FI postings via OBYC. This note covers copying and changing, account grouping, special stocks and S/4HANA novelties (MATDOC, Material Ledger, material 40).",
   "where": "SPRO > Materials Management > Inventory Management and Physical Inventory > Movement Types > Copy, Change Movement Types. Main transactions: OMJJ (common use), MIGO, OBYC, MMBE.",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 5 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 5 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-sdfi-vkoa",
@@ -825,7 +825,7 @@
   "title": "VKOA revenue account determination",
   "summary": "VKOA links each SD invoice item to a revenue account by reading a KOFI condition table. Here you master the access sequence, customer and material account assignment groups, and account keys (ERL, ERS, ERU) to stop billing errors.",
   "where": "SPRO root: Sales and Distribution > Basic Functions > Account Assignment/Costing > Revenue Account Determination. Records are entered in VKOA; the account key comes from the pricing procedure (V/08).",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 5 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 5 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-sdfi-facturation",
@@ -834,7 +834,7 @@
   "title": "SD billing and accounting interface",
   "summary": "The SD invoice automatically generates the FI document through the billing type settings (VOFA). You set document types, blocks, copy control, pricing and taxes so that posting is either complete or rejected as a whole.",
   "where": "SPRO root: Sales and Distribution > Billing > Billing Documents (billing types, copy control) and Basic Functions > Pricing / Taxes. Execution: VF01, VF04, VF06, VF02.",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 5 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 5 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-sdfi-ristournes-interco",
@@ -843,7 +843,7 @@
   "title": "Rebates, intercompany, credit and S/4HANA",
   "summary": "Rebates, intercompany billing, customer credit and revenue recognition are where SD diverges most between ECC and S/4HANA. You see the classic configuration here, the replacements (Settlement, Credit Management, RAR) and their FI impacts.",
   "where": "Roots: Sales and Distribution > Billing > Rebate Processing and Intercompany Billing; Financial Supply Chain Management > Credit Management; Revenue Accounting and Reporting (FARR). Transactions: VBO1, UKM_BP, FARR_CONTR_MON.",
-  "teaser": "Illustrated sheet (in French): 1 annotated screen, 2 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 1 annotated screen, 2 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-rep-etats-financiers",
@@ -852,7 +852,7 @@
   "title": "Financial statements and FI reporting",
   "summary": "You build financial statements via OB58 versions run in F.01, then Report Painter/Writer reports and Fiori apps. In S/4HANA everything reads ACDOCA, which changes the tables and analytical queries to favor.",
   "where": "SPRO root: Financial Accounting > General Ledger Accounting > Business Transactions > Closing > Document (OB58). Execution via F.01 or FAGLB03; Report Painter/Writer via GR31/GRR1; Fiori apps and ACDOCA CDS views outside SPRO.",
-  "teaser": "Illustrated sheet (in French): 1 annotated screen, 3 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 1 annotated screen, 3 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-rep-bp-cvi-interfaces",
@@ -861,7 +861,7 @@
   "title": "Business Partner, CVI and FI interfaces",
   "summary": "You synchronize customers and vendors with the Business Partner via CVI, then open FI flows through IDoc/ALE, BAPI and OData. The note separates what is certainly standard from what depends on the release.",
   "where": "SPRO root: Cross-Application Components > Master Data Synchronization (CVI) and SAP Business Partner; ALE via SALE. Tools: CVI_COCKPIT, BP_CVI_IMG_CHK, MDS_LOAD_COCKPIT, BD64, WE20, WE21; BAPI in SE37; OData in /IWFND/MAINT_SERVICE.",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 8 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 8 numbered click points, pitfalls and checks."
  },
  {
   "id": "cfg-rep-archivage-autorisations-conso",
@@ -870,7 +870,7 @@
   "title": "Archiving, authorizations and consolidation",
   "summary": "You archive FI_DOCUMNT documents with SARA, secure postings through F_BKPF_* objects and frame consolidation in Group Reporting. Intercompany reconciliation is done before closing, with a consistent company ID in each entity.",
   "where": "SPRO root: application archiving via SARA > Customizing; retention periods via OBR7/OBR8. Authorizations via PFCG, SU24 and SU53. Group Reporting via Fiori apps; IMG node \"Group Reporting\" (intermediate path depends on release: search by transaction in SPRO).",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "swdd-scenario",
@@ -879,7 +879,7 @@
   "title": "Flexible workflow: configuring a scenario",
   "summary": "The flexible workflow is configured in SWDD_SCENARIO: conditions, PFAC agent rules, activation per document type and versions. Knowing at which level to act avoids most errors.",
   "where": "Transaction SWDD_SCENARIO, agent rules PFAC, activation SPRO / SWU3, version deletion PFWS, diagnosis SWIA / SWI1",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "tips-pieges/aa-au133-compte-amortissement",
@@ -888,7 +888,7 @@
   "title": "AFAB / AFABN: error AU133, depreciation account not found",
   "summary": "",
   "where": "",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 5 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 5 numbered click points, pitfalls and checks."
  },
  {
   "id": "tips-pieges/aa-aa677-acquisition-complementaire-vnc-zero",
@@ -897,7 +897,7 @@
   "title": "AS01: warning AA677, subsequent acquisition with zero net book value",
   "summary": "",
   "where": "",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 3 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 3 numbered click points, pitfalls and checks."
  },
  {
   "id": "tips-pieges/aa-cloture-annuelle-depreciations-non-comptabilisees",
@@ -906,7 +906,7 @@
   "title": "AA year-end closing: unposted depreciation on an already certified fiscal year",
   "summary": "",
   "where": "",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 3 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 3 numbered click points, pitfalls and checks."
  },
  {
   "id": "tips-pieges/aa-zones-amortissement-t093b-ac264",
@@ -915,7 +915,7 @@
   "title": "Depreciation areas: area copy (T093B) and message AC264",
   "summary": "",
   "where": "",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 3 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 3 numbered click points, pitfalls and checks."
  },
  {
   "id": "tips-pieges/s4-migration-universal-journal-fins-acdoc-cust",
@@ -924,7 +924,7 @@
   "title": "S/4HANA migration: Universal Journal pitfalls (ACDOCA, FINS_ACDOC_CUST)",
   "summary": "",
   "where": "",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 3 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 3 numbered click points, pitfalls and checks."
  },
  {
   "id": "tips-pieges/fm-ficustom401-facturation-s4",
@@ -933,7 +933,7 @@
   "title": "Funds Management in S/4HANA: error FICUSTOM401 on invoice",
   "summary": "",
   "where": "",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 3 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 3 numbered click points, pitfalls and checks."
  },
  {
   "id": "tips-pieges/ap-f110-fournisseur-non-repris",
@@ -942,7 +942,7 @@
   "title": "F110: a vendor is not picked up in the payment proposal",
   "summary": "",
   "where": "",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 4 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 4 numbered click points, pitfalls and checks."
  },
  {
   "id": "tips-pieges/ap-f110-erreurs-parametrage-fbzp",
@@ -951,7 +951,7 @@
   "title": "F110: payment method, currency, debit balance, withholding tax",
   "summary": "",
   "where": "",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 4 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 4 numbered click points, pitfalls and checks."
  },
  {
   "id": "tips-pieges/mm-grir-f13-assignation",
@@ -960,7 +960,7 @@
   "title": "GR/IR: automatic clearing F.13 does not clear",
   "summary": "",
   "where": "",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 3 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 3 numbered click points, pitfalls and checks."
  },
  {
   "id": "tips-pieges/co-ksu5-f6754-periode-budgetaire",
@@ -969,7 +969,7 @@
   "title": "KSU5 / CO43: message F6754, blank budget period not valid",
   "summary": "",
   "where": "",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 3 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 3 numbered click points, pitfalls and checks."
  },
  {
   "id": "tips-pieges/co-ksu5-ga622-ensemble-ccss",
@@ -978,7 +978,7 @@
   "title": "KSU5: message GA622, set read error (table CCSS)",
   "summary": "",
   "where": "",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 3 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 3 numbered click points, pitfalls and checks."
  },
  {
   "id": "tips-pieges/gl-document-splitting-glt2152-glt2001",
@@ -987,7 +987,7 @@
   "title": "Document splitting: GLT2152 / GLT2001 at clearing (F-51)",
   "summary": "",
   "where": "",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 3 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 3 numbered click points, pitfalls and checks."
  },
  {
   "id": "tips-pieges/gl-evaluation-devises-fagl-fc-val",
@@ -996,7 +996,7 @@
   "title": "Currency valuation: F.05 obsolete, FAGL_FC_VAL and error FR894",
   "summary": "",
   "where": "",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 3 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 3 numbered click points, pitfalls and checks."
  },
  {
   "id": "se16h-jointure",
@@ -1005,7 +1005,7 @@
   "title": "Table join: the method",
   "summary": "Join two tables directly in SE16H: left table, join definition, inner or left outer type, key conditions, columns and totals.",
   "where": "Transaction SE16H, “Join definition” button",
-  "teaser": "Illustrated sheet (in French): 4 annotated screens, 12 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 4 annotated screens, 12 numbered click points, pitfalls and checks."
  },
  {
   "id": "se16h-bkpf-bseg",
@@ -1014,7 +1014,7 @@
   "title": "Example: documents and line items (BKPF ↔ BSEG / ACDOCA)",
   "summary": "List documents of a given type with their accounts and amounts by joining headers and items on company code, number and fiscal year.",
   "where": "SE16H, tables BKPF and BSEG (or ACDOCA in S/4HANA)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "se16h-lfa1-lfb1",
@@ -1023,7 +1023,7 @@
   "title": "Example: vendors per company code with blocks",
   "summary": "Join company-code and general vendor data to list names, posting blocks and payment terms per company code.",
   "where": "SE16H, tables LFB1 and LFA1",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 7 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 7 numbered click points, pitfalls and checks."
  },
  {
   "id": "cloture-annuelle-ordre",
@@ -1032,7 +1032,7 @@
   "title": "Year-end closing: the order of steps",
   "summary": "The year-end sequence that avoids blocks: open the new year, depreciation, valuation, carry-forwards, asset year-end close.",
   "where": "OB52, AJRW, AFAB, FAGL_FCV, FAGLGVTR, F.07, AJAB",
-  "teaser": "Illustrated sheet (in French): 1 annotated screen, 5 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 1 annotated screen, 5 numbered click points, pitfalls and checks."
  },
  {
   "id": "cloture-afab",
@@ -1041,7 +1041,7 @@
   "title": "Posting depreciation",
   "summary": "Run AFAB as planned, repeat or restart, read the log and fix errors that block the next period.",
   "where": "Transaction AFAB, log AFBP",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 8 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 8 numbered click points, pitfalls and checks."
  },
  {
   "id": "cloture-ajab",
@@ -1050,7 +1050,7 @@
   "title": "Opening and closing the asset fiscal year",
   "summary": "AJRW opens the next fiscal year in FI-AA, AJAB closes the current one once depreciation is posted.",
   "where": "Transactions AJRW, AJAB, OAAQ",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "cloture-faglgvtr",
@@ -1059,7 +1059,7 @@
   "title": "Balance carry-forward: G/L, customers, vendors",
   "summary": "Retained earnings account, G/L carry-forward per ledger, subledger carry-forward and opening balance checks.",
   "where": "OB53, FAGLGVTR, F.07",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 9 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 9 numbered click points, pitfalls and checks."
  },
  {
   "id": "cloture-co",
@@ -1068,7 +1068,7 @@
   "title": "CO period-end closing",
   "summary": "Order of CO period-end runs (assessments, distributions, settlements) then period lock.",
   "where": "KSU5, KSV5, KSII, KO88, CO88, OKP1",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 4 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 4 numbered click points, pitfalls and checks."
  },
  {
   "id": "deriv-vue-ensemble",
@@ -1077,7 +1077,7 @@
   "title": "Which derivation tool for which need?",
   "summary": "Validation, substitution, partner profit center or CO-PA characteristic: the map of tools and their activation.",
   "where": "GGB0/OB28, GGB1/OBBH, 3KEH, 8KER/8KES, KEDR",
-  "teaser": "Illustrated sheet (in French): 1 annotated screen, 4 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 1 annotated screen, 4 numbered click points, pitfalls and checks."
  },
  {
   "id": "deriv-ggb0",
@@ -1086,7 +1086,7 @@
   "title": "Document validation",
   "summary": "Block or warn on a posting: callup point, prerequisite, check, message, then activation per company code.",
   "where": "Transactions GGB0 and OB28",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 13 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 13 numbered click points, pitfalls and checks."
  },
  {
   "id": "deriv-ggb1",
@@ -1095,7 +1095,7 @@
   "title": "Document substitution",
   "summary": "Fill a document field automatically: prerequisite, target field, method (constant, field, exit) and activation.",
   "where": "Transactions GGB1 and OBBH",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 10 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 10 numbered click points, pitfalls and checks."
  },
  {
   "id": "deriv-8ker-8kes",
@@ -1104,7 +1104,7 @@
   "title": "Partner profit center: sales and purchasing",
   "summary": "Derivation rules for the partner profit center for intercompany and segment elimination.",
   "where": "Transactions 8KER (sales) and 8KES (purchasing)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 7 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 7 numbered click points, pitfalls and checks."
  },
  {
   "id": "deriv-kedr",
@@ -1113,7 +1113,7 @@
   "title": "CO-PA characteristic derivation",
   "summary": "Derivation strategy: table lookups, rules, exits, step order and test.",
   "where": "Transaction KEDR (operating concern)",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 7 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 7 numbered click points, pitfalls and checks."
  },
  {
   "id": "dep-f5-201-periode",
@@ -1122,7 +1122,7 @@
   "title": "Posting period not open (F5 201)",
   "summary": "The document is rejected because the period is not open for this account type.",
   "where": "OB52, OBBP, OB29, MMPV, MMRV",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 8 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 8 numbered click points, pitfalls and checks."
  },
  {
   "id": "dep-m7-053-periode-mm",
@@ -1131,7 +1131,7 @@
   "title": "MM period closed (M7 053)",
   "summary": "Goods receipt or invoice rejected: the MM period is not the right one.",
   "where": "MMPV, MMRV, OB52, MIGO, MIRO",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "dep-f5-808-zone-obligatoire",
@@ -1140,7 +1140,7 @@
   "title": "Required field for the account (F5 808)",
   "summary": "A field is required by the account's field status group or by the posting key.",
   "where": "FS00, OBC4, OB41, OBC5, OB14",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 10 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 10 numbered click points, pitfalls and checks."
  },
  {
   "id": "dep-ki-235-objet-co",
@@ -1149,7 +1149,7 @@
   "title": "CO account assignment required (KI 235)",
   "summary": "The account is a cost element: the line needs a CO object (cost center, order, WBS…).",
   "where": "OKB9, FS00, KA03, KSB1, OBC4",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 10 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 10 numbered click points, pitfalls and checks."
  },
  {
   "id": "dep-centre-couts-bloque",
@@ -1158,7 +1158,7 @@
   "title": "Cost center locked for postings",
   "summary": "The cost center exists but rejects actual costs: a lock indicator is set.",
   "where": "KS02, KS03, KSH2, KSB1",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "dep-f5-702-solde-devise",
@@ -1167,7 +1167,7 @@
   "title": "Balance in transaction currency (F5 702)",
   "summary": "The generated document (SD invoice, MIRO, interface) does not balance: usually rounding or a tax line.",
   "where": "VFX3, VF02, MIRO, FTXP, OB90",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "dep-f5-727-postes-max",
@@ -1176,7 +1176,7 @@
   "title": "Maximum number of items reached (F5 727)",
   "summary": "An FI document cannot exceed 999 line items: SAP rejects large documents.",
   "where": "OBCY, VFX3, FB03",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "dep-glt2-201-zone-equilibrage",
@@ -1185,7 +1185,7 @@
   "title": "Balancing field not filled (GLT2 201)",
   "summary": "Document splitting: a line has no profit center (or segment) although the field is required.",
   "where": "FB50, GSP_RD, FAGL_SPLIT, 3KEH, GGB1",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "dep-f5-263-ecart-lettrage",
@@ -1194,7 +1194,7 @@
   "title": "Difference too large for clearing (F5 263)",
   "summary": "The payment does not cover the invoice and the difference exceeds tolerances.",
   "where": "F-28, F-32, OBA3, OBA4, OBXL",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "dep-sg-105-taux-change",
@@ -1203,7 +1203,7 @@
   "title": "Missing exchange rate (SG 105)",
   "summary": "No rate is found for the currency pair, rate type and date.",
   "where": "OB08, OBBS, OB07, TCURR",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "dep-compte-bloque",
@@ -1212,7 +1212,7 @@
   "title": "Account blocked for posting",
   "summary": "The G/L account, customer or vendor has a posting block.",
   "where": "BP, FK05, FD05, FS00, XK05",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 9 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 9 numbered click points, pitfalls and checks."
  },
  {
   "id": "dep-compte-absent-societe",
@@ -1221,7 +1221,7 @@
   "title": "Account not created in the company code",
   "summary": "The account exists in the chart of accounts but not at company code level.",
   "where": "FS00, FSS0, FS15, BP",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 5 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 5 numbered click points, pitfalls and checks."
  },
  {
   "id": "dep-tranche-numeros",
@@ -1230,7 +1230,7 @@
   "title": "Number range missing for the fiscal year",
   "summary": "The document type points to a number range that does not exist for the new year.",
   "where": "FBN1, OBA7, OBH2",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "dep-code-tva",
@@ -1239,7 +1239,7 @@
   "title": "Tax code rejected or missing on an account",
   "summary": "The account's tax category does not accept the code entered, or requires one.",
   "where": "FS00, FTXP, OB40, S_ALR_87012357",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 6 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 6 numbered click points, pitfalls and checks."
  },
  {
   "id": "dep-tolerance-utilisateur",
@@ -1248,7 +1248,7 @@
   "title": "Amount above the user's tolerance",
   "summary": "The user is not allowed to post such a large document or item.",
   "where": "OBA4, OB57, OBA3",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 7 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 7 numbered click points, pitfalls and checks."
  },
  {
   "id": "dep-fb08-piece-lettree",
@@ -1257,7 +1257,7 @@
   "title": "Reversal impossible: document cleared",
   "summary": "FB08 refuses to reverse a document with a cleared item (payment, clearing).",
   "where": "FB08, FBRA, FB03, MR8M, VF11",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 5 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 5 numbered click points, pitfalls and checks."
  },
  {
   "id": "dep-miro-blocage-r",
@@ -1266,7 +1266,7 @@
   "title": "Invoice blocked for payment (R) after MIRO",
   "summary": "The invoice is posted but blocked because a variance exceeds invoice verification tolerances.",
   "where": "MRBR, OMR6, MIRO, FB03, F110",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 4 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 4 numbered click points, pitfalls and checks."
  },
  {
   "id": "dep-message-validation",
@@ -1275,7 +1275,7 @@
   "title": "Custom blocking message: find the validation",
   "summary": "A Z-class message blocks entry: it almost always comes from a GGB0 validation.",
   "where": "GGB0, OB28, SE91, GGB1, OBBH",
-  "teaser": "Illustrated sheet (in French): 3 annotated screens, 9 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 3 annotated screens, 9 numbered click points, pitfalls and checks."
  },
  {
   "id": "dep-objet-co-validite",
@@ -1284,7 +1284,7 @@
   "title": "CO object not valid on the date",
   "summary": "The cost or profit center exists, but not on the document's posting date.",
   "where": "KS03, KS02, KE53, KE52",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 4 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 4 numbered click points, pitfalls and checks."
  },
  {
   "id": "dep-nature-secondaire-fi",
@@ -1293,6 +1293,6 @@
   "title": "FI posting to a secondary cost element",
   "summary": "A secondary cost element only receives internal CO flows: FI entry is rejected.",
   "where": "FS00, KA03, KA06, KB11N, KSU5",
-  "teaser": "Illustrated sheet (in French): 2 annotated screens, 4 numbered click points, pitfalls and checks."
+  "teaser": "Illustrated sheet: 2 annotated screens, 4 numbered click points, pitfalls and checks."
  }
 ]

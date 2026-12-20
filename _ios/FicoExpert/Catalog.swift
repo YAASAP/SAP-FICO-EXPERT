@@ -97,15 +97,18 @@ final class CatalogStore: ObservableObject {
 
     /// Fiches offertes, embarquées dans l'app : lisibles sans achat ni réseau.
     func bundledHTML(_ id: String) -> String? {
-        guard let url = Bundle.main.url(forResource: "fiche_" + id, withExtension: "html") else { return nil }
+        let en = appUsesFrench ? nil : Bundle.main.url(forResource: "fiche_" + id + "_en", withExtension: "html")
+        guard let url = en ?? Bundle.main.url(forResource: "fiche_" + id, withExtension: "html") else { return nil }
         return try? String(contentsOf: url, encoding: .utf8)
     }
 
     /// Fiches Premium illustrées, embarquées dans l'app au build (déchiffrées par le workflow).
     /// Affichées seulement après un achat valide : aucun contenu téléchargé ni code à saisir.
     func illustratedHTML(_ id: String) -> String? {
-        let name = "illus_" + id.replacingOccurrences(of: "/", with: "__")
-        guard let url = Bundle.main.url(forResource: name, withExtension: "html") else { return nil }
+        let safe = id.replacingOccurrences(of: "/", with: "__")
+        // Version anglaise si l'app est en anglais et que la fiche traduite existe, sinon la fiche française.
+        let en = appUsesFrench ? nil : Bundle.main.url(forResource: "illusen_" + safe, withExtension: "html")
+        guard let url = en ?? Bundle.main.url(forResource: "illus_" + safe, withExtension: "html") else { return nil }
         return try? String(contentsOf: url, encoding: .utf8)
     }
 
