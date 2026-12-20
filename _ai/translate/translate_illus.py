@@ -8,7 +8,7 @@ Usage : python translate_illus.py <dossier_html_fr> <dossier_sortie_en>
 Contrôle : même nombre de nœuds texte et même squelette de balises que la page française.
 Variable d'environnement : ANTHROPIC_API_KEY.
 """
-import html, json, os, re, sys, time, urllib.request
+import html, json, os, re, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from pathlib import Path
@@ -96,6 +96,14 @@ def call(batch, attempt=0):
         if len(out) != len(batch):
             raise ValueError(f"{len(out)} traductions pour {len(batch)} chaînes")
         return out
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode(errors="replace")[:500]
+        if e.code in (400, 401, 403, 404):
+            raise RuntimeError(f"API {e.code} : {detail}")
+        if attempt < 3:
+            time.sleep(10 * (attempt + 1))
+            return call(batch, attempt + 1)
+        raise RuntimeError(f"API {e.code} : {detail}")
     except Exception as e:
         if attempt < 3:
             time.sleep(5 * (attempt + 1))
