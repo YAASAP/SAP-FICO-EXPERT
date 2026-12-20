@@ -82,7 +82,7 @@ struct HomeView: View {
                                 .font(.caption)
                                 .foregroundColor(.white.opacity(0.55))
                         }
-                        Text("FICO EXPERT")
+                        Text("Fiches FI/CO")
                             .font(.system(.largeTitle, design: .rounded).weight(.bold))
                             .foregroundColor(.white)
                         Text("Des solutions concrètes pour SAP FI/CO")

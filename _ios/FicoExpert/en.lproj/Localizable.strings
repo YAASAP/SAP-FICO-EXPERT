@@ -114,7 +114,7 @@
 "Votre question SAP FI/CO…" = "Your SAP FI/CO question…";
 "Envoyer" = "Send";
 "Avant votre première question" = "Before your first question";
-"Pour répondre, le texte de votre question est envoyé au serveur FICO EXPERT puis à Anthropic (modèle Claude), qui génère la réponse. Aucun compte, nom ou e-mail n'est transmis ; seul un justificatif d'abonnement Apple est vérifié." = "To answer, the text of your question is sent to the FICO EXPERT server and then to Anthropic (Claude model), which generates the answer. No account, name or e-mail is sent; only an Apple subscription receipt is checked.";
+"Pour répondre, le texte de votre question est envoyé au serveur YAASAP puis à Anthropic (modèle Claude), qui génère la réponse. Aucun compte, nom ou e-mail n'est transmis ; seul un justificatif d'abonnement Apple est vérifié." = "To answer, the text of your question is sent to the YAASAP server and then to Anthropic (Claude model), which generates the answer. No account, name or e-mail is sent; only an Apple subscription receipt is checked.";
 "N'écrivez pas de données confidentielles (noms de clients, montants réels, identifiants). Les réponses sont générées par une IA : vérifiez-les sur votre système avant d'agir." = "Do not type confidential data (client names, real amounts, credentials). Answers are AI-generated: check them on your system before acting.";
 "Politique de confidentialité" = "Privacy policy";
 "J'accepte" = "I agree";

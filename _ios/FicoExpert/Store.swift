@@ -150,7 +150,7 @@ struct PaywallView: View {
                             .buttonStyle(.bordered)
                     }
                 } else {
-                    Text(store.product?.displayName ?? "FICO EXPERT Premium")
+                    Text(store.product?.displayName ?? "YAASAP Premium")
                         .font(.system(.title2, design: .serif).weight(.bold))
                     Text(L("Toutes les fiches illustrées : écrans annotés, zones à cliquer, pièges et contrôles. Nouvelles fiches incluses."))
                         .multilineTextAlignment(.center)

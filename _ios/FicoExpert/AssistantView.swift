@@ -219,7 +219,7 @@ struct AssistantView: View {
             VStack(alignment: .leading, spacing: 14) {
                 Image(systemName: "hand.raised.fill").font(.system(size: 36)).foregroundColor(.accentColor)
                 Text(L("Avant votre première question")).font(.title2.weight(.bold))
-                Text(L("Pour répondre, le texte de votre question est envoyé au serveur FICO EXPERT puis à Anthropic (modèle Claude), qui génère la réponse. Aucun compte, nom ou e-mail n'est transmis ; seul un justificatif d'abonnement Apple est vérifié."))
+                Text(L("Pour répondre, le texte de votre question est envoyé au serveur YAASAP puis à Anthropic (modèle Claude), qui génère la réponse. Aucun compte, nom ou e-mail n'est transmis ; seul un justificatif d'abonnement Apple est vérifié."))
                 Text(L("N'écrivez pas de données confidentielles (noms de clients, montants réels, identifiants). Les réponses sont générées par une IA : vérifiez-les sur votre système avant d'agir."))
                     .foregroundColor(.secondary)
                 Link(L("Politique de confidentialité"), destination: LegalLinks.privacy)
