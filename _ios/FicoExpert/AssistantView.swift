@@ -5,7 +5,7 @@ import StoreKit
 /// (Cloudflare) vérifie l'abonnement, cherche dans les fiches et interroge Claude (Anthropic).
 /// Réservé aux abonnés Premium, avec un quota mensuel. Consentement demandé avant le premier envoi.
 enum AIConfig {
-    static let endpoint = URL(string: "https://fico-expert-ai.yaasap.workers.dev/ask")!
+    static let endpoint = URL(string: "https://fico-expert-ai.k52pn6swmg.workers.dev/ask")!
     static let consentKey = "fico.ai.consent.v1"
     static let maxLength = 800
 }

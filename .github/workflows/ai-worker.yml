@@ -74,3 +74,7 @@ jobs:
           URL=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1)
           echo "::notice::Assistant en ligne : $URL"
           sleep 5; curl -fsS "$URL/health" && echo
+          # Test de refus : sans abonnement valide, le serveur doit répondre 403
+          CODE=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$URL/ask" -H 'content-type: application/json' -d '{"question":"OB52","jws":"x.y.z"}')
+          [ "$CODE" = "403" ] || { echo "::error::Le serveur devait refuser (403), il a répondu $CODE"; exit 1; }
+          echo "::notice::Refus sans abonnement : OK (403)"
