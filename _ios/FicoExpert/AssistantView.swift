@@ -20,8 +20,23 @@ struct AIAnswer: Decodable, Equatable {
     var a_eviter: [String]?
     var pieges: [String]?
     var fiches: [String]?
+    var notes_sap: [SAPNote]?
+    var pages_sap: [SAPPage]?
     var avertissement: String?
     var hors_sujet: Bool?
+}
+
+/// Note SAP ou KBA trouvée par la recherche web du serveur (jamais inventée par l'IA).
+struct SAPNote: Decodable, Equatable, Hashable {
+    var numero: String
+    var titre: String
+    var lien: String
+}
+
+/// Page d'aide SAP publique (help.sap.com, community.sap.com).
+struct SAPPage: Decodable, Equatable, Hashable {
+    var titre: String
+    var url: String
 }
 
 private struct AIResponse: Decodable {
@@ -301,6 +316,39 @@ struct AssistantView: View {
                                 Text(e.title).font(.subheadline).lineLimit(2)
                                 Spacer()
                                 Image(systemName: "chevron.right").font(.caption).foregroundColor(.secondary)
+                            }
+                        }
+                    }
+                }
+            }
+            if let notes = a.notes_sap, !notes.isEmpty {
+                section(L("Notes SAP"), "bandage") {
+                    ForEach(notes, id: \.self) { n in
+                        if let url = URL(string: n.lien) {
+                            Link(destination: url) {
+                                HStack(alignment: .top) {
+                                    Text(n.numero).font(.caption.weight(.bold).monospacedDigit()).foregroundColor(.accentColor)
+                                    Text(n.titre).font(.subheadline).foregroundColor(.primary).lineLimit(2).multilineTextAlignment(.leading)
+                                    Spacer()
+                                    Image(systemName: "arrow.up.right.square").font(.caption).foregroundColor(.secondary)
+                                }
+                            }
+                        }
+                    }
+                    Text(L("S'ouvre sur SAP for Me : connexion avec votre S-user."))
+                        .font(.caption2).foregroundColor(.secondary)
+                }
+            }
+            if let pages = a.pages_sap, !pages.isEmpty {
+                section(L("Aide SAP"), "book") {
+                    ForEach(pages, id: \.self) { p in
+                        if let url = URL(string: p.url) {
+                            Link(destination: url) {
+                                HStack(alignment: .top) {
+                                    Text(p.titre).font(.subheadline).lineLimit(2).multilineTextAlignment(.leading)
+                                    Spacer()
+                                    Image(systemName: "arrow.up.right.square").font(.caption).foregroundColor(.secondary)
+                                }
                             }
                         }
                     }

@@ -78,3 +78,21 @@ jobs:
           CODE=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$URL/ask" -H 'content-type: application/json' -d '{"question":"OB52","jws":"x.y.z"}')
           [ "$CODE" = "403" ] || { echo "::error::Le serveur devait refuser (403), il a répondu $CODE"; exit 1; }
           echo "::notice::Refus sans abonnement : OK (403)"
+
+      - name: Tester la recherche de notes SAP (recherche web Claude)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          curl -sS https://api.anthropic.com/v1/messages \
+            -H "x-api-key: $ANTHROPIC_API_KEY" -H "anthropic-version: 2023-06-01" -H "content-type: application/json" \
+            -d '{"model":"claude-haiku-5-5","max_tokens":300,"tools":[{"type":"web_search_20250305","name":"web_search","max_uses":1,"allowed_domains":["help.sap.com","community.sap.com","userapps.support.sap.com","launchpad.support.sap.com","me.sap.com","support.sap.com"]}],"messages":[{"role":"user","content":"Find SAP notes or KBA about error F5 702 balance in transaction currency"}]}' > ws.json
+          node -e '
+            const d=JSON.parse(require("fs").readFileSync("ws.json","utf8"));
+            if(d.error){console.log("::warning::Recherche web indisponible : "+d.error.type+" — "+d.error.message);process.exit(0)}
+            const r=(d.content||[]).filter(b=>b.type==="web_search_tool_result");
+            const res=r.flatMap(b=>Array.isArray(b.content)?b.content:[]);
+            const err=r.find(b=>!Array.isArray(b.content));
+            if(err) console.log("::warning::Erreur recherche : "+JSON.stringify(err.content));
+            console.log("Résultats : "+res.length);
+            res.slice(0,8).forEach(x=>console.log(" - "+x.title+" | "+x.url));
+            console.log("::notice::Recherche SAP : "+res.length+" résultats");'
