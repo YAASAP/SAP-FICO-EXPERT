@@ -33,7 +33,7 @@ Rules:
 - Keep amounts and dates as they are written (do not reformat numbers).
 - Keep the same tone: short, concrete, imperative for steps. Do not add or drop information.
 - A string may start or end with spaces or punctuation: keep that leading/trailing spacing and punctuation.
-- Return exactly one translation per input string, in the same order, via the tool."""
+- Return exactly one translation per input string, in the same order: always answer by calling the "translations" tool, with no other text."""
 
 TOOL = {
     "name": "translations",
@@ -84,7 +84,7 @@ def split_ws(s):
 def call(batch, attempt=0):
     body = json.dumps({
         "model": MODEL, "max_tokens": 16000, "system": SYSTEM,
-        "tools": [TOOL], "tool_choice": {"type": "tool", "name": "translations"},
+        "tools": [TOOL], "tool_choice": {"type": "auto"},
         "messages": [{"role": "user", "content": "Translate these " + str(len(batch)) + " strings:\n" + json.dumps(batch, ensure_ascii=False)}],
     }).encode()
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, headers={
@@ -92,7 +92,12 @@ def call(batch, attempt=0):
     try:
         with urllib.request.urlopen(req, timeout=300) as r:
             data = json.load(r)
-        out = next(c for c in data["content"] if c["type"] == "tool_use")["input"]["t"]
+        tu = [c for c in data["content"] if c["type"] == "tool_use"]
+        if tu:
+            out = tu[0]["input"]["t"]
+        else:                                   # repli : tableau JSON dans le texte
+            txt = "".join(c.get("text", "") for c in data["content"] if c["type"] == "text")
+            out = json.loads(txt[txt.index("["): txt.rindex("]") + 1])
         if len(out) != len(batch):
             raise ValueError(f"{len(out)} traductions pour {len(batch)} chaînes")
         return out
