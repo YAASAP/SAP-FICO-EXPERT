@@ -177,3 +177,21 @@
 "Tout Premium, plus :" = "Tout Premium, plus :";
 "Valeurs" = "Valeurs";
 "Étape" = "Étape";
+
+/* Error Scanner */
+"Error Scanner" = "Error Scanner";
+"Photo d'une erreur SAP : cause et correction" = "Photo d'une erreur SAP : cause et correction";
+"Aucun texte lisible. Reprenez la photo plus près du message d'erreur." = "Aucun texte lisible. Reprenez la photo plus près du message d'erreur.";
+"Texte trop long : gardez seulement le message d'erreur." = "Texte trop long : gardez seulement le message d'erreur.";
+"Photographiez l'écran SAP ou importez une capture : le texte est lu sur l'iPhone, les numéros de pièce, montants et e-mails sont masqués avant tout envoi." = "Photographiez l'écran SAP ou importez une capture : le texte est lu sur l'iPhone, les numéros de pièce, montants et e-mails sont masqués avant tout envoi.";
+"Photographier" = "Photographier";
+"Capture d'écran" = "Capture d'écran";
+"Lecture du texte…" = "Lecture du texte…";
+"Texte du message (modifiable)" = "Texte du message (modifiable)";
+"Ou tapez le message, ex. F5 201 Période comptable 012 non ouverte" = "Ou tapez le message, ex. F5 201 Période comptable 012 non ouverte";
+"Vérifiez qu'il ne reste pas de nom de client ou de personne avant l'envoi." = "Vérifiez qu'il ne reste pas de nom de client ou de personne avant l'envoi.";
+"Fiches correspondantes" = "Fiches correspondantes";
+"Diagnostic IA : débloquer Premium" = "Diagnostic IA : débloquer Premium";
+"Diagnostic en cours…" = "Diagnostic en cours…";
+"Diagnostiquer avec l'IA" = "Diagnostiquer avec l'IA";
+"Le texte masqué est envoyé au serveur YAASAP puis à Anthropic (Claude) pour générer la réponse. Aucune image n'est envoyée. Touchez à nouveau pour accepter et envoyer." = "Le texte masqué est envoyé au serveur YAASAP puis à Anthropic (Claude) pour générer la réponse. Aucune image n'est envoyée. Touchez à nouveau pour accepter et envoyer.";

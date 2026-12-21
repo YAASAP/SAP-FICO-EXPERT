@@ -24,6 +24,24 @@ const QUOTAS = {
 const DAILY_GLOBAL_CAP = 3000;
 const MAX_QUESTION = 800;
 const MAX_SPEC_INPUT = 3000;
+const MAX_SCAN_INPUT = 1800;
+
+// Compteur de coût : jetons consommés par mois, offre et mode (lu par le workflow ai-stats.yml).
+function meterAdd(meter, data) {
+  if (!meter || !data || !data.usage) return;
+  const u = data.usage;
+  meter.in += (u.input_tokens || 0) + (u.cache_read_input_tokens || 0) + (u.cache_creation_input_tokens || 0);
+  meter.out += u.output_tokens || 0;
+  meter.web += (u.server_tool_use && u.server_tool_use.web_search_requests) || 0;
+}
+async function recordCost(env, mode, tier, meter) {
+  try {
+    const k = `c:${new Date().toISOString().slice(0, 7)}:${tier}:${mode}`;
+    const cur = JSON.parse((await env.QUOTA.get(k)) || '{"n":0,"in":0,"out":0,"web":0}');
+    cur.n += 1; cur.in += meter.in; cur.out += meter.out; cur.web += meter.web;
+    await env.QUOTA.put(k, JSON.stringify(cur), { expirationTtl: 400 * 86400 });
+  } catch (e) { /* le comptage ne doit jamais bloquer une réponse */ }
+}
 
 x509.cryptoProvider.set(crypto);
 
@@ -120,7 +138,7 @@ function noteNumber(url, title) {
   return null;
 }
 
-async function searchSAP(env, question) {
+async function searchSAP(env, question, meter) {
   const r = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
@@ -134,6 +152,7 @@ async function searchSAP(env, question) {
   });
   if (!r.ok) throw new Error(`search ${r.status}`);
   const data = await r.json();
+  meterAdd(meter, data);
   const notes = new Map(), pages = new Map();
   for (const b of data.content || []) {
     if (b.type !== "web_search_tool_result" || !Array.isArray(b.content)) continue;
@@ -184,7 +203,7 @@ const TOOL = {
   },
 };
 
-async function askClaude(env, question, docs, web) {
+async function askClaude(env, question, docs, web, meter, scan = null) {
   const context = docs.map((d) => `<fiche id="${d.id}" code="${d.code}" titre="${d.title}">\n${d.text.slice(0, 3500)}\n</fiche>`).join("\n");
   const webCtx = [
     ...web.notes.map((n) => `<note numero="${n.numero}">${n.titre}</note>`),
@@ -199,11 +218,14 @@ async function askClaude(env, question, docs, web) {
       system: SYSTEM,
       tools: [TOOL],
       tool_choice: { type: "tool", name: "reponse_fico" },
-      messages: [{ role: "user", content: `Fiches FICO EXPERT disponibles :\n${context || "(aucune fiche proche)"}\n\nRésultats de recherche SAP (titres seulement) :\n${webCtx || "(aucun)"}\n\n<question>\n${question}\n</question>` }],
+      messages: [{ role: "user", content: `Fiches FICO EXPERT disponibles :\n${context || "(aucune fiche proche)"}\n\nRésultats de recherche SAP (titres seulement) :\n${webCtx || "(aucun)"}\n\n` + (scan
+        ? `Texte lu par OCR sur une capture d'écran SAP (numéros de pièce, montants et e-mails masqués) :\n<ecran>\n${question}\n</ecran>\n\nDiagnostique ce message : dans "titre", la classe et le numéro du message (ex. F5 201) suivis de son sens ; dans "resume", la cause probable ; dans "etapes", la correction pas à pas (transaction, chemin SPRO, zone) ; dans "a_eviter" et "pieges", comment éviter qu'il revienne. Si le texte ne contient pas d'erreur SAP lisible, dis-le dans "resume". Réponds ${scan === "en" ? "en anglais" : "en français"}.`
+        : `<question>\n${question}\n</question>`) }],
     }),
   });
   if (!r.ok) throw new Error(`anthropic ${r.status}`);
   const data = await r.json();
+  meterAdd(meter, data);
   const block = (data.content || []).find((c) => c.type === "tool_use");
   if (!block) throw new Error("no tool_use");
   const out = block.input;
@@ -254,7 +276,7 @@ const SPEC_TOOL = {
   },
 };
 
-async function writeSpec(env, request, docs) {
+async function writeSpec(env, request, docs, meter) {
   const context = docs.map((d) => `<fiche id="${d.id}" titre="${d.title}">\n${d.text.slice(0, 2500)}\n</fiche>`).join("\n");
   const r = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
@@ -267,6 +289,7 @@ async function writeSpec(env, request, docs) {
   });
   if (!r.ok) throw new Error(`anthropic ${r.status}`);
   const data = await r.json();
+  meterAdd(meter, data);
   const block = (data.content || []).find((c) => c.type === "tool_use");
   if (!block) throw new Error("no tool_use");
   return block.input;
@@ -283,7 +306,7 @@ export default {
     try { body = await req.json(); } catch { return json({ error: "bad_request" }, 400); }
     const question = String(body.question || "").trim();
     if (!question) return json({ error: "empty" }, 400);
-    const maxLen = body.mode === "spec" ? MAX_SPEC_INPUT : MAX_QUESTION;
+    const maxLen = body.mode === "spec" ? MAX_SPEC_INPUT : body.mode === "scan" ? MAX_SCAN_INPUT : MAX_QUESTION;
     if (question.length > maxLen) return json({ error: "too_long", max: maxLen }, 400);
 
     let tx;
@@ -291,20 +314,28 @@ export default {
     const bad = checkEntitlement(tx);
     if (bad) return json({ error: "not_subscribed", detail: bad }, 403);
 
-    const mode = ["detail", "spec"].includes(body.mode) ? body.mode : "ask";
+    const mode = ["detail", "spec", "scan"].includes(body.mode) ? body.mode : "ask";
     const detail = mode === "detail";
     const tier = tx.productId === PRO_PRODUCT ? "pro" : "premium";
-    const q = await takeQuota(env, tx.originalTransactionId || tx.transactionId, mode, tier);
+    // Le scan d'erreur consomme le quota de questions.
+    const q = await takeQuota(env, tx.originalTransactionId || tx.transactionId, mode === "scan" ? "ask" : mode, tier);
+    const meter = { in: 0, out: 0, web: 0 };
     if (!q.ok) return json({ error: q.reason, left: q.left }, 429);
 
     if (mode === "spec") {
-      try { return json({ spec: await writeSpec(env, question, retrieve(question)), left: q.left, tier }); }
-      catch (e) { return json({ error: "ai_unavailable" }, 502); }
+      try {
+        const spec = await writeSpec(env, question, retrieve(question), meter);
+        await recordCost(env, mode, tier, meter);
+        return json({ spec, left: q.left, tier });
+      } catch (e) { return json({ error: "ai_unavailable" }, 502); }
     }
     try {
       let web = { notes: [], pages: [] };
-      if (!detail) try { web = await searchSAP(env, question); } catch (e) { /* recherche indisponible : réponse sans notes */ }
-      const answer = await askClaude(env, question, retrieve(question), web);
+      const scan = mode === "scan" ? (body.lang === "en" ? "en" : "fr") : null;
+      const probe = scan ? question.slice(0, 400) : question;
+      if (!detail) try { web = await searchSAP(env, probe, meter); } catch (e) { /* recherche indisponible : réponse sans notes */ }
+      const answer = await askClaude(env, question, retrieve(probe), web, meter, scan);
+      await recordCost(env, mode, tier, meter);
       return json({ answer, left: q.left });
     } catch (e) {
       return json({ error: "ai_unavailable" }, 502);

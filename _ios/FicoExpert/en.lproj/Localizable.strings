@@ -177,3 +177,21 @@
 "Tout Premium, plus :" = "Everything in Premium, plus:";
 "Valeurs" = "Values";
 "Étape" = "Step";
+
+/* Error Scanner */
+"Error Scanner" = "Error Scanner";
+"Photo d'une erreur SAP : cause et correction" = "Photo of an SAP error: cause and fix";
+"Aucun texte lisible. Reprenez la photo plus près du message d'erreur." = "No readable text. Take the photo closer to the error message.";
+"Texte trop long : gardez seulement le message d'erreur." = "Text too long: keep only the error message.";
+"Photographiez l'écran SAP ou importez une capture : le texte est lu sur l'iPhone, les numéros de pièce, montants et e-mails sont masqués avant tout envoi." = "Photograph the SAP screen or import a screenshot: the text is read on the iPhone, and document numbers, amounts and e-mails are masked before anything is sent.";
+"Photographier" = "Take photo";
+"Capture d'écran" = "Screenshot";
+"Lecture du texte…" = "Reading text…";
+"Texte du message (modifiable)" = "Message text (editable)";
+"Ou tapez le message, ex. F5 201 Période comptable 012 non ouverte" = "Or type the message, e.g. F5 201 Posting period 012 is not open";
+"Vérifiez qu'il ne reste pas de nom de client ou de personne avant l'envoi." = "Check that no customer or person name remains before sending.";
+"Fiches correspondantes" = "Matching sheets";
+"Diagnostic IA : débloquer Premium" = "AI diagnosis: unlock Premium";
+"Diagnostic en cours…" = "Diagnosing…";
+"Diagnostiquer avec l'IA" = "Diagnose with AI";
+"Le texte masqué est envoyé au serveur YAASAP puis à Anthropic (Claude) pour générer la réponse. Aucune image n'est envoyée. Touchez à nouveau pour accepter et envoyer." = "The masked text is sent to the YAASAP server and then to Anthropic (Claude) to generate the answer. No image is sent. Tap again to accept and send.";

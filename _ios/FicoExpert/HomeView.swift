@@ -9,6 +9,7 @@ struct HomeView: View {
 
     @State private var query = ""
     @State private var showSpec = false
+    @State private var showScan = false
 
     private struct Tile: Identifiable {
         let id: String
@@ -40,6 +41,9 @@ struct HomeView: View {
             Tile(id: "deriv", title: L("Dérivations"), subtitle: L("Validations, substitutions, CP, CO-PA"),
                  symbol: "arrow.triangle.branch", color: Color(red: 0.15, green: 0.70, blue: 0.80), count: count(L("Dérivations"))) {
                 openCatalog(L("Dérivations"), "") },
+            Tile(id: "scan", title: L("Error Scanner"), subtitle: L("Photo d'une erreur SAP : cause et correction"),
+                 symbol: "camera.viewfinder", color: Color(red: 0.95, green: 0.40, blue: 0.20), count: nil) {
+                showScan = true },
             Tile(id: "spec", title: L("Spécifications"), subtitle: L("SF, ST, SP et tests générés par l'IA"),
                  symbol: "doc.richtext.fill", color: Color(red: 0.13, green: 0.6, blue: 0.75), count: nil) {
                 showSpec = true },
@@ -165,6 +169,12 @@ struct HomeView: View {
                 }
                 .padding(.horizontal, 16)
                 .padding(.bottom, 30)
+            }
+        }
+        .sheet(isPresented: $showScan) {
+            NavigationStack {
+                ScannerView(catalog: catalog, store: store, openPremium: { showScan = false; openPremium() })
+                    .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Fermer")) { showScan = false } } }
             }
         }
         .sheet(isPresented: $showSpec) {
