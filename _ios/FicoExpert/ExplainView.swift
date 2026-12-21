@@ -29,7 +29,7 @@ final class ExplainModel: ObservableObject {
     }
 
     private func jws() async -> String? {
-        let ids: Set<String> = [StoreManager.subscriptionID, StoreManager.legacyLifetimeID]
+        let ids = StoreManager.allIDs
         for await r in Transaction.currentEntitlements {
             if case .verified(let t) = r, ids.contains(t.productID), t.revocationDate == nil { return r.jwsRepresentation }
         }

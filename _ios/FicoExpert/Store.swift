@@ -9,8 +9,13 @@ import StoreKit
 final class StoreManager: ObservableObject {
     static let subscriptionID = "com.yaasap.sapfico.premium.mensuel"
     static let legacyLifetimeID = "com.yaasap.sapfico.premium"
+    /// Offre Pro (9,99 €/mois, même groupe d'abonnements, niveau supérieur) : quotas IA élargis et générateur de spécifications.
+    static let proID = "com.yaasap.sapfico.pro.mensuel"
+    static let allIDs: Set<String> = [subscriptionID, legacyLifetimeID, proID]
 
     @Published private(set) var product: Product?
+    @Published private(set) var proProduct: Product?
+    @Published private(set) var isPro = false
     @Published private(set) var isPremium = false
     @Published private(set) var isSubscriber = false
     @Published private(set) var hasLifetime = false
@@ -31,9 +36,10 @@ final class StoreManager: ObservableObject {
 
     func loadProduct() async {
         do {
-            let products = try await Product.products(for: [Self.subscriptionID])
-            product = products.first
-            if product == nil {
+            let products = try await Product.products(for: [Self.subscriptionID, Self.proID])
+            product = products.first { $0.id == Self.subscriptionID }
+            proProduct = products.first { $0.id == Self.proID }
+            if product == nil && proProduct == nil {
                 message = L("Abonnement introuvable pour le moment.")
             }
         } catch {
@@ -42,7 +48,10 @@ final class StoreManager: ObservableObject {
     }
 
     /// Prix et période lisibles, ex. « 2,99 € / mois ».
-    var priceLine: String? {
+    var priceLine: String? { line(for: product) }
+    var proPriceLine: String? { line(for: proProduct) }
+
+    private func line(for product: Product?) -> String? {
         guard let product else { return nil }
         guard let period = product.subscription?.subscriptionPeriod else { return product.displayPrice }
         let unit: String
@@ -56,7 +65,9 @@ final class StoreManager: ObservableObject {
         return period.value == 1 ? "\(product.displayPrice) / \(unit)" : "\(product.displayPrice) / \(period.value) \(unit)"
     }
 
-    func purchase() async {
+    func purchase() async { await purchase(product) }
+
+    func purchase(_ product: Product?) async {
         guard let product else { return }
         isBusy = true
         defer { isBusy = false }
@@ -95,17 +106,20 @@ final class StoreManager: ObservableObject {
     func refreshEntitlements() async {
         var sub = false
         var lifetime = false
+        var pro = false
         for await result in Transaction.currentEntitlements {
             guard case .verified(let transaction) = result, transaction.revocationDate == nil else { continue }
-            if transaction.productID == Self.subscriptionID {
+            if transaction.productID == Self.subscriptionID || transaction.productID == Self.proID {
                 if let exp = transaction.expirationDate, exp < Date() { continue }
                 sub = true
+                if transaction.productID == Self.proID { pro = true }
             } else if transaction.productID == Self.legacyLifetimeID {
                 lifetime = true
             }
         }
         isSubscriber = sub
         hasLifetime = lifetime
+        isPro = pro
         isPremium = sub || lifetime
     }
 
@@ -130,15 +144,35 @@ struct PaywallView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var showManage = false
 
+    @ViewBuilder private var proOffer: some View {
+        VStack(spacing: 8) {
+            Text(store.proProduct?.displayName ?? "YAASAP Pro").font(.headline)
+            VStack(alignment: .leading, spacing: 4) {
+                Label(L("Tout Premium, plus :"), systemImage: "checkmark")
+                Label(L("Générateur de spécifications SF, ST, SP et cahiers de tests"), systemImage: "doc.richtext")
+                Label(L("300 questions IA et 1 500 explications par mois"), systemImage: "sparkles")
+            }
+            .font(.footnote)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            if let line = store.proPriceLine { Text(line).font(.subheadline.weight(.semibold)) }
+            Button {
+                Task { await store.purchase(store.proProduct) }
+            } label: { Text(L("Passer à Pro")).frame(maxWidth: .infinity) }
+            .buttonStyle(.bordered)
+            .disabled(store.isBusy)
+        }
+    }
+
     var body: some View {
         NavigationStack {
+            ScrollView {
             VStack(spacing: 18) {
                 Image(systemName: store.isPremium ? "checkmark.seal.fill" : "lock.open")
                     .font(.system(size: 44))
                     .foregroundColor(Color(red: 58/255, green: 95/255, blue: 143/255))
 
                 if store.isPremium {
-                    Text("Premium actif")
+                    Text(store.isPro ? "Pro actif" : "Premium actif")
                         .font(.system(.title2, design: .serif).weight(.bold))
                     Text(store.hasLifetime && !store.isSubscriber
                          ? L("Merci ! Votre achat à vie débloque toutes les fiches premium.")
@@ -148,6 +182,10 @@ struct PaywallView: View {
                     if store.isSubscriber {
                         Button(L("Gérer mon abonnement")) { showManage = true }
                             .buttonStyle(.bordered)
+                    }
+                    if !store.isPro && store.proProduct != nil {
+                        Divider().padding(.vertical, 4)
+                        proOffer
                     }
                 } else {
                     Text(store.product?.displayName ?? "YAASAP Premium")
@@ -175,6 +213,11 @@ struct PaywallView: View {
                         .foregroundColor(.secondary)
                         .multilineTextAlignment(.center)
 
+                    if store.proProduct != nil {
+                        Divider().padding(.vertical, 4)
+                        proOffer
+                    }
+
                     Button("Restaurer mes achats") {
                         Task { await store.restore() }
                     }
@@ -193,9 +236,9 @@ struct PaywallView: View {
                         .foregroundColor(.secondary)
                         .multilineTextAlignment(.center)
                 }
-                Spacer()
             }
             .padding(24)
+            }
             .manageSubscriptionsSheet(isPresented: $showManage)
             .navigationTitle("Premium")
             .navigationBarTitleDisplayMode(.inline)

@@ -8,6 +8,7 @@ struct HomeView: View {
     var openPremium: () -> Void
 
     @State private var query = ""
+    @State private var showSpec = false
 
     private struct Tile: Identifiable {
         let id: String
@@ -39,6 +40,9 @@ struct HomeView: View {
             Tile(id: "deriv", title: L("Dérivations"), subtitle: L("Validations, substitutions, CP, CO-PA"),
                  symbol: "arrow.triangle.branch", color: Color(red: 0.15, green: 0.70, blue: 0.80), count: count(L("Dérivations"))) {
                 openCatalog(L("Dérivations"), "") },
+            Tile(id: "spec", title: L("Spécifications"), subtitle: L("SF, ST, SP et tests générés par l'IA"),
+                 symbol: "doc.richtext.fill", color: Color(red: 0.13, green: 0.6, blue: 0.75), count: nil) {
+                showSpec = true },
             Tile(id: "proc", title: L("Processus"), subtitle: L("Achat, vente, immobilisations, clôture"),
                  symbol: "arrow.triangle.branch", color: Color(red: 0.55, green: 0.36, blue: 0.96), count: count(L("Processus"))) {
                 openCatalog(L("Processus"), "") },
@@ -161,6 +165,12 @@ struct HomeView: View {
                 }
                 .padding(.horizontal, 16)
                 .padding(.bottom, 30)
+            }
+        }
+        .sheet(isPresented: $showSpec) {
+            NavigationStack {
+                SpecView(store: store, openPremium: { showSpec = false; openPremium() })
+                    .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Fermer")) { showSpec = false } } }
             }
         }
     }

@@ -60,7 +60,7 @@ final class AssistantModel: ObservableObject {
 
     /// Transaction signée par Apple prouvant l'abonnement (vérifiée côté serveur).
     private func entitlementJWS() async -> String? {
-        let ids: Set<String> = [StoreManager.subscriptionID, StoreManager.legacyLifetimeID]
+        let ids = StoreManager.allIDs
         for await result in Transaction.currentEntitlements {
             if case .verified(let t) = result, ids.contains(t.productID), t.revocationDate == nil {
                 return result.jwsRepresentation
