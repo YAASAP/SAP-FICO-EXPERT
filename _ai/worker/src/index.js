@@ -15,7 +15,8 @@ import { APPLE_ROOT_G3_PEM } from "./apple_root.js";
 const BUNDLE_ID = "com.yaasap.sapfico";
 const PRODUCTS = new Set(["com.yaasap.sapfico.premium.mensuel", "com.yaasap.sapfico.premium"]);
 const MODEL = "claude-haiku-5-5";
-const MONTHLY_QUOTA = 60;
+const MONTHLY_QUOTA = 60;          // questions libres (avec recherche de notes SAP)
+const DETAIL_QUOTA = 300;          // explications « toucher un élément » d'une fiche (sans recherche web)
 const DAILY_GLOBAL_CAP = 3000;
 const MAX_QUESTION = 800;
 
@@ -66,19 +67,20 @@ function checkEntitlement(tx) {
 }
 
 // ---------------------------------------------------------------- 2. quotas
-async function takeQuota(env, userKey) {
+async function takeQuota(env, userKey, detail = false) {
+  const LIMIT = detail ? DETAIL_QUOTA : MONTHLY_QUOTA;
   const d = new Date();
   const month = d.toISOString().slice(0, 7), day = d.toISOString().slice(0, 10);
-  const uk = `u:${userKey}:${month}`, gk = `g:${day}`;
+  const uk = `${detail ? "d" : "u"}:${userKey}:${month}`, gk = `g:${day}`;
   const [u, g] = await Promise.all([env.QUOTA.get(uk), env.QUOTA.get(gk)]);
   const used = +(u || 0), global = +(g || 0);
-  if (global >= DAILY_GLOBAL_CAP) return { ok: false, reason: "busy", left: MONTHLY_QUOTA - used };
-  if (used >= MONTHLY_QUOTA) return { ok: false, reason: "quota", left: 0 };
+  if (global >= DAILY_GLOBAL_CAP) return { ok: false, reason: "busy", left: LIMIT - used };
+  if (used >= LIMIT) return { ok: false, reason: "quota", left: 0 };
   await Promise.all([
     env.QUOTA.put(uk, String(used + 1), { expirationTtl: 40 * 86400 }),
     env.QUOTA.put(gk, String(global + 1), { expirationTtl: 2 * 86400 }),
   ]);
-  return { ok: true, left: MONTHLY_QUOTA - used - 1 };
+  return { ok: true, left: LIMIT - used - 1 };
 }
 
 // ---------------------------------------------------------------- 3. recherche dans les fiches
@@ -227,12 +229,13 @@ export default {
     const bad = checkEntitlement(tx);
     if (bad) return json({ error: "not_subscribed", detail: bad }, 403);
 
-    const q = await takeQuota(env, tx.originalTransactionId || tx.transactionId);
+    const detail = body.mode === "detail";
+    const q = await takeQuota(env, tx.originalTransactionId || tx.transactionId, detail);
     if (!q.ok) return json({ error: q.reason, left: q.left }, 429);
 
     try {
       let web = { notes: [], pages: [] };
-      try { web = await searchSAP(env, question); } catch (e) { /* recherche indisponible : réponse sans notes */ }
+      if (!detail) try { web = await searchSAP(env, question); } catch (e) { /* recherche indisponible : réponse sans notes */ }
       const answer = await askClaude(env, question, retrieve(question), web);
       return json({ answer, left: q.left });
     } catch (e) {

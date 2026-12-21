@@ -134,3 +134,7 @@
 "Fiches FI/CO" = "FI/CO Sheets";
 "Processus" = "Processes";
 "Achat, vente, immobilisations, clôture" = "Purchasing, sales, assets, closing";
+"Explication" = "Explanation";
+"L'assistant IA prépare l'explication…" = "The AI assistant is preparing the explanation…";
+"L'assistant IA explique chaque élément touché : fonctionnement, paramétrage, tables, pièges." = "The AI assistant explains every item you tap: how it works, configuration, tables, pitfalls.";
+"Fiche « %@ » (%@). Explique en détail : « %@ ». Donne le fonctionnement dans SAP, le paramétrage (chemin SPRO, tables, clés), les transactions liées, les pièges et un exemple concret." = "Sheet \"%@\" (%@). Explain in detail: \"%@\". Give how it works in SAP, the configuration (SPRO path, tables, keys), related transactions, pitfalls and a concrete example.";

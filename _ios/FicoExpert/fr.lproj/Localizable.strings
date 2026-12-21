@@ -134,3 +134,7 @@
 "Fiches FI/CO" = "Fiches FI/CO";
 "Processus" = "Processus";
 "Achat, vente, immobilisations, clôture" = "Achat, vente, immobilisations, clôture";
+"Explication" = "Explication";
+"L'assistant IA prépare l'explication…" = "L'assistant IA prépare l'explication…";
+"L'assistant IA explique chaque élément touché : fonctionnement, paramétrage, tables, pièges." = "L'assistant IA explique chaque élément touché : fonctionnement, paramétrage, tables, pièges.";
+"Fiche « %@ » (%@). Explique en détail : « %@ ». Donne le fonctionnement dans SAP, le paramétrage (chemin SPRO, tables, clés), les transactions liées, les pièges et un exemple concret." = "Fiche « %@ » (%@). Explique en détail : « %@ ». Donne le fonctionnement dans SAP, le paramétrage (chemin SPRO, tables, clés), les transactions liées, les pièges et un exemple concret.";

@@ -10,7 +10,7 @@ enum AIConfig {
     static let maxLength = 800
 }
 
-struct AIAnswer: Decodable, Equatable {
+struct AIAnswer: Codable, Equatable {
     var titre: String
     var resume: String
     var transactions: [String]?
@@ -27,14 +27,14 @@ struct AIAnswer: Decodable, Equatable {
 }
 
 /// Note SAP ou KBA trouvée par la recherche web du serveur (jamais inventée par l'IA).
-struct SAPNote: Decodable, Equatable, Hashable {
+struct SAPNote: Codable, Equatable, Hashable {
     var numero: String
     var titre: String
     var lien: String
 }
 
 /// Page d'aide SAP publique (help.sap.com, community.sap.com).
-struct SAPPage: Decodable, Equatable, Hashable {
+struct SAPPage: Codable, Equatable, Hashable {
     var titre: String
     var url: String
 }
@@ -264,10 +264,20 @@ struct AssistantView: View {
             if let err = ex.error {
                 Label(err, systemImage: "exclamationmark.triangle").font(.subheadline).foregroundColor(.orange)
             } else if let a = ex.answer {
-                answerCard(a)
+                AIAnswerCardView(a: a, catalog: catalog, store: store)
             }
         }
     }
+
+}
+
+/// Carte de réponse de l'assistant IA (réutilisée par l'onglet Assistant et par « toucher pour expliquer »).
+struct AIAnswerCardView: View {
+    let a: AIAnswer
+    @ObservedObject var catalog: CatalogStore
+    @ObservedObject var store: StoreManager
+
+    var body: some View { answerCard(a) }
 
     @ViewBuilder private func answerCard(_ a: AIAnswer) -> some View {
         VStack(alignment: .leading, spacing: 12) {

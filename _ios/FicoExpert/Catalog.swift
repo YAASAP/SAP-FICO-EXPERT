@@ -249,6 +249,7 @@ struct FicheDetailView: View {
     @State private var showNote = false
     @State private var showPaywall = false
     @State private var noteText = ""
+    @State private var tapped: TapItem?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -272,7 +273,7 @@ struct FicheDetailView: View {
             Divider()
 
             if let html {
-                FicheHTMLView(html: html)
+                FicheHTMLView(html: html) { label in tapped = TapItem(label: label) }
             } else if loading {
                 VStack { Spacer(); ProgressView(); Spacer() }.frame(maxWidth: .infinity)
             } else {
@@ -336,6 +337,11 @@ struct FicheDetailView: View {
             }
         }
         .sheet(isPresented: $showPaywall) { PaywallView(store: storeManager) }
+        .sheet(item: $tapped) { item in
+            ExplainSheet(item: item, entry: entry, catalog: catalog, store: storeManager) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { showPaywall = true }
+            }
+        }
         .task { await load() }
         .onChange(of: storeManager.isPremium) { _ in Task { await load() } }
     }
@@ -362,6 +368,8 @@ struct FicheDetailView: View {
 /// Affiche le contenu d'une fiche (HTML statique) sans JavaScript ni lien sortant.
 struct FicheHTMLView: UIViewRepresentable {
     let html: String
+    /// Appelé quand l'utilisateur touche un élément souligné (lien yaasap://ask?l=…).
+    var onTap: ((String) -> Void)? = nil
 
     func makeCoordinator() -> Coordinator { Coordinator() }
 
@@ -377,6 +385,7 @@ struct FicheHTMLView: UIViewRepresentable {
     }
 
     func updateUIView(_ web: WKWebView, context: Context) {
+        context.coordinator.onTap = onTap
         guard context.coordinator.loaded != html else { return }
         context.coordinator.loaded = html
         let page = """
@@ -397,8 +406,15 @@ struct FicheHTMLView: UIViewRepresentable {
 
     final class Coordinator: NSObject, WKNavigationDelegate {
         var loaded = ""
+        var onTap: ((String) -> Void)?
         func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
                      decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+            if let url = action.request.url, url.scheme == "yaasap" {
+                let label = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                    .queryItems?.first(where: { $0.name == "l" })?.value ?? ""
+                if !label.isEmpty { DispatchQueue.main.async { self.onTap?(label) } }
+                decisionHandler(.cancel); return
+            }
             decisionHandler(action.navigationType == .linkActivated ? .cancel : .allow)
         }
     }

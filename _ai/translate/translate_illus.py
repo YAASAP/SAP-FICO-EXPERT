@@ -13,6 +13,9 @@ from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parent))
+from tapify import retarget  # noqa: E402
+
 MODEL = os.environ.get("TRANSLATE_MODEL", "claude-sonnet-5-5")
 LETTER = re.compile(r"[A-Za-zÀ-ÿ]")
 
@@ -167,6 +170,7 @@ def main(src, dst):
             print(f"KO structure {p.name}")
             bad += 1
             continue
+        en = retarget(en)   # liens « toucher pour expliquer » : libellé anglais
         name = ("illusen_" + p.name[len("illus_"):]) if p.name.startswith("illus_") else p.stem + "_en.html"
         (dst / name).write_text(en, encoding="utf-8")
     print(f"{len(pages) - bad}/{len(pages)} pages traduites")
