@@ -1,0 +1,35 @@
+name: App Store - soumettre la version
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check (lecture seule) ou submit"
+        default: check
+
+jobs:
+  asc:
+    runs-on: ubuntu-latest
+    env:
+      RAW_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      RAW_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clé App Store Connect
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          KEY_ID=$(printf '%s' "$RAW_KEY_ID" | tr -d '[:space:]'); echo "KEY_ID=$KEY_ID" >> "$GITHUB_ENV"
+          echo "ISSUER_ID=$(printf '%s' "$RAW_ISSUER_ID" | tr -d '[:space:]')" >> "$GITHUB_ENV"
+          mkdir -p "$HOME/private_keys"; OUT="$HOME/private_keys/AuthKey_${KEY_ID}.p8"
+          printf '%s\n' "$ASC_KEY_P8" | tr -d '\r' | sed -n '/-----BEGIN/,/-----END/p' > "$OUT"; chmod 600 "$OUT"
+          [ -s "$OUT" ] || { echo "::error::Clé absente"; exit 1; }
+      - name: App Store Connect
+        env:
+          MODE: ${{ inputs.mode }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/v" && "$RUNNER_TEMP/v/bin/pip" -q install pyjwt cryptography
+          "$RUNNER_TEMP/v/bin/python" .github/scripts/asc_submit.py
+      - name: Supprimer la clé
+        if: always()
+        run: rm -rf "$HOME/private_keys"
