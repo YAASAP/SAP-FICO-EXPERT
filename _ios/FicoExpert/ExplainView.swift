@@ -70,7 +70,7 @@ final class ExplainModel: ObservableObject {
                 }
             }
         } catch {
-            error = L("Pas de connexion. L'assistant a besoin d'Internet ; les fiches restent lisibles hors ligne.")
+            self.error = L("Pas de connexion. L'assistant a besoin d'Internet ; les fiches restent lisibles hors ligne.")
         }
     }
 }
