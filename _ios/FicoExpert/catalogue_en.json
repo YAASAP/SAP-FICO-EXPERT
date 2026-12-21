@@ -1294,5 +1294,41 @@
   "summary": "A secondary cost element only receives internal CO flows: FI entry is rejected.",
   "where": "FS00, KA03, KA06, KB11N, KSU5",
   "teaser": "Illustrated sheet: 2 annotated screens, 4 numbered click points, pitfalls and checks."
+ },
+ {
+  "id": "proc-achat-paiement",
+  "module": "Processes",
+  "code": "P2P",
+  "title": "From purchase to payment",
+  "summary": "Purchase requisition, order, goods receipt, invoice and payment: what changes in stock and in accounting at each step.",
+  "where": "ME51N, ME21N, MIGO, MIRO, F110",
+  "teaser": "Process map: 5 steps, with the transaction, stock and accounting entry at each step."
+ },
+ {
+  "id": "proc-commande-encaissement",
+  "module": "Processes",
+  "code": "O2C",
+  "title": "From sales order to cash",
+  "summary": "Sales order, delivery, goods issue, invoice and incoming payment, with the posting at each step.",
+  "where": "VA01, VL01N, VL02N, VF01, F-28",
+  "teaser": "Process map: 5 steps, with the transaction, stock and accounting entry at each step."
+ },
+ {
+  "id": "proc-immobilisations",
+  "module": "Processes",
+  "code": "A2R",
+  "title": "Life cycle of a fixed asset",
+  "summary": "Creation, acquisition, depreciation, retirement and year-end close: the full path of an asset and its postings.",
+  "where": "AS01, F-90, AFAB, ABAVN, AJAB",
+  "teaser": "Process map: 5 steps, with the transaction, stock and accounting entry at each step."
+ },
+ {
+  "id": "proc-cloture-mensuelle",
+  "module": "Processes",
+  "code": "R2R",
+  "title": "Month-end close",
+  "summary": "Periods, depreciation, foreign currency valuation, accruals and CO close, in order.",
+  "where": "OB52, MMPV, AFAB, FAGL_FCV, KSU5",
+  "teaser": "Process map: 5 steps, with the transaction, stock and accounting entry at each step."
  }
 ]

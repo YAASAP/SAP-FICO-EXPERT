@@ -1294,5 +1294,41 @@
   "summary": "Une nature secondaire ne reçoit que des flux CO internes : la saisie FI est refusée.",
   "where": "FS00, KA03, KA06, KB11N, KSU5",
   "teaser": "Fiche illustrée : 2 écrans annotés, 4 zones à cliquer numérotées, pièges et contrôles."
+ },
+ {
+  "id": "proc-achat-paiement",
+  "module": "Processus",
+  "code": "P2P",
+  "title": "De l'achat au paiement",
+  "summary": "Demande d'achat, commande, entrée de marchandises, facture et paiement : ce qui change dans le stock et en comptabilité à chaque étape.",
+  "where": "ME51N, ME21N, MIGO, MIRO, F110",
+  "teaser": "Schéma de processus : 5 étapes, transaction, stock et écriture comptable à chaque étape."
+ },
+ {
+  "id": "proc-commande-encaissement",
+  "module": "Processus",
+  "code": "O2C",
+  "title": "De la commande à l'encaissement",
+  "summary": "Commande client, livraison, sortie de marchandises, facture et encaissement, avec les écritures de chaque étape.",
+  "where": "VA01, VL01N, VL02N, VF01, F-28",
+  "teaser": "Schéma de processus : 5 étapes, transaction, stock et écriture comptable à chaque étape."
+ },
+ {
+  "id": "proc-immobilisations",
+  "module": "Processus",
+  "code": "A2R",
+  "title": "Cycle de vie d'une immobilisation",
+  "summary": "Création, acquisition, amortissement, cession et clôture : le parcours complet d'une immobilisation et ses écritures.",
+  "where": "AS01, F-90, AFAB, ABAVN, AJAB",
+  "teaser": "Schéma de processus : 5 étapes, transaction, stock et écriture comptable à chaque étape."
+ },
+ {
+  "id": "proc-cloture-mensuelle",
+  "module": "Processus",
+  "code": "R2R",
+  "title": "La clôture mensuelle",
+  "summary": "Périodes, amortissements, réévaluation des devises, régularisations et clôture CO, dans l'ordre.",
+  "where": "OB52, MMPV, AFAB, FAGL_FCV, KSU5",
+  "teaser": "Schéma de processus : 5 étapes, transaction, stock et écriture comptable à chaque étape."
  }
 ]

@@ -41,7 +41,7 @@ jobs:
           os.makedirs(os.environ["RUNNER_TEMP"] + "/illus", exist_ok=True)
           tarfile.open(fileobj=io.BytesIO(data), mode="r:gz").extractall(os.environ["RUNNER_TEMP"] + "/illus")
           PY
-          python3 build_knowledge.py "$RUNNER_TEMP/illus" ../../_ios/FicoExpert/catalogue.json ../../_ios/FicoExpert/fiche_swdd-scenario.html
+          python3 build_knowledge.py "$RUNNER_TEMP/illus" ../../_ios/FicoExpert/catalogue.json ../../_ios/FicoExpert/fiche_swdd-scenario.html ../../_ios/FicoExpert/fiche_proc-achat-paiement.html
 
       - name: Certificat racine Apple (Apple Root CA - G3, empreinte vérifiée)
         run: |
