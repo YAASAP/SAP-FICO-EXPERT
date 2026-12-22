@@ -6,6 +6,15 @@ on:
       mode:
         description: "check (lecture seule), submit ou sub (abonnement Pro)"
         default: check
+      subs:
+        description: "Abonnements (ids séparés par des virgules)"
+        default: "6850420636"
+      shot:
+        description: "Capture de vérification"
+        default: "_ios/review/pro_paywall.png"
+      submit:
+        description: "1 pour soumettre l'abonnement"
+        default: "1"
 
 jobs:
   asc:
@@ -27,6 +36,9 @@ jobs:
       - name: App Store Connect
         env:
           MODE: ${{ inputs.mode }}
+          SUBS: ${{ inputs.subs }}
+          SHOT: ${{ inputs.shot }}
+          SUBMIT: ${{ inputs.submit }}
         run: |
           python3 -m venv "$RUNNER_TEMP/v" && "$RUNNER_TEMP/v/bin/pip" -q install pyjwt cryptography
           if [ "$MODE" = "plans" ] || [ "$MODE" = "plans-check" ]; then "$RUNNER_TEMP/v/bin/python" .github/scripts/asc_plans.py; elif [ "$MODE" = "sub" ]; then "$RUNNER_TEMP/v/bin/python" .github/scripts/asc_sub.py; else "$RUNNER_TEMP/v/bin/python" .github/scripts/asc_submit.py; fi

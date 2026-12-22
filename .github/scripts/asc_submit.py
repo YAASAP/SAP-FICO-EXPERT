@@ -3,10 +3,20 @@ Mode "check" : lecture seule. Mode "submit" : retire, renomme, attache le build,
 import json, os, sys, time, urllib.request, urllib.error, jwt
 
 APP = "6831953712"
-OLD, NEW = "1.0.5", "1.0.6"
+OLD, NEW = os.environ.get("OLD", "1.0.6"), os.environ.get("NEW", "1.0.7")
 PRO_SUB = "6850420636"
 MODE = os.environ.get("MODE", "check")
-WHATS_NEW = {
+WHATS_NEW_107 = {
+    "fr-FR": "• Formules annuelles : Premium et Pro à l'année, jusqu'à 30 % moins cher que le mensuel.\n"
+             "• Essai gratuit de 7 jours sur Premium.\n"
+             "• Offre Pro : 300 questions IA, 1 500 explications par mois et générateur de spécifications.\n"
+             "• Améliorations de l'assistant IA et de l'Error Scanner.",
+    "en-US": "• Yearly plans: Premium and Pro billed yearly, up to 30% cheaper than monthly.\n"
+             "• 7-day free trial on Premium.\n"
+             "• Pro plan: 300 AI questions, 1,500 explanations per month and the specification generator.\n"
+             "• AI assistant and Error Scanner improvements.",
+}
+WHATS_NEW_106 = {
     "fr-FR": "• Error Scanner : photographiez une erreur SAP. L'app lit le message sur l'iPhone, masque les données sensibles et donne la cause, la correction et les fiches liées.\n"
              "• Fiches interactives : touchez un élément souligné, l'assistant IA l'explique en détail.\n"
              "• Générateur de spécifications (SF, ST, SP, cahier de tests), exportable en PDF.\n"
@@ -17,6 +27,7 @@ WHATS_NEW = {
              "• New Processes theme: purchasing, sales, fixed assets, closing.",
 }
 
+WHATS_NEW = WHATS_NEW_107 if NEW == "1.0.7" else WHATS_NEW_106
 kid, iss = os.environ["KEY_ID"], os.environ["ISSUER_ID"]
 KEY = open(os.path.expanduser(f"~/private_keys/AuthKey_{kid}.p8")).read()
 
@@ -64,7 +75,11 @@ def editable():
                 "PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED"):
             return v
     return None
-v = None
+v = editable()
+if not v and not any(x["attributes"]["versionString"] == NEW for x in versions()):
+    api("POST", "/v1/appStoreVersions", {"data": {"type": "appStoreVersions", "attributes": {"platform": "IOS", "versionString": NEW},
+        "relationships": {"app": {"data": {"type": "apps", "id": APP}}}}})
+    print("Version", NEW, "créée")
 for _ in range(60):
     v = editable()
     if v: break
