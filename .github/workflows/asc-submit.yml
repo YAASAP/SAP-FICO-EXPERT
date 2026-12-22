@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "check (lecture seule) ou submit"
+        description: "check (lecture seule), submit ou sub (abonnement Pro)"
         default: check
 
 jobs:
@@ -29,7 +29,7 @@ jobs:
           MODE: ${{ inputs.mode }}
         run: |
           python3 -m venv "$RUNNER_TEMP/v" && "$RUNNER_TEMP/v/bin/pip" -q install pyjwt cryptography
-          "$RUNNER_TEMP/v/bin/python" .github/scripts/asc_submit.py
+          if [ "$MODE" = "sub" ]; then "$RUNNER_TEMP/v/bin/python" .github/scripts/asc_sub.py; else "$RUNNER_TEMP/v/bin/python" .github/scripts/asc_submit.py; fi
       - name: Supprimer la clé
         if: always()
         run: rm -rf "$HOME/private_keys"
