@@ -32,7 +32,24 @@ def state(SUB):
     print("Abonnement Pro :", s.get("state"), "| note :", bool(s.get("reviewNote")))
     return s
 
+def count(path):
+    n, url = 0, path
+    while url:
+        d = api("GET", url, ok_fail=True)
+        if not d: return -1
+        n += len(d["data"]) if isinstance(d["data"], list) else 1
+        url = d.get("links", {}).get("next")
+    return n
+
 def run(SUB):
+    a = api("GET", f"/v1/subscriptions/{SUB}")["data"]["attributes"]
+    print("Diag", SUB, json.dumps(a, ensure_ascii=False))
+    print("Diag prix :", count(f"/v1/subscriptions/{SUB}/prices?limit=200"),
+          "| dispo :", count(f"/v1/subscriptions/{SUB}/subscriptionAvailability"),
+          "| essais :", count(f"/v1/subscriptions/{SUB}/introductoryOffers?limit=200"),
+          "| capture :", count(f"/v1/subscriptions/{SUB}/appStoreReviewScreenshot"))
+    if os.environ.get("DIAG") == "1":
+        return
     state(SUB)
     for l in api("GET", f"/v1/subscriptions/{SUB}/subscriptionLocalizations")["data"]:
         print("Localisation :", l["attributes"].get("locale"), l["attributes"].get("name"), l["attributes"].get("state"))

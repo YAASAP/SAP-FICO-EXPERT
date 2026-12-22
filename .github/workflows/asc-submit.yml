@@ -39,6 +39,7 @@ jobs:
           SUBS: ${{ inputs.subs }}
           SHOT: ${{ inputs.shot }}
           SUBMIT: ${{ inputs.submit }}
+          DIAG: ${{ inputs.submit == 'diag' && '1' || '0' }}
         run: |
           python3 -m venv "$RUNNER_TEMP/v" && "$RUNNER_TEMP/v/bin/pip" -q install pyjwt cryptography
           if [ "$MODE" = "plans" ] || [ "$MODE" = "plans-check" ]; then "$RUNNER_TEMP/v/bin/python" .github/scripts/asc_plans.py; elif [ "$MODE" = "sub" ]; then "$RUNNER_TEMP/v/bin/python" .github/scripts/asc_sub.py; else "$RUNNER_TEMP/v/bin/python" .github/scripts/asc_submit.py; fi
