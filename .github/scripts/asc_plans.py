@@ -75,8 +75,9 @@ for p in NEW:
             "relationships": {"subscription": {"data": {"type": "subscriptions", "id": sid}},
                               "availableTerritories": {"data": [{"type": "territories", "id": t} for t in territories]}}}})
         print("Disponibilité :", len(territories), "pays")
-    existing = api("GET", f"/v1/subscriptions/{sid}/prices?limit=1")["data"]
-    if not existing:
+    have_t = {(x.get("relationships", {}).get("territory", {}).get("data") or {}).get("id")
+              for x in all_pages(f"/v1/subscriptions/{sid}/prices?include=territory&limit=200")}
+    if len(have_t) < 175:
         pts = all_pages(f"/v1/subscriptions/{sid}/pricePoints?filter[territory]=FRA&limit=200")
         pt = next((x for x in pts if x["attributes"]["customerPrice"] == p["price"]), None)
         if not pt: sys.exit(f"Prix {p['price']} introuvable en France")
@@ -84,7 +85,8 @@ for p in NEW:
         pairs = [("FRA", pt["id"])]
         for e in eq:
             terr = (e.get("relationships", {}).get("territory", {}).get("data") or {}).get("id")
-            if terr in territories and terr != "FRA": pairs.append((terr, e["id"]))
+            if terr and terr != "FRA": pairs.append((terr, e["id"]))
+        pairs = [x for x in pairs if x[0] not in have_t]
         for terr, ppid in pairs:
             api("POST", "/v1/subscriptionPrices", {"data": {"type": "subscriptionPrices", "attributes": {"preserveCurrentPrice": False},
                 "relationships": {"subscription": {"data": {"type": "subscriptions", "id": sid}},
