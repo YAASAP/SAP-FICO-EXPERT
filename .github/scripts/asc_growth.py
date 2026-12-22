@@ -79,9 +79,9 @@ if not any(c["attributes"].get("customCode") == CUSTOM_CODE for c in customs):
 ones = api("GET", f"/v1/subscriptionOfferCodes/{oid}/oneTimeUseCodes?limit=50")["data"]
 if not ones:
     api("POST", "/v1/subscriptionOfferCodeOneTimeUseCodes", {"data": {"type": "subscriptionOfferCodeOneTimeUseCodes", "attributes": {
-        "numberOfCodes": 200, "expirationDate": "2027-06-30"},
+        "numberOfCodes": 500, "expirationDate": "2027-06-30"},
         "relationships": {"offerCode": {"data": {"type": "subscriptionOfferCodes", "id": oid}}}}})
-    print("200 codes à usage unique demandés")
+    print("500 codes à usage unique demandés")
     time.sleep(60)
     ones = api("GET", f"/v1/subscriptionOfferCodes/{oid}/oneTimeUseCodes?limit=50")["data"]
 for o in ones:
