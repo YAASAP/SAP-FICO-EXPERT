@@ -83,6 +83,7 @@ final class ScanModel: ObservableObject {
     @Published var answer: AIAnswer?
     @Published var error: String?
     @Published var left: Int?
+    @Published var quotaHit = false
 
     func load(_ img: UIImage) async {
         image = img; answer = nil; error = nil
@@ -124,7 +125,7 @@ final class ScanModel: ObservableObject {
             } else {
                 switch r?.error {
                 case "not_subscribed": error = L("Abonnement Premium requis pour utiliser l'assistant.")
-                case "quota": error = L("Quota mensuel atteint. Il se renouvelle le 1er du mois.")
+                case "quota": error = L("Quota mensuel atteint. Il se renouvelle le 1er du mois."); quotaHit = true
                 case "busy": error = L("L'assistant est très sollicité. Réessayez dans quelques heures.")
                 case "too_long": error = L("Texte trop long : gardez seulement le message d'erreur.")
                 default: error = L("L'assistant ne répond pas pour le moment. Réessayez plus tard.")
@@ -145,6 +146,7 @@ struct ScannerView: View {
     @AppStorage(AIConfig.consentKey) private var consent = false
     @State private var pick: PhotosPickerItem?
     @State private var showCamera = false
+    @Environment(\.requestReview) private var requestReview
 
     private var found: [CatalogEntry] { ErrorScan.matches(model.text, in: catalog.entries) }
 
@@ -234,6 +236,7 @@ struct ScannerView: View {
                 if let e = model.error {
                     Text(e).font(.subheadline).foregroundColor(.orange)
                 }
+                if model.quotaHit { QuotaUpsellView(store: store) }
                 if let a = model.answer {
                     AIAnswerCardView(a: a, catalog: catalog, store: store)
                 }
@@ -242,6 +245,11 @@ struct ScannerView: View {
         }
         .navigationTitle(L("Error Scanner"))
         .navigationBarTitleDisplayMode(.inline)
+        .onChange(of: model.answer) { a in
+            if a != nil, ReviewGate.note("scan", threshold: 1) {
+                Task { try? await Task.sleep(nanoseconds: 2_000_000_000); requestReview() }
+            }
+        }
         .onChange(of: pick) { item in
             guard let item else { return }
             Task {

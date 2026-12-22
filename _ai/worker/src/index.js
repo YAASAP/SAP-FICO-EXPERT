@@ -13,8 +13,8 @@ import KNOWLEDGE from "./knowledge.json";
 import { APPLE_ROOT_G3_PEM } from "./apple_root.js";
 
 const BUNDLE_ID = "com.yaasap.sapfico";
-const PRO_PRODUCT = "com.yaasap.sapfico.pro.mensuel";
-const PRODUCTS = new Set(["com.yaasap.sapfico.premium.mensuel", "com.yaasap.sapfico.premium", PRO_PRODUCT]);
+const PRO_PRODUCTS = new Set(["com.yaasap.sapfico.pro.mensuel", "com.yaasap.sapfico.pro.annuel"]);
+const PRODUCTS = new Set(["com.yaasap.sapfico.premium.mensuel", "com.yaasap.sapfico.premium.annuel", "com.yaasap.sapfico.premium", ...PRO_PRODUCTS]);
 const MODEL = "claude-haiku-5-5";
 // Quotas mensuels par abonné : Premium (2,99 €) et Pro (9,99 €).
 const QUOTAS = {
@@ -316,7 +316,7 @@ export default {
 
     const mode = ["detail", "spec", "scan"].includes(body.mode) ? body.mode : "ask";
     const detail = mode === "detail";
-    const tier = tx.productId === PRO_PRODUCT ? "pro" : "premium";
+    const tier = PRO_PRODUCTS.has(tx.productId) ? "pro" : "premium";
     // Le scan d'erreur consomme le quota de questions.
     const q = await takeQuota(env, tx.originalTransactionId || tx.transactionId, mode === "scan" ? "ask" : mode, tier);
     const meter = { in: 0, out: 0, web: 0 };

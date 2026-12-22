@@ -57,6 +57,7 @@ final class AssistantModel: ObservableObject {
     @Published var exchanges: [AIExchange] = []
     @Published var isLoading = false
     @Published var left: Int?
+    @Published var quotaHit = false
 
     /// Transaction signée par Apple prouvant l'abonnement (vérifiée côté serveur).
     private func entitlementJWS() async -> String? {
@@ -95,7 +96,7 @@ final class AssistantModel: ObservableObject {
             } else {
                 switch decoded?.error {
                 case "not_subscribed": ex.error = L("Abonnement Premium requis pour utiliser l'assistant.")
-                case "quota": ex.error = L("Quota mensuel atteint. Il se renouvelle le 1er du mois.")
+                case "quota": ex.error = L("Quota mensuel atteint. Il se renouvelle le 1er du mois."); quotaHit = true
                 case "busy": ex.error = L("L'assistant est très sollicité. Réessayez dans quelques heures.")
                 case "too_long": ex.error = L("Question trop longue (800 caractères au plus).")
                 default: ex.error = L("L'assistant ne répond pas pour le moment. Réessayez plus tard.")
@@ -118,6 +119,7 @@ struct AssistantView: View {
     var openPremium: () -> Void
 
     @StateObject private var model = AssistantModel()
+    @Environment(\.requestReview) private var requestReview
     @AppStorage(AIConfig.consentKey) private var consent = false
     @State private var question = ""
     @State private var showConsent = false
@@ -144,11 +146,13 @@ struct AssistantView: View {
                         if model.isLoading {
                             HStack(spacing: 8) { ProgressView(); Text(L("Claude prépare la réponse…")).foregroundColor(.secondary) }
                         }
+                        if model.quotaHit { QuotaUpsellView(store: store) }
                     }
                     .padding(16)
                 }
                 .onChange(of: model.exchanges) { list in
                     if let last = list.last { withAnimation { proxy.scrollTo(last.id, anchor: .top) } }
+                    if let last = list.last, last.answer != nil, ReviewGate.note("ask", threshold: 3) { requestReview() }
                 }
             }
             .safeAreaInset(edge: .bottom) { inputBar }

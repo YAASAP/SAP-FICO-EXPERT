@@ -14,6 +14,7 @@ final class ExplainModel: ObservableObject {
     @Published var answer: AIAnswer?
     @Published var error: String?
     @Published var loading = false
+    @Published var quotaHit = false
 
     private static let cacheKey = "fico.explain.cache.v1"
 
@@ -64,7 +65,7 @@ final class ExplainModel: ObservableObject {
             } else {
                 switch r?.error {
                 case "not_subscribed": error = L("Abonnement Premium requis pour utiliser l'assistant.")
-                case "quota": error = L("Quota mensuel atteint. Il se renouvelle le 1er du mois.")
+                case "quota": error = L("Quota mensuel atteint. Il se renouvelle le 1er du mois."); quotaHit = true
                 case "busy": error = L("L'assistant est très sollicité. Réessayez dans quelques heures.")
                 default: error = L("L'assistant ne répond pas pour le moment. Réessayez plus tard.")
                 }
@@ -122,6 +123,7 @@ struct ExplainSheet: View {
             HStack(spacing: 10) { ProgressView(); Text(L("L'assistant IA prépare l'explication…")).foregroundColor(.secondary) }
         } else if let err = model.error {
             Label(err, systemImage: "exclamationmark.triangle").foregroundColor(.orange)
+            if model.quotaHit { QuotaUpsellView(store: store) }
         } else if let a = model.answer {
             AIAnswerCardView(a: a, catalog: catalog, store: store)
         }

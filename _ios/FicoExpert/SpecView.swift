@@ -29,6 +29,7 @@ final class SpecModel: ObservableObject {
     @Published var error: String?
     @Published var loading = false
     @Published var left: Int?
+    @Published var quotaHit = false
 
     private func jws() async -> String? {
         for await r in Transaction.currentEntitlements {
@@ -54,7 +55,7 @@ final class SpecModel: ObservableObject {
             if (resp as? HTTPURLResponse)?.statusCode == 200, let d = r?.spec { doc = d; return }
             switch r?.error {
             case "not_subscribed": error = L("Abonnement Premium requis pour utiliser l'assistant.")
-            case "quota": error = L("Quota mensuel de livrables atteint. Passez à Pro pour en générer davantage.")
+            case "quota": error = L("Quota mensuel de livrables atteint. Passez à Pro pour en générer davantage."); quotaHit = true
             case "busy": error = L("L'assistant est très sollicité. Réessayez dans quelques heures.")
             case "too_long": error = L("Description trop longue (3 000 caractères au plus).")
             default: error = L("L'assistant ne répond pas pour le moment. Réessayez plus tard.")
@@ -113,6 +114,7 @@ struct SpecView: View {
                         .font(.caption).foregroundColor(.secondary)
                 }
                 if let e = model.error { Label(e, systemImage: "exclamationmark.triangle").foregroundColor(.orange) }
+                if model.quotaHit { QuotaUpsellView(store: store) }
             }
             if let d = model.doc {
                 Section {

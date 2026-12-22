@@ -11,10 +11,46 @@ final class StoreManager: ObservableObject {
     static let legacyLifetimeID = "com.yaasap.sapfico.premium"
     /// Offre Pro (9,99 €/mois, même groupe d'abonnements, niveau supérieur) : quotas IA élargis et générateur de spécifications.
     static let proID = "com.yaasap.sapfico.pro.mensuel"
-    static let allIDs: Set<String> = [subscriptionID, legacyLifetimeID, proID]
+    /// Formules annuelles (même contenu, 12 mois).
+    static let premiumAnnualID = "com.yaasap.sapfico.premium.annuel"
+    static let proAnnualID = "com.yaasap.sapfico.pro.annuel"
+    static let proIDs: Set<String> = [proID, proAnnualID]
+    static let subscriptionIDs: Set<String> = [subscriptionID, premiumAnnualID, proID, proAnnualID]
+    static let allIDs: Set<String> = subscriptionIDs.union([legacyLifetimeID])
 
-    @Published private(set) var product: Product?
-    @Published private(set) var proProduct: Product?
+    @Published private(set) var monthly: Product?
+    @Published private(set) var annual: Product?
+    @Published private(set) var proMonthly: Product?
+    @Published private(set) var proAnnual: Product?
+    /// Formule choisie dans l'écran Premium (annuelle par défaut quand elle existe).
+    @Published var yearly = true
+    /// L'utilisateur peut encore profiter de l'essai gratuit (une fois par groupe d'abonnements).
+    @Published private(set) var trialEligible = false
+
+    var product: Product? { yearly ? (annual ?? monthly) : (monthly ?? annual) }
+    var proProduct: Product? { yearly ? (proAnnual ?? proMonthly) : (proMonthly ?? proAnnual) }
+    var hasAnnual: Bool { annual != nil || proAnnual != nil }
+
+    /// Essai gratuit proposé pour ce produit, ex. « 7 jours gratuits ».
+    func trialText(_ p: Product?) -> String? {
+        guard trialEligible, let offer = p?.subscription?.introductoryOffer, offer.paymentMode == .freeTrial else { return nil }
+        let n = offer.period.value
+        switch offer.period.unit {
+        case .day: return String(format: L("%d jours gratuits"), n)
+        case .week: return String(format: L("%d jours gratuits"), n * 7)
+        case .month: return String(format: L("%d mois gratuit(s)"), n)
+        default: return nil
+        }
+    }
+
+    /// Économie de l'annuel par rapport à 12 mois, en pourcentage.
+    var annualSaving: Int? {
+        guard let m = monthly, let a = annual else { return nil }
+        let full = m.price * 12
+        guard full > 0 else { return nil }
+        let pct = NSDecimalNumber(decimal: (full - a.price) / full * 100).doubleValue
+        return pct >= 5 ? Int(pct.rounded()) : nil
+    }
     @Published private(set) var isPro = false
     @Published private(set) var isPremium = false
     @Published private(set) var isSubscriber = false
@@ -36,10 +72,16 @@ final class StoreManager: ObservableObject {
 
     func loadProduct() async {
         do {
-            let products = try await Product.products(for: [Self.subscriptionID, Self.proID])
-            product = products.first { $0.id == Self.subscriptionID }
-            proProduct = products.first { $0.id == Self.proID }
-            if product == nil && proProduct == nil {
+            let products = try await Product.products(for: Array(Self.subscriptionIDs))
+            monthly = products.first { $0.id == Self.subscriptionID }
+            annual = products.first { $0.id == Self.premiumAnnualID }
+            proMonthly = products.first { $0.id == Self.proID }
+            proAnnual = products.first { $0.id == Self.proAnnualID }
+            if annual == nil { yearly = false }
+            if let sub = (monthly ?? annual)?.subscription {
+                trialEligible = await sub.isEligibleForIntroOffer
+            }
+            if monthly == nil && proMonthly == nil {
                 message = L("Abonnement introuvable pour le moment.")
             }
         } catch {
@@ -109,10 +151,10 @@ final class StoreManager: ObservableObject {
         var pro = false
         for await result in Transaction.currentEntitlements {
             guard case .verified(let transaction) = result, transaction.revocationDate == nil else { continue }
-            if transaction.productID == Self.subscriptionID || transaction.productID == Self.proID {
+            if Self.subscriptionIDs.contains(transaction.productID) {
                 if let exp = transaction.expirationDate, exp < Date() { continue }
                 sub = true
-                if transaction.productID == Self.proID { pro = true }
+                if Self.proIDs.contains(transaction.productID) { pro = true }
             } else if transaction.productID == Self.legacyLifetimeID {
                 lifetime = true
             }
@@ -143,6 +185,16 @@ struct PaywallView: View {
     var showsClose = true
     @Environment(\.dismiss) private var dismiss
     @State private var showManage = false
+
+    @ViewBuilder private var periodPicker: some View {
+        if store.hasAnnual {
+            Picker("", selection: $store.yearly) {
+                Text(L("Mensuel")).tag(false)
+                Text(store.annualSaving.map { String(format: L("Annuel (−%d %%)"), $0) } ?? L("Annuel")).tag(true)
+            }
+            .pickerStyle(.segmented)
+        }
+    }
 
     @ViewBuilder private var proOffer: some View {
         VStack(spacing: 8) {
@@ -185,6 +237,7 @@ struct PaywallView: View {
                     }
                     if !store.isPro && store.proProduct != nil {
                         Divider().padding(.vertical, 4)
+                        periodPicker
                         proOffer
                     }
                 } else {
@@ -194,21 +247,28 @@ struct PaywallView: View {
                         .multilineTextAlignment(.center)
                         .foregroundColor(.secondary)
 
+                    periodPicker
+
                     if let line = store.priceLine {
-                        Text(line).font(.title3.weight(.semibold))
+                        if let trial = store.trialText(store.product) {
+                            Text(trial).font(.title3.weight(.semibold))
+                            Text(String(format: L("puis %@, sans engagement"), line)).font(.subheadline).foregroundColor(.secondary)
+                        } else {
+                            Text(line).font(.title3.weight(.semibold))
+                        }
                     }
 
                     Button {
                         Task { await store.purchase() }
                     } label: {
-                        Text(L("S'abonner"))
+                        Text(store.trialText(store.product) != nil ? L("Essayer gratuitement") : L("S'abonner"))
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.borderedProminent)
                     .tint(Color(red: 58/255, green: 95/255, blue: 143/255))
                     .disabled(store.product == nil || store.isBusy)
 
-                    Text(L("Abonnement mensuel renouvelé automatiquement. Le paiement est débité sur votre compte Apple à la confirmation. L'abonnement se renouvelle sauf résiliation au moins 24 h avant la fin de la période en cours. Gérez ou résiliez-le dans Réglages > [votre nom] > Abonnements."))
+                    Text(L("Abonnement renouvelé automatiquement. En cas d'essai gratuit, le paiement est débité sur votre compte Apple à la fin de l'essai, sauf résiliation au moins 24 h avant ; sinon à la confirmation. L'abonnement se renouvelle sauf résiliation au moins 24 h avant la fin de la période en cours. Gérez ou résiliez-le dans Réglages > [votre nom] > Abonnements."))
                         .font(.caption2)
                         .foregroundColor(.secondary)
                         .multilineTextAlignment(.center)

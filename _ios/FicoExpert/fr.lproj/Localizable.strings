@@ -195,3 +195,16 @@
 "Diagnostic en cours…" = "Diagnostic en cours…";
 "Diagnostiquer avec l'IA" = "Diagnostiquer avec l'IA";
 "Le texte masqué est envoyé au serveur YAASAP puis à Anthropic (Claude) pour générer la réponse. Aucune image n'est envoyée. Touchez à nouveau pour accepter et envoyer." = "Le texte masqué est envoyé au serveur YAASAP puis à Anthropic (Claude) pour générer la réponse. Aucune image n'est envoyée. Touchez à nouveau pour accepter et envoyer.";
+
+/* Lot 1 */
+"Quota du mois atteint" = "Quota du mois atteint";
+"Avec YAASAP Pro : 300 questions et 1 500 explications par mois, plus le générateur de spécifications." = "Avec YAASAP Pro : 300 questions et 1 500 explications par mois, plus le générateur de spécifications.";
+"Voir l'offre Pro" = "Voir l'offre Pro";
+"%d jours gratuits" = "%d jours gratuits";
+"%d mois gratuit(s)" = "%d mois gratuit(s)";
+"Mensuel" = "Mensuel";
+"Annuel (−%d %%)" = "Annuel (−%d %%)";
+"Annuel" = "Annuel";
+"puis %@, sans engagement" = "puis %@, sans engagement";
+"Essayer gratuitement" = "Essayer gratuitement";
+"Abonnement renouvelé automatiquement. En cas d'essai gratuit, le paiement est débité sur votre compte Apple à la fin de l'essai, sauf résiliation au moins 24 h avant ; sinon à la confirmation. L'abonnement se renouvelle sauf résiliation au moins 24 h avant la fin de la période en cours. Gérez ou résiliez-le dans Réglages > [votre nom] > Abonnements." = "Abonnement renouvelé automatiquement. En cas d'essai gratuit, le paiement est débité sur votre compte Apple à la fin de l'essai, sauf résiliation au moins 24 h avant ; sinon à la confirmation. L'abonnement se renouvelle sauf résiliation au moins 24 h avant la fin de la période en cours. Gérez ou résiliez-le dans Réglages > [votre nom] > Abonnements.";

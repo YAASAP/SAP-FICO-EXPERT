@@ -1,6 +1,7 @@
 import SwiftUI
 import WebKit
 import CoreSpotlight
+import StoreKit
 
 /// Une entrée du catalogue embarqué dans l'app (catalogue.json) : consultable hors ligne.
 struct CatalogEntry: Identifiable, Codable, Hashable {
@@ -250,6 +251,7 @@ struct FicheDetailView: View {
     @State private var showPaywall = false
     @State private var noteText = ""
     @State private var tapped: TapItem?
+    @Environment(\.requestReview) private var requestReview
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -342,7 +344,10 @@ struct FicheDetailView: View {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { showPaywall = true }
             }
         }
-        .task { await load() }
+        .task {
+            if ReviewGate.note("fiche", threshold: 5) { requestReview() }
+            await load()
+        }
         .onChange(of: storeManager.isPremium) { _ in Task { await load() } }
     }
 
