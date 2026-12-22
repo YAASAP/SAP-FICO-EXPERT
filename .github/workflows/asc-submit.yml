@@ -42,7 +42,25 @@ jobs:
           DIAG: ${{ inputs.submit == 'diag' && '1' || '0' }}
         run: |
           python3 -m venv "$RUNNER_TEMP/v" && "$RUNNER_TEMP/v/bin/pip" -q install pyjwt cryptography
-          if [ "$MODE" = "plans" ] || [ "$MODE" = "plans-check" ]; then "$RUNNER_TEMP/v/bin/python" .github/scripts/asc_plans.py; elif [ "$MODE" = "sub" ]; then "$RUNNER_TEMP/v/bin/python" .github/scripts/asc_sub.py; else "$RUNNER_TEMP/v/bin/python" .github/scripts/asc_submit.py; fi
+          if [ "$MODE" = "growth" ]; then "$RUNNER_TEMP/v/bin/python" .github/scripts/asc_growth.py; elif [ "$MODE" = "plans" ] || [ "$MODE" = "plans-check" ]; then "$RUNNER_TEMP/v/bin/python" .github/scripts/asc_plans.py; elif [ "$MODE" = "sub" ]; then "$RUNNER_TEMP/v/bin/python" .github/scripts/asc_sub.py; else "$RUNNER_TEMP/v/bin/python" .github/scripts/asc_submit.py; fi
+      - name: Chiffrer les codes (clé publique, seul Claude peut les lire)
+        if: ${{ inputs.mode == 'growth' }}
+        run: |
+          [ -f out/codes_esn.csv ] || exit 0
+          openssl rand -out out/k.bin 32
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in out/codes_esn.csv -out out/codes.enc -pass file:out/k.bin
+          openssl pkeyutl -encrypt -pubin -inkey .github/codes_pub.pem -in out/k.bin -out out/k.enc
+          rm -f out/codes_esn.csv out/k.bin
+      - name: Codes chiffrés (artefact, 1 jour)
+        if: ${{ inputs.mode == 'growth' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: codes-esn
+          path: |
+            out/codes.enc
+            out/k.enc
+          retention-days: 1
+          if-no-files-found: ignore
       - name: Supprimer la clé
         if: always()
         run: rm -rf "$HOME/private_keys"
