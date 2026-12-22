@@ -15,10 +15,10 @@ def tok():
     now = int(time.time())
     return jwt.encode({"iss": iss, "iat": now, "exp": now + 900, "aud": "appstoreconnect-v1"}, KEY, algorithm="ES256", headers={"kid": kid, "typ": "JWT"})
 
-def api(method, path, body=None, ok_fail=False, raw=False):
+def api(method, path, body=None, ok_fail=False, raw=False, accept="application/json"):
     url = path if path.startswith("http") else "https://api.appstoreconnect.apple.com" + path
     req = urllib.request.Request(url, method=method, data=json.dumps(body).encode() if body is not None else None,
-                                 headers={"Authorization": "Bearer " + tok(), "Content-Type": "application/json"})
+                                 headers={"Authorization": "Bearer " + tok(), "Content-Type": "application/json", "Accept": accept})
     try:
         with urllib.request.urlopen(req) as r:
             b = r.read()
@@ -85,7 +85,7 @@ if not ones:
     time.sleep(60)
     ones = api("GET", f"/v1/subscriptionOfferCodes/{oid}/oneTimeUseCodes?limit=50")["data"]
 for o in ones:
-    csv = api("GET", f"/v1/subscriptionOfferCodeOneTimeUseCodes/{o['id']}/values", ok_fail=True, raw=True)
+    csv = api("GET", f"/v1/subscriptionOfferCodeOneTimeUseCodes/{o['id']}/values", ok_fail=True, raw=True, accept="text/csv")
     if csv:
         os.makedirs("out", exist_ok=True)
         open("out/codes_esn.csv", "wb").write(csv)
