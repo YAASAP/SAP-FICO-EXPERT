@@ -1,0 +1,30 @@
+name: IndexNow (Bing, Copilot, Yandex)
+
+# Après chaque mise en ligne GitHub Pages, signale les pages du plan du site aux moteurs IndexNow.
+on:
+  workflow_run:
+    workflows: ["pages-build-deployment"]
+    types: [completed]
+  workflow_dispatch:
+
+jobs:
+  ping:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Envoyer les URL
+        run: |
+          python3 - <<'PY'
+          import json, re, urllib.request
+          key = "b9d85caac550a6072c02a3b8c7043a2d"
+          urls = re.findall(r"<loc>([^<]+)</loc>", open("sitemap.xml").read())
+          body = {"host": "yaasap.github.io", "key": key,
+                  "keyLocation": f"https://yaasap.github.io/SAP-FICO-EXPERT/{key}.txt", "urlList": urls[:10000]}
+          req = urllib.request.Request("https://api.indexnow.org/IndexNow", data=json.dumps(body).encode(),
+                                       headers={"Content-Type": "application/json; charset=utf-8"}, method="POST")
+          try:
+              r = urllib.request.urlopen(req); print("IndexNow :", r.status, "-", len(urls), "URL")
+          except urllib.error.HTTPError as e:
+              print("IndexNow :", e.code, e.read().decode()[:300])
+          PY

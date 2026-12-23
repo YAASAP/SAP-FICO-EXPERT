@@ -1,0 +1,9 @@
+# YAASAP — SAP FI/CO
+
+> Fiches SAP FI/CO illustrées en français, écrites par un consultant SAP FI/CO senior : erreurs fréquentes (cause et correction), paramétrage SPRO, transactions clés, clôture. Application iPhone YAASAP avec assistant IA et Error Scanner.
+
+## Erreurs SAP FI/CO
+- [Index des erreurs](https://yaasap.github.io/SAP-FICO-EXPERT/erreurs/): F5 201, M7 053, KI 235, F5 808, GLT2 201, F5 263, SG 105, F5 702, F5 727…
+
+## Application
+- [YAASAP sur l'App Store](https://apps.apple.com/app/yaasap/id6831953712): 148 fiches illustrées, assistant IA, recherche de notes SAP, Error Scanner.
