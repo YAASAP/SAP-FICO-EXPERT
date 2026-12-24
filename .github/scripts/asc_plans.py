@@ -102,6 +102,13 @@ for pid, lvl in levels.items():
     if s["attributes"].get("groupLevel") != lvl:
         api("PATCH", f"/v1/subscriptions/{s['id']}", {"data": {"type": "subscriptions", "id": s["id"], "attributes": {"groupLevel": lvl}}}, ok_fail=True)
 
+# Nom affiché du Premium mensuel : « YAASAP Premium »
+for l in api("GET", f"/v1/subscriptions/{subs[PREMIUM_M]['id']}/subscriptionLocalizations")["data"]:
+    if l["attributes"].get("name") != "YAASAP Premium":
+        api("PATCH", f"/v1/subscriptionLocalizations/{l['id']}", {"data": {"type": "subscriptionLocalizations", "id": l["id"],
+            "attributes": {"name": "YAASAP Premium"}}}, ok_fail=True)
+        print("Nom renommé :", l["attributes"].get("locale"))
+
 # Essai gratuit 1 semaine sur Premium (mensuel et annuel)
 for pid in TRIAL_ON:
     sid = subs[pid]["id"]
