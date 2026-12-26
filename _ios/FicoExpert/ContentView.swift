@@ -1,7 +1,7 @@
 import SwiftUI
 import CoreSpotlight
 
-/// Racine de l'app : barre d'onglets 100 % native (Accueil, Catalogue, Assistant, Premium). Les fiches sont embarquées ; seul l'assistant IA utilise Internet.
+/// Racine de l'app : quatre onglets (Accueil, Fiches, Scanner, Favoris). Assistant IA et Premium s'ouvrent par-dessus.
 struct ContentView: View {
     @StateObject private var catalog = CatalogStore()
     @StateObject private var store = StoreManager()
@@ -10,6 +10,7 @@ struct ContentView: View {
     @State private var catalogFilter = L("Tous")
     @State private var catalogQuery = ""
     @State private var catalogToken = 0
+    @State private var showPaywall = false
 
     var body: some View {
         TabView(selection: $tab) {
@@ -20,25 +21,30 @@ struct ContentView: View {
                          catalogToken += 1
                          tab = 1
                      },
-                     openPremium: { tab = 3 })
-                .tabItem { Label("Accueil", systemImage: "square.grid.2x2.fill") }
+                     openScanner: { tab = 2 },
+                     openPremium: { showPaywall = true })
+                .tabItem { Label(L("Accueil"), systemImage: "house") }
                 .tag(0)
 
             CatalogView(catalog: catalog, storeManager: store,
                         initialFilter: catalogFilter, initialQuery: catalogQuery, showsClose: false)
                 .id(catalogToken)
-                .tabItem { Label("Catalogue", systemImage: "magnifyingglass") }
+                .tabItem { Label(L("Fiches"), systemImage: "book") }
                 .tag(1)
 
-            AssistantView(catalog: catalog, store: store, openPremium: { tab = 3 })
-                .tabItem { Label(L("Assistant"), systemImage: "sparkles") }
-                .tag(2)
+            NavigationStack {
+                ScannerView(catalog: catalog, store: store, openPremium: { showPaywall = true })
+            }
+            .tabItem { Label(L("Scanner"), systemImage: "viewfinder") }
+            .tag(2)
 
-            PaywallView(store: store, showsClose: false)
-                .tabItem { Label("Premium", systemImage: store.isPremium ? "checkmark.seal.fill" : "lock.open.fill") }
+            CatalogView(catalog: catalog, storeManager: store,
+                        initialFilter: L("Favoris"), showsClose: false, title: L("Favoris"), fixedFilter: true)
+                .tabItem { Label(L("Favoris"), systemImage: "bookmark") }
                 .tag(3)
         }
-        .tint(Color(red: 0.45, green: 0.65, blue: 1.0))
+        .tint(Theme.cyan)
+        .sheet(isPresented: $showPaywall) { PaywallView(store: store) }
         .onContinueUserActivity(CSSearchableItemActionType) { activity in
             guard let id = activity.userInfo?[CSSearchableItemActivityIdentifier] as? String,
                   let entry = catalog.entries.first(where: { $0.id == id }) else { return }

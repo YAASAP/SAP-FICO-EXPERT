@@ -136,8 +136,14 @@ struct CatalogView: View {
     @State private var query: String
     @State private var filter: String
 
-    init(catalog: CatalogStore, storeManager: StoreManager, initialFilter: String = L("Tous"), initialQuery: String = "", showsClose: Bool = true) {
+    let title: String
+    let fixedFilter: Bool
+
+    init(catalog: CatalogStore, storeManager: StoreManager, initialFilter: String = L("Tous"), initialQuery: String = "", showsClose: Bool = true,
+         title: String = L("Fiches"), fixedFilter: Bool = false) {
         self.showsClose = showsClose
+        self.title = title
+        self.fixedFilter = fixedFilter
         self.catalog = catalog
         self.storeManager = storeManager
         _filter = State(initialValue: initialFilter)
@@ -168,30 +174,32 @@ struct CatalogView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
+                if !fixedFilter {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
                         ForEach(filters, id: \.self) { name in
                             Button { filter = name } label: {
                                 Text(name)
-                                    .font(.subheadline.weight(.medium))
-                                    .padding(.horizontal, 12)
-                                    .padding(.vertical, 7)
-                                    .background(filter == name ? Color.accentColor : Color.secondary.opacity(0.18))
-                                    .foregroundColor(filter == name ? .white : .primary)
-                                    .clipShape(Capsule())
+                                    .font(.subheadline.weight(.semibold))
+                                    .padding(.horizontal, 14)
+                                    .padding(.vertical, 8)
+                                    .background(Capsule().fill(filter == name ? Theme.navy : Theme.card))
+                                    .overlay(Capsule().stroke(filter == name ? Theme.navy : Theme.line, lineWidth: 1))
+                                    .foregroundColor(filter == name ? .white : Theme.navy)
                             }
                         }
                     }
                     .padding(.horizontal)
-                    .padding(.vertical, 8)
+                    .padding(.vertical, 10)
+                }
                 }
 
                 if results.isEmpty {
                     VStack(spacing: 8) {
                         Spacer()
-                        Image(systemName: "magnifyingglass").font(.largeTitle).foregroundColor(.secondary)
-                        Text("Aucune fiche").font(.headline)
-                        Text("Essaie un autre mot (ex. FB60, fournisseur, GR/IR).")
+                        Image(systemName: fixedFilter ? "bookmark" : "magnifyingglass").font(.largeTitle).foregroundColor(Theme.cyan)
+                        Text(fixedFilter ? L("Aucun favori") : L("Aucune fiche")).font(.headline).foregroundColor(Theme.navy)
+                        Text(fixedFilter ? L("Touchez le signet d'une fiche pour la retrouver ici.") : L("Essaie un autre mot (ex. FB60, fournisseur, GR/IR)."))
                             .font(.subheadline).foregroundColor(.secondary)
                         Spacer()
                     }
@@ -204,9 +212,11 @@ struct CatalogView: View {
                         }
                     }
                     .listStyle(.plain)
+                    .scrollContentBackground(.hidden)
                 }
             }
-            .navigationTitle("Catalogue")
+            .background(Theme.bg.ignoresSafeArea())
+            .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .searchable(text: $query, prompt: "Transaction, mot-clé…")
             .toolbar {
@@ -218,9 +228,13 @@ struct CatalogView: View {
     }
 
     private func row(_ entry: CatalogEntry) -> some View {
-        VStack(alignment: .leading, spacing: 3) {
+        VStack(alignment: .leading, spacing: 5) {
             HStack(spacing: 6) {
-                Text(entry.heading).font(.headline).lineLimit(2)
+                ModuleBadge(text: ModuleInfo.badge(entry.module))
+                if !entry.code.isEmpty {
+                    Text(entry.code).font(.system(.caption, design: .monospaced).weight(.semibold)).foregroundColor(Theme.cyan).lineLimit(1)
+                }
+                Spacer(minLength: 4)
                 Spacer(minLength: 4)
                 if catalog.note(for: entry.id).isEmpty == false {
                     Image(systemName: "note.text").foregroundColor(.secondary)
@@ -229,13 +243,13 @@ struct CatalogView: View {
                     Image(systemName: "arrow.down.circle.fill").foregroundColor(.green)
                 }
                 if catalog.isFavorite(entry.id) {
-                    Image(systemName: "star.fill").foregroundColor(.yellow)
+                    Image(systemName: "bookmark.fill").foregroundColor(Theme.cyan)
                 }
             }
-            Text(entry.module).font(.caption.weight(.semibold)).foregroundColor(.accentColor)
-            Text(entry.summary).font(.subheadline).foregroundColor(.secondary).lineLimit(2)
+            Text(entry.title).font(.headline).foregroundColor(Theme.navy).lineLimit(2)
+            Text(entry.summary).font(.subheadline).foregroundColor(Theme.slate).lineLimit(2)
         }
-        .padding(.vertical, 2)
+        .padding(.vertical, 4)
     }
 }
 
@@ -251,15 +265,30 @@ struct FicheDetailView: View {
     @State private var showPaywall = false
     @State private var noteText = ""
     @State private var tapped: TapItem?
+    @AppStorage("fico.lastFiche") private var lastID = ""
     @Environment(\.requestReview) private var requestReview
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            VStack(alignment: .leading, spacing: 6) {
-                Text(entry.module).font(.caption.weight(.semibold)).foregroundColor(.accentColor)
-                Text(entry.summary).font(.subheadline)
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(spacing: 8) {
+                    ModuleBadge(text: ModuleInfo.badge(entry.module), soft: true)
+                    ModuleBadge(text: ModuleInfo.kind(entry.module))
+                    if !entry.code.isEmpty {
+                        Text(entry.code).font(.system(.caption, design: .monospaced).weight(.semibold))
+                            .foregroundColor(Theme.cyan).lineLimit(1)
+                    }
+                }
+                Text(entry.title).font(.system(size: 24, weight: .heavy)).foregroundColor(Theme.navy)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(entry.summary).font(.subheadline).foregroundColor(Theme.slate).lineLimit(3)
+                HStack(spacing: 18) {
+                    Label(L("Lecture rapide"), systemImage: "clock")
+                    Label(catalog.isSavedOffline(entry.id) ? L("Hors ligne") : L("Fiche pratique"), systemImage: "square.stack.3d.up")
+                }
+                .font(.caption).foregroundColor(Theme.slate)
                 if !entry.whereText.isEmpty {
-                    Text(entry.whereText).font(.footnote).foregroundColor(.secondary)
+                    Text(entry.whereText).font(.footnote).foregroundColor(Theme.slate)
                 }
                 if catalog.note(for: entry.id).isEmpty == false {
                     Label(catalog.note(for: entry.id), systemImage: "note.text")
@@ -300,7 +329,28 @@ struct FicheDetailView: View {
                 .frame(maxWidth: .infinity)
             }
         }
-        .navigationTitle(entry.heading)
+        .background(Theme.bg.ignoresSafeArea())
+        .safeAreaInset(edge: .bottom) {
+            HStack(spacing: 10) {
+                Button { tapped = TapItem(label: entry.heading) } label: {
+                    Label(L("Demander à l'IA"), systemImage: "ellipsis.bubble")
+                        .font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity).padding(.vertical, 12)
+                        .foregroundColor(.white)
+                        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Theme.navy))
+                }
+                Button { catalog.toggleFavorite(entry.id) } label: {
+                    Label(catalog.isFavorite(entry.id) ? L("Dans mes favoris") : L("Ajouter aux favoris"),
+                          systemImage: catalog.isFavorite(entry.id) ? "bookmark.fill" : "bookmark")
+                        .font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity).padding(.vertical, 12)
+                        .foregroundColor(Theme.cyan)
+                        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Theme.cyanSoft))
+                }
+            }
+            .buttonStyle(.plain)
+            .padding(.horizontal, 16).padding(.vertical, 10)
+            .background(.ultraThinMaterial)
+        }
+        .navigationTitle(L("Fiche"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
@@ -316,7 +366,7 @@ struct FicheDetailView: View {
                 }
                 .accessibilityLabel("Ma note")
                 Button { catalog.toggleFavorite(entry.id) } label: {
-                    Image(systemName: catalog.isFavorite(entry.id) ? "star.fill" : "star")
+                    Image(systemName: catalog.isFavorite(entry.id) ? "bookmark.fill" : "bookmark")
                 }
                 .accessibilityLabel("Favori")
             }
@@ -345,6 +395,7 @@ struct FicheDetailView: View {
             }
         }
         .task {
+            lastID = entry.id
             if ReviewGate.note("fiche", threshold: 5) { requestReview() }
             await load()
         }
@@ -397,8 +448,8 @@ struct FicheHTMLView: UIViewRepresentable {
         <!doctype html><html><head><meta charset="utf-8">
         <meta name="viewport" content="width=device-width,initial-scale=1">
         <style>
-        :root{color-scheme:light dark}
-        body{font:16px/1.55 -apple-system,system-ui,sans-serif;margin:0;padding:16px 16px 40px;word-wrap:break-word}
+        :root{color-scheme:light}
+        body{font:16px/1.55 -apple-system,system-ui,sans-serif;margin:0;padding:16px 16px 40px;word-wrap:break-word;color:#10243e}
         h1,h2,h3{line-height:1.25} h2{font-size:1.15em;margin-top:1.4em}
         table{border-collapse:collapse;width:100%;font-size:.9em} td,th{border:1px solid #8884;padding:6px;text-align:left}
         code,.code{font-family:ui-monospace,Menlo,monospace;background:#8882;padding:1px 5px;border-radius:4px}

@@ -1,69 +1,39 @@
 import SwiftUI
 
-/// Accueil natif en tuiles (façon launchpad Fiori) : un accès direct à chaque famille de fiches.
+/// Accueil « Votre espace de travail » : recherche, Error Scanner, Assistant IA, modules SAP, reprise de lecture.
 struct HomeView: View {
     @ObservedObject var catalog: CatalogStore
     @ObservedObject var store: StoreManager
     var openCatalog: (_ filter: String, _ query: String) -> Void
+    var openScanner: () -> Void
     var openPremium: () -> Void
 
     @State private var query = ""
     @State private var showSpec = false
-    @State private var showScan = false
+    @State private var showAssistant = false
+    @State private var showAccount = false
+    @State private var newYearIcon = AppIconChoice.isNewYear
+    @AppStorage("fico.lastFiche") private var lastID = ""
 
-    private struct Tile: Identifiable {
-        let id: String
+    private struct Module: Identifiable {
+        let id: String       // nom du module dans le catalogue
+        let badge: String
         let title: String
-        let subtitle: String
-        let symbol: String
-        var glyph: String? = nil
-        let color: Color
-        let count: Int?
-        let action: () -> Void
+    }
+
+    private var modules: [Module] {
+        [Module(id: "SAP FI", badge: "FI", title: L("Comptabilité financière")),
+         Module(id: "SAP CO", badge: "CO", title: L("Contrôle de gestion")),
+         Module(id: L("Immobilisations"), badge: "FI-AA", title: L("Immobilisations")),
+         Module(id: "SAP MM-FI", badge: "MM-FI", title: L("Logistique MM-FI")),
+         Module(id: L("Processus"), badge: "PROC", title: L("Processus de bout en bout")),
+         Module(id: L("Dépannage"), badge: "ERR", title: L("Dépannage des erreurs"))]
     }
 
     private func count(_ module: String) -> Int { catalog.entries.filter { $0.module == module }.count }
 
-    private var tiles: [Tile] {
-        [
-            Tile(id: "fi", title: "SAP FI", subtitle: L("Comptabilité générale, clients, fournisseurs"),
-                 symbol: "eurosign.circle.fill", glyph: "€$£", color: Color(red: 0.25, green: 0.52, blue: 0.96), count: count("SAP FI")) {
-                openCatalog("SAP FI", "") },
-            Tile(id: "co", title: "SAP CO", subtitle: L("Contrôle de gestion"),
-                 symbol: "chart.line.uptrend.xyaxis", color: Color(red: 0.20, green: 0.70, blue: 0.50), count: count("SAP CO")) {
-                openCatalog("SAP CO", "") },
-            Tile(id: "aa", title: L("Immobilisations"), subtitle: L("Amortissements, AA"),
-                 symbol: "building.columns.fill", color: Color(red: 0.95, green: 0.55, blue: 0.20), count: count(L("Immobilisations"))) {
-                openCatalog(L("Immobilisations"), "") },
-            Tile(id: "mm", title: L("Logistique MM-FI"), subtitle: L("Achats, stocks, GR/IR"),
-                 symbol: "shippingbox.fill", color: Color(red: 0.62, green: 0.40, blue: 0.90), count: count("SAP MM-FI")) {
-                openCatalog("SAP MM-FI", "") },
-            Tile(id: "deriv", title: L("Dérivations"), subtitle: L("Validations, substitutions, CP, CO-PA"),
-                 symbol: "arrow.triangle.branch", color: Color(red: 0.15, green: 0.70, blue: 0.80), count: count(L("Dérivations"))) {
-                openCatalog(L("Dérivations"), "") },
-            Tile(id: "scan", title: L("Error Scanner"), subtitle: L("Photo d'une erreur SAP : cause et correction"),
-                 symbol: "camera.viewfinder", color: Color(red: 0.95, green: 0.40, blue: 0.20), count: nil) {
-                showScan = true },
-            Tile(id: "spec", title: L("Spécifications"), subtitle: L("SF, ST, SP et tests générés par l'IA"),
-                 symbol: "doc.richtext.fill", color: Color(red: 0.13, green: 0.6, blue: 0.75), count: nil) {
-                showSpec = true },
-            Tile(id: "proc", title: L("Processus"), subtitle: L("Achat, vente, immobilisations, clôture"),
-                 symbol: "arrow.triangle.branch", color: Color(red: 0.55, green: 0.36, blue: 0.96), count: count(L("Processus"))) {
-                openCatalog(L("Processus"), "") },
-            Tile(id: "dep", title: L("Dépannage"), subtitle: L("Messages d'erreur : cause et correction"),
-                 symbol: "wrench.and.screwdriver.fill", color: Color(red: 0.90, green: 0.30, blue: 0.25), count: count(L("Dépannage"))) {
-                openCatalog(L("Dépannage"), "") },
-            Tile(id: "tips", title: L("Tips & pièges"), subtitle: L("Erreurs courantes et solutions"),
-                 symbol: "lightbulb.fill", color: Color(red: 0.93, green: 0.72, blue: 0.15),
-                 count: catalog.entries.filter { $0.isTip }.count) {
-                openCatalog(L("Tips & pièges"), "") },
-            Tile(id: "fav", title: L("Mes favoris"), subtitle: L("Mes fiches marquées"),
-                 symbol: "star.fill", color: Color(red: 0.92, green: 0.35, blue: 0.55), count: catalog.favoriteIDs.count) {
-                openCatalog(L("Favoris"), "") }
-        ]
-    }
+    private var lastEntry: CatalogEntry? { catalog.entries.first { $0.id == lastID } }
 
-    /// Une fiche différente chaque jour, choisie localement dans le catalogue (hors Tips).
     private var dailyEntry: CatalogEntry? {
         let pool = catalog.entries.filter { !$0.isTip }
         guard !pool.isEmpty else { return nil }
@@ -71,111 +41,27 @@ struct HomeView: View {
         return pool[day % pool.count]
     }
 
-    private let columns = [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)]
-
     var body: some View {
-        ZStack {
-            Color(AppConfig.nightBlue).ignoresSafeArea()
+        NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
-                    VStack(alignment: .leading, spacing: 6) {
-                        HStack(spacing: 8) {
-                            Text("YAASAP")
-                                .font(.system(size: 26, weight: .black, design: .rounded))
-                                .italic()
-                                .foregroundStyle(LinearGradient(
-                                    colors: [.white, Color(red: 0.62, green: 0.78, blue: 1.0)],
-                                    startPoint: .top, endPoint: .bottom))
-                                .padding(.horizontal, 12)
-                                .padding(.vertical, 4)
-                                .background(
-                                    RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                        .fill(Color(red: 0.20, green: 0.42, blue: 0.90).opacity(0.55))
-                                )
-                            Text("présente")
-                                .font(.caption)
-                                .foregroundColor(.white.opacity(0.55))
-                        }
-                        Text("Fiches FI/CO")
-                            .font(.system(.largeTitle, design: .rounded).weight(.bold))
-                            .foregroundColor(.white)
-                        Text("Des solutions concrètes pour SAP FI/CO")
-                            .font(.subheadline)
-                            .foregroundColor(.white.opacity(0.65))
-                    }
-                    .padding(.top, 8)
-
-                    HStack(spacing: 8) {
-                        Image(systemName: "magnifyingglass").foregroundColor(.white.opacity(0.6))
-                        TextField("", text: $query,
-                                  prompt: Text("Rechercher une transaction, un code, un mot…")
-                                    .foregroundColor(.white.opacity(0.45)))
-                            .foregroundColor(.white)
-                            .submitLabel(.search)
-                            .onSubmit { openCatalog(L("Tous"), query); query = "" }
-                    }
-                    .padding(12)
-                    .background(Color.white.opacity(0.09))
-                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-
-                    Button(action: openPremium) {
-                        HStack(spacing: 12) {
-                            Image(systemName: store.isPremium ? "checkmark.seal.fill" : "lock.open.fill")
-                                .font(.title2)
-                                .foregroundColor(store.isPremium ? .green : Color(red: 0.93, green: 0.72, blue: 0.15))
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(store.isPremium ? L("Premium actif") : L("Débloquer toutes les fiches"))
-                                    .font(.headline).foregroundColor(.white)
-                                Text(store.isPremium ? L("Toutes les fiches, hors ligne") : L("Abonnement mensuel, sans engagement"))
-                                    .font(.caption).foregroundColor(.white.opacity(0.65))
-                            }
-                            Spacer()
-                            Image(systemName: "chevron.right").foregroundColor(.white.opacity(0.4))
-                        }
-                        .padding(14)
-                        .background(Color.white.opacity(0.09))
-                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                    }
-                    .buttonStyle(.plain)
-
-                    if let daily = dailyEntry {
-                        Button { openCatalog(L("Tous"), daily.code.isEmpty ? daily.title : daily.code) } label: {
-                            HStack(spacing: 12) {
-                                Image(systemName: "sparkles")
-                                    .font(.title2)
-                                    .foregroundColor(Color(red: 0.62, green: 0.78, blue: 1.0))
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text("Fiche du jour").font(.caption.weight(.semibold)).foregroundColor(.white.opacity(0.6))
-                                    Text(verbatim: daily.heading).font(.headline).foregroundColor(.white).lineLimit(1)
-                                    Text(verbatim: daily.summary).font(.caption).foregroundColor(.white.opacity(0.65)).lineLimit(2)
-                                        .multilineTextAlignment(.leading)
-                                }
-                                Spacer()
-                                Image(systemName: "chevron.right").foregroundColor(.white.opacity(0.4))
-                            }
-                            .padding(14)
-                            .background(Color.white.opacity(0.09))
-                            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                        }
-                        .buttonStyle(.plain)
-                    }
-
-                    LazyVGrid(columns: columns, spacing: 14) {
-                        ForEach(tiles) { tile in
-                            Button(action: tile.action) { tileView(tile) }
-                                .buttonStyle(.plain)
-                        }
-                    }
+                VStack(alignment: .leading, spacing: 22) {
+                    header
+                    if AppIconChoice.isNewYearSeason { newYearBanner }
+                    searchField
+                    actionCards
+                    modulesSection
+                    toolsSection
+                    resumeSection
                 }
-                .padding(.horizontal, 16)
+                .padding(.horizontal, 20)
+                .padding(.top, 8)
                 .padding(.bottom, 30)
             }
+            .background(Theme.bg.ignoresSafeArea())
+            .toolbar(.hidden, for: .navigationBar)
         }
-        .sheet(isPresented: $showScan) {
-            NavigationStack {
-                ScannerView(catalog: catalog, store: store, openPremium: { showScan = false; openPremium() })
-                    .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Fermer")) { showScan = false } } }
-            }
+        .sheet(isPresented: $showAssistant) {
+            AssistantView(catalog: catalog, store: store, openPremium: { showAssistant = false; openPremium() })
         }
         .sheet(isPresented: $showSpec) {
             NavigationStack {
@@ -183,45 +69,234 @@ struct HomeView: View {
                     .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Fermer")) { showSpec = false } } }
             }
         }
+        .sheet(isPresented: $showAccount) {
+            AccountView(store: store, newYearIcon: $newYearIcon, openPremium: { showAccount = false; openPremium() })
+        }
     }
 
-    private func tileView(_ tile: Tile) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack(alignment: .top) {
-                Group {
-                    if let g = tile.glyph {
-                        Text(g).font(.system(size: 14, weight: .heavy, design: .rounded))
-                    } else {
-                        Image(systemName: tile.symbol).font(.system(size: 20, weight: .semibold))
-                    }
-                }
-                    .foregroundColor(.white)
-                    .frame(width: 44, height: 44)
-                    .background(tile.color)
-                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+    // MARK: - Blocs
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            HStack {
+                LogoMark(size: 26)
                 Spacer()
-                if let n = tile.count {
-                    Text("\(n)")
-                        .font(.system(size: 30, weight: .bold, design: .rounded))
-                        .foregroundColor(.white)
+                Button { showAccount = true } label: {
+                    Image(systemName: "person")
+                        .font(.system(size: 18, weight: .medium))
+                        .foregroundColor(Theme.navy)
+                        .frame(width: 46, height: 46)
+                        .cardBox(radius: 14)
                 }
+                .accessibilityLabel(L("Compte et Premium"))
             }
-            Spacer(minLength: 0)
-            Text(verbatim: tile.title)
-                .font(.headline)
-                .foregroundColor(.white)
-                .lineLimit(1)
-            Text(verbatim: tile.subtitle)
-                .font(.caption)
-                .foregroundColor(.white.opacity(0.65))
-                .lineLimit(2)
-                .multilineTextAlignment(.leading)
+            VStack(alignment: .leading, spacing: 8) {
+                Text(L("SAP FINANCE · FI/CO"))
+                    .font(.caption.weight(.bold)).foregroundColor(Theme.cyan)
+                Text(L("Votre espace\nde travail."))
+                    .font(.system(size: 36, weight: .heavy))
+                    .foregroundColor(Theme.navy)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(L("Le bon paramétrage, au bon moment."))
+                    .font(.body).foregroundColor(Theme.slate)
+            }
+        }
+    }
+
+    private var newYearBanner: some View {
+        HStack(spacing: 12) {
+            Text("🎆").font(.title)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(L("Bonne année 2027 !")).font(.headline).foregroundColor(.white)
+                Text(newYearIcon ? L("Icône du Nouvel An activée") : L("Essayez l'icône de l'app « 2027 »"))
+                    .font(.caption).foregroundColor(.white.opacity(0.75))
+            }
+            Spacer()
+            Button(newYearIcon ? L("Classique") : L("Activer")) {
+                newYearIcon.toggle()
+                AppIconChoice.set(newYear: newYearIcon)
+            }
+            .font(.subheadline.weight(.semibold))
+            .foregroundColor(Theme.navy)
+            .padding(.horizontal, 14).padding(.vertical, 8)
+            .background(Capsule().fill(Theme.gold))
         }
         .padding(14)
-        .frame(maxWidth: .infinity, minHeight: 140, maxHeight: 140, alignment: .topLeading)
-        .background(Color.white.opacity(0.09))
-        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous)
-            .stroke(Color.white.opacity(0.08), lineWidth: 1))
+        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Theme.navy))
+    }
+
+    private var searchField: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "magnifyingglass").font(.system(size: 20, weight: .medium)).foregroundColor(Theme.cyan)
+            TextField(L("Transaction, erreur, procédure…"), text: $query)
+                .foregroundColor(Theme.navy)
+                .submitLabel(.search)
+                .onSubmit {
+                    let q = query.trimmingCharacters(in: .whitespaces)
+                    guard !q.isEmpty else { return }
+                    openCatalog(L("Tous"), q); query = ""
+                }
+        }
+        .padding(.horizontal, 16).padding(.vertical, 16)
+        .cardBox(radius: 16)
+    }
+
+    private var actionCards: some View {
+        HStack(spacing: 12) {
+            Button(action: openScanner) {
+                actionCard(icon: "viewfinder", title: L("Error Scanner"), subtitle: L("Identifier une erreur"),
+                           fg: .white, sub: .white.opacity(0.75), arrow: Color(red: 0.35, green: 0.85, blue: 0.95), bg: Theme.navy)
+            }
+            Button { showAssistant = true } label: {
+                actionCard(icon: "ellipsis.bubble", title: L("Assistant IA"), subtitle: L("Poser une question"),
+                           fg: Theme.navy, sub: Theme.slate, arrow: Theme.cyan, bg: Theme.cyanSoft)
+            }
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func actionCard(icon: String, title: String, subtitle: String, fg: Color, sub: Color, arrow: Color, bg: Color) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Image(systemName: icon).font(.system(size: 26, weight: .regular)).foregroundColor(arrow)
+            Spacer(minLength: 6)
+            Text(title).font(.headline).foregroundColor(fg)
+            HStack {
+                Text(subtitle).font(.caption).foregroundColor(sub)
+                Spacer()
+                Image(systemName: "arrow.right").font(.subheadline.weight(.semibold)).foregroundColor(arrow)
+            }
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, minHeight: 150, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(bg))
+    }
+
+    private var modulesSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Text(L("Modules SAP")).font(.title3.weight(.bold)).foregroundColor(Theme.navy)
+                Spacer()
+                Button { openCatalog(L("Tous"), "") } label: {
+                    Text(L("Tout voir ›")).font(.subheadline.weight(.semibold)).foregroundColor(Theme.cyan)
+                }
+            }
+            VStack(spacing: 0) {
+                ForEach(Array(modules.enumerated()), id: \.element.id) { i, m in
+                    Button { openCatalog(m.id, "") } label: {
+                        HStack(spacing: 14) {
+                            ModuleBadge(text: m.badge).frame(minWidth: 58, alignment: .leading)
+                            Text(m.title).font(.subheadline.weight(.semibold)).foregroundColor(Theme.navy)
+                            Spacer()
+                            Text("\(count(m.id))").font(.caption).foregroundColor(Theme.slate)
+                            Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundColor(Theme.slate)
+                        }
+                        .padding(.vertical, 14).padding(.horizontal, 14)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    if i < modules.count - 1 { Divider().padding(.leading, 14) }
+                }
+            }
+            .cardBox()
+        }
+    }
+
+    private var toolsSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(L("Outils")).font(.title3.weight(.bold)).foregroundColor(Theme.navy)
+            VStack(spacing: 0) {
+                toolRow(icon: "doc.richtext", title: L("Spécifications"), subtitle: L("SF, ST, SP et tests générés par l'IA")) { showSpec = true }
+                Divider().padding(.leading, 56)
+                toolRow(icon: "lightbulb", title: L("Tips & pièges"), subtitle: L("Erreurs courantes et solutions")) { openCatalog(L("Tips & pièges"), "") }
+                Divider().padding(.leading, 56)
+                toolRow(icon: store.isPremium ? "checkmark.seal" : "lock.open",
+                        title: store.isPro ? L("YAASAP Pro actif") : (store.isPremium ? L("Premium actif") : L("Débloquer toutes les fiches")),
+                        subtitle: store.isPremium ? L("Toutes les fiches, hors ligne") : L("Essai gratuit, sans engagement"),
+                        action: openPremium)
+            }
+            .cardBox()
+        }
+    }
+
+    private func toolRow(icon: String, title: String, subtitle: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 14) {
+                Image(systemName: icon).font(.system(size: 18)).foregroundColor(Theme.cyan)
+                    .frame(width: 40, height: 40)
+                    .background(RoundedRectangle(cornerRadius: 12).fill(Theme.cyanSoft))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(.subheadline.weight(.semibold)).foregroundColor(Theme.navy)
+                    Text(subtitle).font(.caption).foregroundColor(Theme.slate)
+                }
+                Spacer()
+                Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundColor(Theme.slate)
+            }
+            .padding(.vertical, 12).padding(.horizontal, 14)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+
+    @ViewBuilder private var resumeSection: some View {
+        if let e = lastEntry ?? dailyEntry {
+            VStack(alignment: .leading, spacing: 12) {
+                Text(lastEntry != nil ? L("Reprendre") : L("Fiche du jour"))
+                    .font(.title3.weight(.bold)).foregroundColor(Theme.navy)
+                NavigationLink {
+                    FicheDetailView(entry: e, catalog: catalog, storeManager: store)
+                } label: {
+                    HStack(spacing: 14) {
+                        Image(systemName: "book").font(.system(size: 20)).foregroundColor(Theme.cyan)
+                            .frame(width: 52, height: 52)
+                            .background(RoundedRectangle(cornerRadius: 14).fill(Theme.cyanSoft))
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(verbatim: e.heading).font(.subheadline.weight(.semibold)).foregroundColor(Theme.navy).lineLimit(2)
+                                .multilineTextAlignment(.leading)
+                            Text(L("Fiche") + " · " + e.module).font(.caption).foregroundColor(Theme.slate)
+                        }
+                        Spacer()
+                        Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundColor(Theme.slate)
+                    }
+                    .padding(14)
+                    .cardBox()
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+}
+
+/// Compte : statut Premium, icône de l'app, version.
+struct AccountView: View {
+    @ObservedObject var store: StoreManager
+    @Binding var newYearIcon: Bool
+    var openPremium: () -> Void
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    Button(action: openPremium) {
+                        Label(store.isPro ? L("YAASAP Pro actif") : (store.isPremium ? L("Premium actif") : L("Débloquer toutes les fiches")),
+                              systemImage: store.isPremium ? "checkmark.seal.fill" : "lock.open.fill")
+                    }
+                }
+                Section(L("Icône de l'app")) {
+                    Toggle(isOn: Binding(get: { newYearIcon }, set: { v in newYearIcon = v; AppIconChoice.set(newYear: v) })) {
+                        Label(L("Bonne année 2027"), systemImage: "sparkles")
+                    }
+                }
+                Section {
+                    Link(L("Site YAASAP"), destination: URL(string: "https://yaasap.github.io/SAP-FICO-EXPERT/")!)
+                    Link(L("Confidentialité"), destination: URL(string: "https://yaasap.github.io/SAP-FICO-EXPERT/confidentialite.html")!)
+                    LabeledContent(L("Version"), value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "")
+                }
+            }
+            .navigationTitle(L("Compte"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Fermer")) { dismiss() } } }
+        }
+        .tint(Theme.cyan)
     }
 }
