@@ -3,9 +3,21 @@ Mode "check" : lecture seule. Mode "submit" : retire, renomme, attache le build,
 import json, os, sys, time, urllib.request, urllib.error, jwt
 
 APP = "6831953712"
-OLD, NEW = os.environ.get("OLD", "1.0.6"), os.environ.get("NEW", "1.0.7")
+OLD, NEW = os.environ.get("OLD", "1.0.7"), os.environ.get("NEW", "1.0.8")
 PRO_SUB = "6850420636"
 MODE = os.environ.get("MODE", "check")
+WHATS_NEW_108 = {
+    "fr-FR": "• Nouveau design : thème clair, accueil « Votre espace de travail », onglets Accueil, Fiches, Scanner et Favoris.\n"
+             "• Pages modules FI-GL, FI-AP, FI-AR et FI-AA : transactions, paramétrage, dépannage et processus.\n"
+             "• Fiches redessinées avec « Demander à l'IA » et « Ajouter aux favoris ».\n"
+             "• Reprenez votre dernière fiche depuis l'accueil.\n"
+             "• Icône « Bonne année 2027 » à activer depuis l'accueil.",
+    "en-US": "• New design: light theme, 'Your workspace' home, Home, Sheets, Scanner and Favorites tabs.\n"
+             "• FI-GL, FI-AP, FI-AR and FI-AA module pages: transactions, configuration, troubleshooting and processes.\n"
+             "• Redesigned sheets with 'Ask the AI' and 'Add to favorites'.\n"
+             "• Pick up your last sheet from the home screen.\n"
+             "• 'Happy New Year 2027' app icon, available from the home screen.",
+}
 WHATS_NEW_107 = {
     "fr-FR": "• Formules annuelles : Premium et Pro à l'année, jusqu'à 30 % moins cher que le mensuel.\n"
              "• Essai gratuit de 7 jours sur Premium.\n"
@@ -27,7 +39,7 @@ WHATS_NEW_106 = {
              "• New Processes theme: purchasing, sales, fixed assets, closing.",
 }
 
-WHATS_NEW = WHATS_NEW_107 if NEW == "1.0.7" else WHATS_NEW_106
+WHATS_NEW = {"1.0.8": WHATS_NEW_108, "1.0.7": WHATS_NEW_107}.get(NEW, WHATS_NEW_106)
 kid, iss = os.environ["KEY_ID"], os.environ["ISSUER_ID"]
 KEY = open(os.path.expanduser(f"~/private_keys/AuthKey_{kid}.p8")).read()
 
