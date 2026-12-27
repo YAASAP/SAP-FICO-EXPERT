@@ -72,13 +72,16 @@ def show():
     print(f"Abonnement Pro : {sub.get('state')}")
 
 print("=== État initial"); show()
-if MODE != "submit":
+if MODE not in ("submit", "cancel"):
     sys.exit(0)
 
 # 1. Retirer la soumission en attente
 for s in api("GET", f"/v1/reviewSubmissions?filter[app]={APP}&filter[state]=WAITING_FOR_REVIEW,IN_REVIEW,UNRESOLVED_ISSUES")["data"]:
     print("Retrait de la soumission", s["id"])
     api("PATCH", f"/v1/reviewSubmissions/{s['id']}", {"data": {"type": "reviewSubmissions", "id": s["id"], "attributes": {"canceled": True}}})
+
+if MODE == "cancel":
+    time.sleep(30); print("=== Après retrait"); show(); sys.exit(0)
 
 # 2. Attendre que la version soit modifiable
 def editable():

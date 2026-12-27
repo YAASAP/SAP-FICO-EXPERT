@@ -3,14 +3,17 @@ import UIKit
 
 /// Charte « Direction artistique 01 » : bleu nuit, cyan fonctionnel, blanc minéral, typographie nette.
 enum Theme {
-    static let navy = Color(red: 16/255, green: 36/255, blue: 62/255)
-    static let cyan = Color(red: 8/255, green: 127/255, blue: 154/255)
-    static let cyanSoft = Color(red: 227/255, green: 241/255, blue: 243/255)
-    static let bg = Color(red: 246/255, green: 248/255, blue: 251/255)
-    static let card = Color.white
-    static let slate = Color(red: 100/255, green: 116/255, blue: 139/255)
-    static let line = Color(red: 226/255, green: 232/255, blue: 240/255)
-    static let badge = Color(red: 232/255, green: 238/255, blue: 245/255)
+    // Thème sombre : fond bleu nuit, cartes bleu ardoise, cyan fonctionnel, texte blanc minéral.
+    static let ink = Color(red: 236/255, green: 242/255, blue: 250/255)       // texte principal
+    static let deep = Color(red: 11/255, green: 26/255, blue: 46/255)        // texte sur fond clair (or)
+    static let navy = Color(red: 23/255, green: 58/255, blue: 99/255)        // aplats (carte Scanner, boutons)
+    static let cyan = Color(red: 34/255, green: 184/255, blue: 214/255)
+    static let cyanSoft = Color(red: 18/255, green: 58/255, blue: 74/255)
+    static let bg = Color(red: 11/255, green: 26/255, blue: 46/255)
+    static let card = Color(red: 19/255, green: 38/255, blue: 63/255)
+    static let slate = Color(red: 159/255, green: 177/255, blue: 200/255)
+    static let line = Color.white.opacity(0.09)
+    static let badge = Color.white.opacity(0.08)
     static let gold = Color(red: 232/255, green: 170/255, blue: 70/255)
 }
 
@@ -28,7 +31,7 @@ struct LogoMark: View {
             }
             Text("YAASAP")
                 .font(.system(size: size * 1.05, weight: .heavy))
-                .foregroundColor(Theme.navy)
+                .foregroundColor(Theme.ink)
         }
     }
 }
@@ -40,7 +43,7 @@ struct ModuleBadge: View {
     var body: some View {
         Text(text)
             .font(.caption.weight(.semibold))
-            .foregroundColor(soft ? Theme.cyan : Theme.navy.opacity(0.8))
+            .foregroundColor(soft ? Theme.cyan : Theme.ink.opacity(0.85))
             .padding(.horizontal, 10)
             .padding(.vertical, 5)
             .background(RoundedRectangle(cornerRadius: 8, style: .continuous)

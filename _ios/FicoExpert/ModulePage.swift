@@ -121,13 +121,13 @@ struct ModulePageView: View {
                         ModuleBadge(text: area.id, soft: true)
                         ModuleBadge(text: L("MODULE"))
                     }
-                    Text(area.title).font(.system(size: 30, weight: .heavy)).foregroundColor(Theme.navy)
+                    Text(area.title).font(.system(size: 30, weight: .heavy)).foregroundColor(Theme.ink)
                     Text(area.intro).font(.body).foregroundColor(Theme.slate).fixedSize(horizontal: false, vertical: true)
                 }
                 HStack(spacing: 10) {
                     ForEach(grouped.prefix(3), id: \.0) { s, items in
                         VStack(alignment: .leading, spacing: 4) {
-                            Text("\(items.count)").font(.title2.weight(.heavy)).foregroundColor(Theme.navy)
+                            Text("\(items.count)").font(.title2.weight(.heavy)).foregroundColor(Theme.ink)
                             Text(s.title).font(.caption).foregroundColor(Theme.slate).lineLimit(1)
                         }
                         .padding(12)
@@ -137,7 +137,7 @@ struct ModulePageView: View {
                 }
                 ForEach(grouped, id: \.0) { s, items in
                     VStack(alignment: .leading, spacing: 10) {
-                        Label(s.title, systemImage: s.icon).font(.headline).foregroundColor(Theme.navy)
+                        Label(s.title, systemImage: s.icon).font(.headline).foregroundColor(Theme.ink)
                         VStack(spacing: 0) {
                             ForEach(Array(items.enumerated()), id: \.element.id) { i, e in
                                 NavigationLink {
@@ -149,7 +149,7 @@ struct ModulePageView: View {
                                                 Text(verbatim: e.code).font(.system(.caption, design: .monospaced).weight(.semibold))
                                                     .foregroundColor(Theme.cyan).lineLimit(1)
                                             }
-                                            Text(verbatim: e.title).font(.subheadline.weight(.semibold)).foregroundColor(Theme.navy)
+                                            Text(verbatim: e.title).font(.subheadline.weight(.semibold)).foregroundColor(Theme.ink)
                                                 .multilineTextAlignment(.leading)
                                         }
                                         Spacer()

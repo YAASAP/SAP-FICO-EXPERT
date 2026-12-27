@@ -82,7 +82,7 @@ struct HomeView: View {
                 Button { showAccount = true } label: {
                     Image(systemName: "person")
                         .font(.system(size: 18, weight: .medium))
-                        .foregroundColor(Theme.navy)
+                        .foregroundColor(Theme.ink)
                         .frame(width: 46, height: 46)
                         .cardBox(radius: 14)
                 }
@@ -93,7 +93,7 @@ struct HomeView: View {
                     .font(.caption.weight(.bold)).foregroundColor(Theme.cyan)
                 Text(L("Votre espace\nde travail."))
                     .font(.system(size: 36, weight: .heavy))
-                    .foregroundColor(Theme.navy)
+                    .foregroundColor(Theme.ink)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(L("Le bon paramétrage, au bon moment."))
                     .font(.body).foregroundColor(Theme.slate)
@@ -115,19 +115,19 @@ struct HomeView: View {
                 AppIconChoice.set(newYear: newYearIcon)
             }
             .font(.subheadline.weight(.semibold))
-            .foregroundColor(Theme.navy)
+            .foregroundColor(Theme.deep)
             .padding(.horizontal, 14).padding(.vertical, 8)
             .background(Capsule().fill(Theme.gold))
         }
         .padding(14)
-        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Theme.navy))
+        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Theme.card))
     }
 
     private var searchField: some View {
         HStack(spacing: 12) {
             Image(systemName: "magnifyingglass").font(.system(size: 20, weight: .medium)).foregroundColor(Theme.cyan)
             TextField(L("Transaction, erreur, procédure…"), text: $query)
-                .foregroundColor(Theme.navy)
+                .foregroundColor(Theme.ink)
                 .submitLabel(.search)
                 .onSubmit {
                     let q = query.trimmingCharacters(in: .whitespaces)
@@ -172,7 +172,7 @@ struct HomeView: View {
     private var modulesSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text(L("Modules SAP")).font(.title3.weight(.bold)).foregroundColor(Theme.navy)
+                Text(L("Modules SAP")).font(.title3.weight(.bold)).foregroundColor(Theme.ink)
                 Spacer()
                 Button { openCatalog(L("Tous"), "") } label: {
                     Text(L("Tout voir ›")).font(.subheadline.weight(.semibold)).foregroundColor(Theme.cyan)
@@ -185,7 +185,7 @@ struct HomeView: View {
                     } label: {
                         HStack(spacing: 14) {
                             ModuleBadge(text: a.id).frame(minWidth: 58, alignment: .leading)
-                            Text(a.title).font(.subheadline.weight(.semibold)).foregroundColor(Theme.navy)
+                            Text(a.title).font(.subheadline.weight(.semibold)).foregroundColor(Theme.ink)
                             Spacer()
                             Text("\(a.entries(in: catalog).count)").font(.caption).foregroundColor(Theme.slate)
                             Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundColor(Theme.slate)
@@ -200,7 +200,7 @@ struct HomeView: View {
                     Button { openCatalog(m.id, "") } label: {
                         HStack(spacing: 14) {
                             ModuleBadge(text: m.badge).frame(minWidth: 58, alignment: .leading)
-                            Text(m.title).font(.subheadline.weight(.semibold)).foregroundColor(Theme.navy)
+                            Text(m.title).font(.subheadline.weight(.semibold)).foregroundColor(Theme.ink)
                             Spacer()
                             Text("\(count(m.id))").font(.caption).foregroundColor(Theme.slate)
                             Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundColor(Theme.slate)
@@ -218,7 +218,7 @@ struct HomeView: View {
 
     private var toolsSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(L("Outils")).font(.title3.weight(.bold)).foregroundColor(Theme.navy)
+            Text(L("Outils")).font(.title3.weight(.bold)).foregroundColor(Theme.ink)
             VStack(spacing: 0) {
                 toolRow(icon: "doc.richtext", title: L("Spécifications"), subtitle: L("SF, ST, SP et tests générés par l'IA")) { showSpec = true }
                 Divider().padding(.leading, 56)
@@ -240,7 +240,7 @@ struct HomeView: View {
                     .frame(width: 40, height: 40)
                     .background(RoundedRectangle(cornerRadius: 12).fill(Theme.cyanSoft))
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(title).font(.subheadline.weight(.semibold)).foregroundColor(Theme.navy)
+                    Text(title).font(.subheadline.weight(.semibold)).foregroundColor(Theme.ink)
                     Text(subtitle).font(.caption).foregroundColor(Theme.slate)
                 }
                 Spacer()
@@ -256,7 +256,7 @@ struct HomeView: View {
         if let e = lastEntry ?? dailyEntry {
             VStack(alignment: .leading, spacing: 12) {
                 Text(lastEntry != nil ? L("Reprendre") : L("Fiche du jour"))
-                    .font(.title3.weight(.bold)).foregroundColor(Theme.navy)
+                    .font(.title3.weight(.bold)).foregroundColor(Theme.ink)
                 NavigationLink {
                     FicheDetailView(entry: e, catalog: catalog, storeManager: store)
                 } label: {
@@ -265,7 +265,7 @@ struct HomeView: View {
                             .frame(width: 52, height: 52)
                             .background(RoundedRectangle(cornerRadius: 14).fill(Theme.cyanSoft))
                         VStack(alignment: .leading, spacing: 3) {
-                            Text(verbatim: e.heading).font(.subheadline.weight(.semibold)).foregroundColor(Theme.navy).lineLimit(2)
+                            Text(verbatim: e.heading).font(.subheadline.weight(.semibold)).foregroundColor(Theme.ink).lineLimit(2)
                                 .multilineTextAlignment(.leading)
                             Text(L("Fiche") + " · " + e.module).font(.caption).foregroundColor(Theme.slate)
                         }

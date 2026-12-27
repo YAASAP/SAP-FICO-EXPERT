@@ -198,7 +198,7 @@ struct CatalogView: View {
                     VStack(spacing: 8) {
                         Spacer()
                         Image(systemName: fixedFilter ? "bookmark" : "magnifyingglass").font(.largeTitle).foregroundColor(Theme.cyan)
-                        Text(fixedFilter ? L("Aucun favori") : L("Aucune fiche")).font(.headline).foregroundColor(Theme.navy)
+                        Text(fixedFilter ? L("Aucun favori") : L("Aucune fiche")).font(.headline).foregroundColor(Theme.ink)
                         Text(fixedFilter ? L("Touchez le signet d'une fiche pour la retrouver ici.") : L("Essaie un autre mot (ex. FB60, fournisseur, GR/IR)."))
                             .font(.subheadline).foregroundColor(.secondary)
                         Spacer()
@@ -246,7 +246,7 @@ struct CatalogView: View {
                     Image(systemName: "bookmark.fill").foregroundColor(Theme.cyan)
                 }
             }
-            Text(entry.title).font(.headline).foregroundColor(Theme.navy).lineLimit(2)
+            Text(entry.title).font(.headline).foregroundColor(Theme.ink).lineLimit(2)
             Text(entry.summary).font(.subheadline).foregroundColor(Theme.slate).lineLimit(2)
         }
         .padding(.vertical, 4)
@@ -279,7 +279,7 @@ struct FicheDetailView: View {
                             .foregroundColor(Theme.cyan).lineLimit(1)
                     }
                 }
-                Text(entry.title).font(.system(size: 24, weight: .heavy)).foregroundColor(Theme.navy)
+                Text(entry.title).font(.system(size: 24, weight: .heavy)).foregroundColor(Theme.ink)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(entry.summary).font(.subheadline).foregroundColor(Theme.slate).lineLimit(3)
                 HStack(spacing: 18) {
@@ -448,8 +448,8 @@ struct FicheHTMLView: UIViewRepresentable {
         <!doctype html><html><head><meta charset="utf-8">
         <meta name="viewport" content="width=device-width,initial-scale=1">
         <style>
-        :root{color-scheme:light}
-        body{font:16px/1.55 -apple-system,system-ui,sans-serif;margin:0;padding:16px 16px 40px;word-wrap:break-word;color:#10243e}
+        :root{color-scheme:light dark}
+        body{font:16px/1.55 -apple-system,system-ui,sans-serif;margin:0;padding:16px 16px 40px;word-wrap:break-word}
         h1,h2,h3{line-height:1.25} h2{font-size:1.15em;margin-top:1.4em}
         table{border-collapse:collapse;width:100%;font-size:.9em} td,th{border:1px solid #8884;padding:6px;text-align:left}
         code,.code{font-family:ui-monospace,Menlo,monospace;background:#8882;padding:1px 5px;border-radius:4px}
