@@ -249,3 +249,15 @@
 "Fiche pratique" = "Fiche pratique";
 "Demander à l'IA" = "Demander à l'IA";
 "Dans mes favoris" = "Dans mes favoris";
+
+/* Pages modules FI */
+"Comptabilité générale" = "Comptabilité générale";
+"Fournisseurs" = "Fournisseurs";
+"Clients" = "Clients";
+"Plan de comptes, pièces, périodes, devises, ledgers, TVA, banques et clôture." = "Plan de comptes, pièces, périodes, devises, ledgers, TVA, banques et clôture.";
+"Fournisseurs, factures, avoirs, paiements F110, conditions de paiement et retenue à la source." = "Fournisseurs, factures, avoirs, paiements F110, conditions de paiement et retenue à la source.";
+"Clients, factures, encaissements, lettrage, relances, intérêts, crédit et SEPA." = "Clients, factures, encaissements, lettrage, relances, intérêts, crédit et SEPA.";
+"Classes, plans et clés d'amortissement, acquisitions, sorties, AuC et clôture annuelle." = "Classes, plans et clés d'amortissement, acquisitions, sorties, AuC et clôture annuelle.";
+"Transactions" = "Transactions";
+"Paramétrage SPRO" = "Paramétrage SPRO";
+"MODULE" = "MODULE";

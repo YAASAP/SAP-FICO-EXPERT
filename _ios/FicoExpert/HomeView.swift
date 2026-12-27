@@ -22,9 +22,7 @@ struct HomeView: View {
     }
 
     private var modules: [Module] {
-        [Module(id: "SAP FI", badge: "FI", title: L("Comptabilité financière")),
-         Module(id: "SAP CO", badge: "CO", title: L("Contrôle de gestion")),
-         Module(id: L("Immobilisations"), badge: "FI-AA", title: L("Immobilisations")),
+        [Module(id: "SAP CO", badge: "CO", title: L("Contrôle de gestion")),
          Module(id: "SAP MM-FI", badge: "MM-FI", title: L("Logistique MM-FI")),
          Module(id: L("Processus"), badge: "PROC", title: L("Processus de bout en bout")),
          Module(id: L("Dépannage"), badge: "ERR", title: L("Dépannage des erreurs"))]
@@ -181,6 +179,23 @@ struct HomeView: View {
                 }
             }
             VStack(spacing: 0) {
+                ForEach(FIArea.all) { a in
+                    NavigationLink {
+                        ModulePageView(area: a, catalog: catalog, store: store)
+                    } label: {
+                        HStack(spacing: 14) {
+                            ModuleBadge(text: a.id).frame(minWidth: 58, alignment: .leading)
+                            Text(a.title).font(.subheadline.weight(.semibold)).foregroundColor(Theme.navy)
+                            Spacer()
+                            Text("\(a.entries(in: catalog).count)").font(.caption).foregroundColor(Theme.slate)
+                            Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundColor(Theme.slate)
+                        }
+                        .padding(.vertical, 14).padding(.horizontal, 14)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    Divider().padding(.leading, 14)
+                }
                 ForEach(Array(modules.enumerated()), id: \.element.id) { i, m in
                     Button { openCatalog(m.id, "") } label: {
                         HStack(spacing: 14) {

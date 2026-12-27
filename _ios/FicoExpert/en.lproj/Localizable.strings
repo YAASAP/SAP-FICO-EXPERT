@@ -249,3 +249,15 @@
 "Fiche pratique" = "Practical sheet";
 "Demander à l'IA" = "Ask the AI";
 "Dans mes favoris" = "In my favorites";
+
+/* Pages modules FI */
+"Comptabilité générale" = "General ledger";
+"Fournisseurs" = "Accounts payable";
+"Clients" = "Accounts receivable";
+"Plan de comptes, pièces, périodes, devises, ledgers, TVA, banques et clôture." = "Chart of accounts, documents, periods, currencies, ledgers, tax, banks and closing.";
+"Fournisseurs, factures, avoirs, paiements F110, conditions de paiement et retenue à la source." = "Vendors, invoices, credit memos, F110 payments, payment terms and withholding tax.";
+"Clients, factures, encaissements, lettrage, relances, intérêts, crédit et SEPA." = "Customers, invoices, incoming payments, clearing, dunning, interest, credit and SEPA.";
+"Classes, plans et clés d'amortissement, acquisitions, sorties, AuC et clôture annuelle." = "Asset classes, depreciation charts and keys, acquisitions, retirements, AuC and year-end closing.";
+"Transactions" = "Transactions";
+"Paramétrage SPRO" = "SPRO configuration";
+"MODULE" = "MODULE";
