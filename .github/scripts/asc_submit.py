@@ -7,12 +7,12 @@ OLD, NEW = os.environ.get("OLD", "1.0.7"), os.environ.get("NEW", "1.0.8")
 PRO_SUB = "6850420636"
 MODE = os.environ.get("MODE", "check")
 WHATS_NEW_108 = {
-    "fr-FR": "• Nouveau design : thème clair, accueil « Votre espace de travail », onglets Accueil, Fiches, Scanner et Favoris.\n"
+    "fr-FR": "• Nouveau design : accueil « Votre espace de travail », onglets Accueil, Fiches, Scanner et Favoris.\n"
              "• Pages modules FI-GL, FI-AP, FI-AR et FI-AA : transactions, paramétrage, dépannage et processus.\n"
              "• Fiches redessinées avec « Demander à l'IA » et « Ajouter aux favoris ».\n"
              "• Reprenez votre dernière fiche depuis l'accueil.\n"
              "• Icône « Bonne année 2027 » à activer depuis l'accueil.",
-    "en-US": "• New design: light theme, 'Your workspace' home, Home, Sheets, Scanner and Favorites tabs.\n"
+    "en-US": "• New design: 'Your workspace' home, Home, Sheets, Scanner and Favorites tabs.\n"
              "• FI-GL, FI-AP, FI-AR and FI-AA module pages: transactions, configuration, troubleshooting and processes.\n"
              "• Redesigned sheets with 'Ask the AI' and 'Add to favorites'.\n"
              "• Pick up your last sheet from the home screen.\n"
